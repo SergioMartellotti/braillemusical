@@ -50,7 +50,9 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
   - `<Signo puntos="145" />` y `<Signos puntos="1456 156 _ 126 13" mostrarPuntos />` (`_` es una celda vacía);
   - `<Celda puntos="145" numerar />`;
   - `<Nota>`;
-  - `<Pendiente>` (marca un ejemplo o una descripción que falta).
+  - `<Pendiente>` (marca un ejemplo o una descripción que falta);
+  - `<Partitura imagen="manual-1-4" titulo="Ejemplo 1-4 del manual" braille="1345 _ 126 2">descripción en palabras</Partitura>`: pentagrama + descripción visible + transcripción braille. Si falta la imagen, la descripción o el braille, muestra un `<Pendiente>`.
+- **Imágenes:** en `src/imagenes/`, sin subcarpetas. Nombres en minúsculas, sin espacios ni tildes: `manual-1-4.png` (ejemplo del manual), `clase-02-ejemplo-01.png` (ejemplo de una clase). PNG con fondo blanco (no transparente), recortadas al pentagrama, de 1200 a 1600 px de ancho. `prueba:a11y` avisa si alguna imagen no carga.
 - `RefManual` muestra "En el manual: Primera parte › I. Signos básicos › A. Notas y silencios; párrafo 1-1; Tabla 1 A". Se citan los **párrafos numerados** del manual (1-1, 9-1, A-9), no las páginas.
 
 **Nombres:** en el sitio hay **temas** (1, 2…) y **subtemas** (2.1, 2.2…). En ningún lado del sitio debe aparecer la palabra "capítulo". En el código, por razones históricas, los temas se llaman `capitulos` y los subtemas `temas` (pendiente: renombrar con cuidado para que coincida).

@@ -32,6 +32,19 @@ for (const esquema of ['light', 'dark']) {
       console.log(`[${esquema}] ${ruta}: ${v.id} - ${v.help} (${v.nodes.length})`)
       for (const n of v.nodes.slice(0, 3)) console.log('   ', n.target.join(' '), n.failureSummary?.split('\n')[1] ?? '')
     }
+    // Imágenes rotas (por ejemplo, un archivo de pentagrama que no carga).
+    const rotas = await pagina.evaluate(async () => {
+      const r = []
+      for (const img of document.images) {
+        const ok = await fetch(img.src).then((x) => x.ok).catch(() => false)
+        if (!ok) r.push(img.getAttribute('src'))
+      }
+      return r
+    })
+    for (const src of rotas) {
+      errores++
+      console.log(`[${esquema}] ${ruta}: imagen rota ${src}`)
+    }
   }
   await contexto.close()
 }

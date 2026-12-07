@@ -198,6 +198,8 @@ table { border-collapse: collapse; min-width: 50%; }
 caption { text-align: left; font-weight: 700; padding-bottom: 0.4rem; }
 th, td { border: 1px solid var(--borde); padding: 0.4rem 0.75rem; text-align: left; vertical-align: middle; }
 thead th { background: var(--fondo-suave); }
+/* En una tabla, un signo de varias celdas (126 2, 45 126 2) no se parte en dos renglones. */
+td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 
 /* ---- Signos braille ---- */
 /* Cada celda es un SVG del tamaño del texto: puntos grandes = en relieve,
@@ -224,6 +226,15 @@ thead th { background: var(--fondo-suave); }
 }
 .ejemplo > :first-child { margin-top: 0; }
 .ejemplo > :last-child { margin-bottom: 0; }
+
+/* ---- Partitura: pentagrama + descripción + braille ---- */
+/* Las imágenes tienen fondo blanco: en modo oscuro se ven sobre una tarjeta blanca. */
+.partitura__imagen {
+  display: block; max-width: 100%; height: auto; margin: 0.75rem 0;
+  background: #fff; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 6px;
+}
+.partitura__descripcion > :first-child { margin-top: 0; }
+.partitura .pendiente { margin: 0.75rem 0; }
 
 /* ---- Celda ampliada ---- */
 .celdas { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.25rem 0; }
