@@ -1,6 +1,6 @@
 # BrailleMusical
 
-Curso accesible de musicografía braille, basado en el *Nuevo Manual Internacional de Musicografía Braille*.
+Sitio accesible con explicaciones de musicografía braille, con referencias al *Nuevo Manual Internacional de Musicografía Braille*.
 
 ## Comandos
 
@@ -28,6 +28,6 @@ Curso accesible de musicografía braille, basado en el *Nuevo Manual Internacion
 
 ## Nombres en el sitio y en el código
 
-En el sitio, el curso se divide en **temas** (1, 2…) y cada tema en **subtemas** (2.1, 2.2…).
+El sitio se divide en **temas** (1, 2…) y cada tema en **subtemas** (2.1, 2.2…).
 En el código, por razones históricas, los temas se llaman `capitulos` y los subtemas `temas`
 (ver `src/contenido/estructura.ts`).

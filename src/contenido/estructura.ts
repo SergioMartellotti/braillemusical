@@ -56,6 +56,12 @@ export const capitulos: Capitulo[] = [
         Contenido: mdx('01-fundamentos/las-series'),
       },
       {
+        slug: 'formacion-de-palabras',
+        titulo: 'Formación de palabras',
+        manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },
+        Contenido: mdx('01-fundamentos/formacion-de-palabras'),
+      },
+      {
         slug: 'mayusculas-y-numeros',
         titulo: 'Mayúsculas y números',
         manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },

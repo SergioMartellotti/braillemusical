@@ -29,8 +29,10 @@
   color-scheme: light dark;
 }
 
+/* Modo oscuro: según el sistema, salvo que se haya elegido otro con el botón de la cabecera
+   (atributo data-tema en <html>, que pone el script de index.html y el componente BotonTema). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
     --fondo: #14161a;
     --fondo-suave: #1f2228;
     --texto: #eceae4;
@@ -46,6 +48,23 @@
     --mal: #ffb4a9;
   }
 }
+:root[data-tema="oscuro"] {
+  --fondo: #14161a;
+  --fondo-suave: #1f2228;
+  --texto: #eceae4;
+  --texto-suave: #b9b6ad;
+  --acento: #9cc2ff;
+  --acento-fondo: #1f2d42;
+  --borde: #7d7a72;
+  --foco: #ffb4a9;
+  --pendiente-fondo: #3a2e10;
+  --pendiente-borde: #f0c060;
+  --punto-vacio: #3b3f47;
+  --bien: #86d99a;
+  --mal: #ffb4a9;
+}
+:root[data-tema="claro"] { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -105,13 +124,17 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
   font-size: 1.35rem; font-weight: 700; color: var(--texto); text-decoration: none;
 }
 .cabecera__logo { font-family: var(--fuente-braille); font-size: 1.6rem; color: var(--acento); }
-.cabecera__menu {
+.cabecera__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
+.cabecera__boton {
+  display: inline-flex; align-items: center; gap: 0.45rem;
   white-space: nowrap;
   font: inherit; font-weight: 600;
   padding: 0.5rem 0.9rem; min-height: 2.75rem;
   color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
   cursor: pointer;
 }
+.cabecera__boton:hover { border-color: var(--acento); }
+.cabecera__icono { width: 1.2rem; height: 1.2rem; flex: none; }
 
 /* ---- Disposición general ---- */
 .disposicion { display: flex; align-items: flex-start; }
@@ -235,11 +258,13 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 
 /* ---- Partitura: pentagrama + descripción + braille ---- */
 /* Las imágenes tienen fondo blanco: en modo oscuro se ven sobre una tarjeta blanca. */
-.partitura__imagen {
+.partitura__imagen, .figura img {
   display: block; max-width: 100%; height: auto; margin: 0.75rem 0;
   background: #fff; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 6px;
 }
 .partitura__descripcion > :first-child { margin-top: 0; }
+.figura { margin: 1.5rem 0; }
+.figura figcaption { color: var(--texto-suave); }
 .partitura .pendiente { margin: 0.75rem 0; }
 
 /* ---- Ejercicios ---- */
@@ -335,5 +360,5 @@ kbd {
 .pie { padding: 1.25rem 2rem; border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: 0.9rem; }
 
 @media print {
-  .saltar, .cabecera__menu, .indice, .anterior-siguiente, .en-esta-pagina { display: none !important; }
+  .saltar, .cabecera__acciones, .indice, .anterior-siguiente, .en-esta-pagina { display: none !important; }
 }

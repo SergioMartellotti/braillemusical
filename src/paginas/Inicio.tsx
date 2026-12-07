@@ -10,13 +10,13 @@ export function Inicio() {
     <article>
       <h1 ref={h1} tabIndex={-1}>BrailleMusical</h1>
       <p className="bajada">
-        Un curso de musicografía braille, paso a paso, que explica el <cite>Nuevo Manual Internacional de
-        Musicografía Braille</cite> en un orden pensado para aprender.
+        Explicaciones, ejemplos y ejercicios de musicografía braille. Cada subtema indica qué parte del{' '}
+        <cite>Nuevo Manual Internacional de Musicografía Braille</cite> explica.
       </p>
       <EnEstaPagina contenedorId="cuerpo-inicio" clave="inicio" />
       <div id="cuerpo-inicio" className="cuerpo">
         <ComoUsar />
-        <h2 id="contenido-del-curso">Contenido del curso</h2>
+        <h2 id="temas">Temas</h2>
         <ol className="lista-capitulos">
           {capitulos.map((c) => (
             <li key={c.slug}>

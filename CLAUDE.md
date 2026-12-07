@@ -35,7 +35,7 @@ Decisiones ya tomadas:
 - **Pentagramas:** se describen en palabras ("do corchea, re negra…") y siempre van acompañados de su transcripción en braille, que se lee signo por signo. **Las descripciones de las imágenes las escribe Sergio**, para respetar el orden de la signografía. Recordarle siempre si falta describir alguna.
 - **Estilos:**
   - CSS propio con variables, sin Tailwind ni Bootstrap;
-  - modo claro y oscuro según la preferencia del sistema;
+  - modo claro y oscuro según la preferencia del sistema, con un botón arriba a la derecha que dice a qué modo se pasa ("Modo oscuro" / "Modo claro", sin `aria-pressed`, con aviso `aria-live`) y cuya elección se recuerda (`BotonTema.tsx`, atributo `data-tema` en `<html>`);
   - tamaños en rem y foco bien visible;
   - respetar `prefers-reduced-motion`.
 - **Comprobaciones:** eslint con `jsx-a11y` en modo estricto, y `npm run prueba:a11y` (axe con Playwright sobre `npm run preview`), en modo claro y oscuro. Igual hacen falta pruebas reales con lectores de pantalla y con usuarios ciegos.
@@ -57,6 +57,8 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
 - **Imágenes:** en `src/imagenes/`, sin subcarpetas. Nombres en minúsculas, sin espacios ni tildes: `manual-1-4.png` (ejemplo del manual), `clase-02-ejemplo-01.png` (ejemplo de una clase). PNG con fondo blanco (no transparente), recortadas al pentagrama, de 1200 a 1600 px de ancho. `prueba:a11y` avisa si alguna imagen no carga.
 - `RefManual` muestra "En el manual: Primera parte › I. Signos básicos › A. Notas y silencios; párrafo 1-1; Tabla 1 A". Se citan los **párrafos numerados** del manual (1-1, 9-1, A-9), no las páginas.
 
+**El sitio no es un curso:** no usar la palabra "curso" en el sitio, ni decir que sigue "un orden pensado para aprender".
+
 **Nombres:** en el sitio hay **temas** (1, 2…) y **subtemas** (2.1, 2.2…). En ningún lado del sitio debe aparecer la palabra "capítulo". En el código, por razones históricas, los temas se llaman `capitulos` y los subtemas `temas` (pendiente: renombrar con cuidado para que coincida).
 
 **Tono del contenido:** cercano pero técnico, y sin demasiada formalidad. En español neutro, para toda Latinoamérica, sin voseo: preferir formas impersonales ("escribimos", "se usa"). Con Sergio, hablar en rioplatense.
@@ -69,8 +71,9 @@ Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguien
 - **1. Fundamentos del braille:**
   - 1.1 ¿Qué es el braille?
   - 1.2 Las series del braille
-  - 1.3 Mayúsculas y números
-  - 1.4 Un signo, varios significados
+  - 1.3 Formación de palabras
+  - 1.4 Mayúsculas y números
+  - 1.5 Un signo, varios significados
 - **2. Notas, valores y silencios:**
   - 2.1 Nombre y duración de las notas
   - 2.2 Corcheas, negras, blancas y redondas

@@ -1,3 +1,5 @@
+import abcdario from '../../imagenes/abcdario.webp'
+
 Los signos braille se agrupan en series. Conocerlas bien es muy importante para la música: como veremos en el tema 2, las notas y sus valores salen directamente de ellas.
 
 ## La serie 1
@@ -27,15 +29,73 @@ Es la serie más importante: de ella salen todas las demás.
 </table>
 </Tabla>
 
-## Las series 2, 3 y 4
+## Cómo se forman las demás series
 
-Las series siguientes se forman agregando puntos de la fila de abajo (puntos 3 y 6) a cada signo de la serie 1:
+Las series siguientes se forman agregando puntos de la fila de abajo (puntos 3 y 6) a cada signo de la serie 1, siempre en el mismo orden:
 
 - **Serie 2**: serie 1 más el punto 3.
 - **Serie 3**: serie 1 más los puntos 3 y 6.
 - **Serie 4**: serie 1 más el punto 6.
 
-Por ejemplo, a partir del signo de la letra *d* (puntos 1 4 5) se forman:
+## La serie 2
+
+La serie 2 agrega el **punto 3** a cada signo de la serie 1. Así, la *a* (punto 1) se convierte en la *k* (puntos 1 3), la *b* en la *l*, y así hasta la *j*, que se convierte en la *t*.
+
+<Tabla>
+<table>
+  <caption>Serie 2: la serie 1 más el punto 3</caption>
+  <thead>
+    <tr><th scope="col">Letra</th><th scope="col">Sale de la serie 1</th><th scope="col">Signo</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">k</th><td>a <Signo puntos="1" mostrarPuntos /></td><td><Signo puntos="13" mostrarPuntos /></td></tr>
+    <tr><th scope="row">l</th><td>b <Signo puntos="12" mostrarPuntos /></td><td><Signo puntos="123" mostrarPuntos /></td></tr>
+    <tr><th scope="row">m</th><td>c <Signo puntos="14" mostrarPuntos /></td><td><Signo puntos="134" mostrarPuntos /></td></tr>
+    <tr><th scope="row">n</th><td>d <Signo puntos="145" mostrarPuntos /></td><td><Signo puntos="1345" mostrarPuntos /></td></tr>
+    <tr><th scope="row">o</th><td>e <Signo puntos="15" mostrarPuntos /></td><td><Signo puntos="135" mostrarPuntos /></td></tr>
+    <tr><th scope="row">p</th><td>f <Signo puntos="124" mostrarPuntos /></td><td><Signo puntos="1234" mostrarPuntos /></td></tr>
+    <tr><th scope="row">q</th><td>g <Signo puntos="1245" mostrarPuntos /></td><td><Signo puntos="12345" mostrarPuntos /></td></tr>
+    <tr><th scope="row">r</th><td>h <Signo puntos="125" mostrarPuntos /></td><td><Signo puntos="1235" mostrarPuntos /></td></tr>
+    <tr><th scope="row">s</th><td>i <Signo puntos="24" mostrarPuntos /></td><td><Signo puntos="234" mostrarPuntos /></td></tr>
+    <tr><th scope="row">t</th><td>j <Signo puntos="245" mostrarPuntos /></td><td><Signo puntos="2345" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+En música, los signos de esta serie que salen de la *d* hasta la *j* son las notas en **blanca** (ver el subtema 2.2).
+
+## La serie 3
+
+La serie 3 agrega los **puntos 3 y 6** a cada signo de la serie 1. Las cinco primeras letras son la *u*, la *v*, la *x*, la *y* y la *z*; las siguientes se usan para vocales acentuadas. Las letras que se indican son las del braille español.
+
+<Tabla>
+<table>
+  <caption>Serie 3: la serie 1 más los puntos 3 y 6</caption>
+  <thead>
+    <tr><th scope="col">Letra</th><th scope="col">Sale de la serie 1</th><th scope="col">Signo</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">u</th><td>a <Signo puntos="1" mostrarPuntos /></td><td><Signo puntos="136" mostrarPuntos /></td></tr>
+    <tr><th scope="row">v</th><td>b <Signo puntos="12" mostrarPuntos /></td><td><Signo puntos="1236" mostrarPuntos /></td></tr>
+    <tr><th scope="row">x</th><td>c <Signo puntos="14" mostrarPuntos /></td><td><Signo puntos="1346" mostrarPuntos /></td></tr>
+    <tr><th scope="row">y</th><td>d <Signo puntos="145" mostrarPuntos /></td><td><Signo puntos="13456" mostrarPuntos /></td></tr>
+    <tr><th scope="row">z</th><td>e <Signo puntos="15" mostrarPuntos /></td><td><Signo puntos="1356" mostrarPuntos /></td></tr>
+    <tr><th scope="row">ç (solo en catalán)</th><td>f <Signo puntos="124" mostrarPuntos /></td><td><Signo puntos="12346" mostrarPuntos /></td></tr>
+    <tr><th scope="row">sin letra en español</th><td>g <Signo puntos="1245" mostrarPuntos /></td><td><Signo puntos="123456" mostrarPuntos /></td></tr>
+    <tr><th scope="row">á</th><td>h <Signo puntos="125" mostrarPuntos /></td><td><Signo puntos="12356" mostrarPuntos /></td></tr>
+    <tr><th scope="row">é</th><td>i <Signo puntos="24" mostrarPuntos /></td><td><Signo puntos="2346" mostrarPuntos /></td></tr>
+    <tr><th scope="row">ú</th><td>j <Signo puntos="245" mostrarPuntos /></td><td><Signo puntos="23456" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+En música, los signos de esta serie que salen de la *d* hasta la *j* son las notas en **redonda** (ver el subtema 2.2).
+
+## La serie 4
+
+La serie 4 agrega el **punto 6** a cada signo de la serie 1. En música, los signos que salen de la *d* hasta la *j* son las notas en **negra**.
+
+Para comparar, este es el signo de la *d* (puntos 1 4 5) en las cuatro primeras series:
 
 <Tabla>
 <table>
@@ -53,9 +113,26 @@ Por ejemplo, a partir del signo de la letra *d* (puntos 1 4 5) se forman:
 </Tabla>
 
 <Nota>
-  <p>Las letras que representan los signos de las series 3 y 4 cambian de un idioma a otro (vocales acentuadas, ñ, w, etc.). Para la musicografía no importa qué letra son: importa su forma, es decir, qué puntos tienen.</p>
+  <p>Las letras que representan algunos signos de las series 3 y 4 cambian de un idioma a otro (vocales acentuadas, ñ, w, etc.). Para la musicografía no importa qué letra son: importa su forma, es decir, qué puntos tienen.</p>
 </Nota>
 
 ## La serie 5
 
 La serie 5 repite las formas de la serie 1, pero desplazadas a la parte de abajo de la celda: usa los puntos 2, 3, 5 y 6. La vamos a usar, por ejemplo, para escribir números en posición baja.
+
+## Cuadro general del braille español
+
+Para tener una visión de conjunto, este cuadro reúne en una sola imagen los signos más usados del braille español:
+
+- la celda con la numeración de sus seis puntos;
+- el signo generador, el signo de mayúscula y el signo de número;
+- el abecedario completo, incluidas la *ñ*, la *ü*, la *w* y las vocales con tilde;
+- los principales signos de puntuación y los signos de las operaciones;
+- los números del 1 al 0, cada uno con su signo de número delante.
+
+<figure className="figura">
+  <img src={abcdario} alt="Cuadro del sistema braille español: numeración de los puntos, signo generador, signos de mayúscula y de número, abecedario, signos de puntuación y números. Su contenido se detalla en la lista anterior." loading="lazy" />
+  <figcaption>Sistema de lectoescritura braille español.</figcaption>
+</figure>
+
+Para ver cada uno de estos signos con su descripción punto por punto, y las reglas de uso, se recomienda leer el *Documento técnico B 2: Signografía básica de las lenguas cooficiales españolas* (Comisión Braille Española, ONCE), que se puede descargar desde la página [Signografía braille de la ONCE](https://educacion.once.es/recursos-documentacion/documentacion/documentos-braille-y-didactica/signografia-braille).

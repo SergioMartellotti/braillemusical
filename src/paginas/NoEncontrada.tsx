@@ -6,7 +6,7 @@ export function NoEncontrada() {
   return (
     <>
       <h1 ref={h1} tabIndex={-1}>Página no encontrada</h1>
-      <p>La dirección no corresponde a ningún tema ni subtema del curso.</p>
+      <p>La dirección no corresponde a ningún tema ni subtema del sitio.</p>
       <p><Link to="/">Volver al inicio</Link></p>
     </>
   )

@@ -8,6 +8,7 @@ const rutas = [
   '/',
   '/fundamentos-del-braille/que-es-el-braille',
   '/fundamentos-del-braille/las-series',
+  '/fundamentos-del-braille/formacion-de-palabras',
   '/fundamentos-del-braille/mayusculas-y-numeros',
   '/fundamentos-del-braille/un-signo-varios-significados',
   '/notas-valores-y-silencios/nombre-y-duracion',
@@ -78,6 +79,29 @@ await p.waitForTimeout(200)
 console.log('Título:', await p.title(), '| foco:', await p.evaluate(() => document.activeElement?.tagName + ' ' + document.activeElement?.textContent))
 console.log('Actual:', await p.locator('[aria-current="page"]').textContent())
 console.log('Texto de un signo:', await p.locator('.signo').first().innerText().catch(() => ''), '|', await p.locator('td .sr-only').first().textContent())
+
+// Botón de modo oscuro: en un sistema en modo claro, al pulsarlo pasa a oscuro y se recuerda.
+const t = await (await navegador.newContext({ colorScheme: 'light' })).newPage()
+await t.goto(BASE + '/notas-valores-y-silencios/corcheas-negras-blancas-redondas')
+const fondo = () => t.evaluate(() => getComputedStyle(document.body).backgroundColor)
+const fondoClaro = await fondo()
+await t.getByRole('button', { name: 'Modo oscuro' }).focus()
+await t.keyboard.press('Enter')
+const textoNuevo = await t.evaluate(() => document.activeElement?.textContent)
+const aviso = await t.getByRole('status').filter({ hasText: 'Modo' }).textContent()
+const fondoOscuro = await fondo()
+await t.reload()
+const recordado = await t.getByRole('button', { name: 'Modo claro' }).count()
+console.log('Botón de modo:', textoNuevo, '|', aviso, '| fondo', fondoClaro, '→', fondoOscuro, '| después de recargar:', recordado ? 'oscuro' : 'claro')
+if (textoNuevo !== 'Modo claro' || recordado !== 1 || fondoClaro === fondoOscuro) {
+  errores++
+  console.log('El botón de modo oscuro no funciona')
+}
+const rTema = await new AxeBuilder({ page: t }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+for (const v of rTema.violations) {
+  errores++
+  console.log(`[oscuro elegido con el botón] ${v.id} - ${v.help} (${v.nodes.length})`)
+}
 await navegador.close()
 console.log(errores ? `${errores} problemas` : 'Sin problemas de axe')
 process.exit(errores ? 1 : 0)
