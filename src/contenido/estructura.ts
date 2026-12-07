@@ -64,7 +64,7 @@ export const capitulos: Capitulo[] = [
       {
         slug: 'un-signo-varios-significados',
         titulo: 'Un signo, varios significados',
-        manual: { seccion: 'Primera parte › Propósito y principios generales', parrafos: 'A-9' },
+        manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },
         Contenido: mdx('01-fundamentos/un-signo-varios-significados'),
       },
     ],

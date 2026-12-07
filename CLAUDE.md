@@ -87,7 +87,7 @@ Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
 
 1. **Pentagramas y ejemplos de las clases:** los describe Sergio. Los tres `<Pendiente>` del subtema 2.7 (ejemplos 1-4, 1-5 y 1-6 del manual) esperan su descripción y la transcripción.
 2. **Ejemplos del tema 2.** Los ejemplos de compases los escribió una sesión anterior, sin signos de octava (una nota aclara que se ven en el tema 3). Sergio tiene que revisarlos.
-3. **Posible error en la Clase 3:** dice que el signo de octava va "detrás" de la nota, pero el manual (párrafo 1-9) dice "antes". Revisarlo al armar el tema 3.
+3. **Error confirmado en la Clase 3:** dice que el signo de octava va "detrás" de la nota; el manual (párrafo 1-9 y ejemplo 1-9) dice "antes". En el sitio va "antes". Los signos de octava de la Clase 3 coinciden con el manual (4, 45, 456, 5, 46, 56, 6).
 4. **GitHub Pages.** `base: process.env.BASE_PATH ?? '/'` en `vite.config.ts`; router con `basename`; `.github/workflows/publicar.yml` compila con `BASE_PATH=/<repo>/`, copia `index.html` a `404.html` y publica con `actions/deploy-pages`. Settings › Pages › Source tiene que estar en "GitHub Actions".
 5. **Hosting definitivo:** HostGator Argentina, plan Negocios (todavía no contratado). Ya está `public/.htaccess`, que redirige las rutas a `index.html` en Apache. Para publicar ahí: `npm run build` (sin `BASE_PATH`) y subir el contenido de `dist` a `public_html`.
 6. **Ideas para más adelante:**
@@ -104,3 +104,10 @@ Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
 ## Forma de trabajo
 
 Avanzamos de a poco: armamos un tema, Sergio lo prueba (también con lector de pantalla), y recién después pasamos al siguiente. Antes de dar algo por terminado, correr `npm run lint`, `npm run build` y `npm run prueba:a11y`.
+
+Los commits y los push los hace Sergio: no commitear ni pushear, solo avisar qué cambió.
+
+Material de referencia (fuera del repo; no subirlo a GitHub):
+- Manual: `C:\Users\Sergio\Downloads\nuevo_manual_musicografia.pdf` (301 págs.; la Tabla 1 está en la pág. 220, los párrafos 1-1 a 1-13 en las págs. 13-16).
+- Las 12 clases en un solo PDF: `C:\Users\Sergio\Downloads\12 Clases.pdf` (72 págs.). También por separado en `C:\Users\Sergio\Desktop\web-braille\Clase\`, y los trabajos prácticos en `...\Tps\`.
+- Los signos braille y los pentagramas son imágenes: el texto se extrae con `pdftotext -enc UTF-8` y las páginas se miran renderizándolas con PyMuPDF (`fitz`).
