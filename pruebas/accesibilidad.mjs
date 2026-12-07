@@ -1,0 +1,56 @@
+// Revisa todas las páginas con axe (WCAG 2.2 A/AA) y prueba el índice desplegable con teclado.
+// Uso: npx vite preview (en otra terminal) y luego: node pruebas/accesibilidad.mjs
+import { chromium } from 'playwright'
+import { AxeBuilder } from '@axe-core/playwright'
+
+const BASE = process.env.BASE ?? 'http://localhost:4173'
+const rutas = [
+  '/',
+  '/fundamentos-del-braille/que-es-el-braille',
+  '/fundamentos-del-braille/las-series',
+  '/fundamentos-del-braille/mayusculas-y-numeros',
+  '/fundamentos-del-braille/un-signo-varios-significados',
+  '/notas-valores-y-silencios/nombre-y-duracion',
+  '/notas-valores-y-silencios/corcheas-negras-blancas-redondas',
+  '/notas-valores-y-silencios/dos-valores-por-signo',
+  '/notas-valores-y-silencios/silencios',
+  '/notas-valores-y-silencios/compases-y-barra-final',
+  '/notas-valores-y-silencios/puntillo',
+  '/notas-valores-y-silencios/signos-de-valor',
+]
+
+const navegador = await chromium.launch()
+let errores = 0
+for (const esquema of ['light', 'dark']) {
+  const contexto = await navegador.newContext({ colorScheme: esquema })
+  const pagina = await contexto.newPage()
+  for (const ruta of rutas) {
+    await pagina.goto(BASE + ruta)
+    const r = await new AxeBuilder({ page: pagina }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
+    for (const v of r.violations) {
+      errores++
+      console.log(`[${esquema}] ${ruta}: ${v.id} - ${v.help} (${v.nodes.length})`)
+      for (const n of v.nodes.slice(0, 3)) console.log('   ', n.target.join(' '), n.failureSummary?.split('\n')[1] ?? '')
+    }
+  }
+  await contexto.close()
+}
+
+// Prueba de teclado: desplegar un capítulo y navegar.
+const p = await (await navegador.newContext()).newPage()
+await p.goto(BASE + '/')
+const boton = p.getByRole('button', { name: /^2\. Notas/ })
+console.log('Tema 2 antes:', await boton.getAttribute('aria-expanded'))
+await boton.focus()
+await p.keyboard.press('Enter')
+console.log('Tema 2 después de Intro:', await boton.getAttribute('aria-expanded'))
+await p.keyboard.press('Tab')
+console.log('Foco en:', await p.evaluate(() => document.activeElement?.textContent))
+await p.keyboard.press('Enter')
+await p.waitForTimeout(200)
+console.log('Título:', await p.title(), '| foco:', await p.evaluate(() => document.activeElement?.tagName + ' ' + document.activeElement?.textContent))
+console.log('Actual:', await p.locator('[aria-current="page"]').textContent())
+console.log('Texto de un signo:', await p.locator('.signo').first().innerText().catch(() => ''), '|', await p.locator('td .sr-only').first().textContent())
+await navegador.close()
+console.log(errores ? `${errores} problemas` : 'Sin problemas de axe')
+process.exit(errores ? 1 : 0)

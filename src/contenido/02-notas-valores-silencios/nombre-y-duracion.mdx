@@ -1,0 +1,39 @@
+En la musicografía braille, las notas se escriben con signos de la serie 1. En cada signo de nota hay dos informaciones a la vez: **qué nota es** y **cuánto dura**.
+
+## Las dos mitades de la celda
+
+El signo de una nota se divide en dos mitades:
+
+- La **parte de arriba y del centro** (puntos 1, 2, 4 y 5) indica el **nombre** de la nota: do, re, mi, etc.
+- La **parte de abajo** (puntos 3 y 6) indica la **duración**: corchea, negra, blanca o redonda.
+
+<div className="celdas">
+  <Celda puntos="1245" numerar leyenda="Puntos 1, 2, 4 y 5: el nombre de la nota" />
+  <Celda puntos="36" numerar leyenda="Puntos 3 y 6: la duración" />
+</div>
+
+## Las notas en corchea
+
+Cuando la nota no tiene ninguno de los puntos de abajo (ni el 3 ni el 6), es una **corchea**. Las siete notas en corchea son los signos de la serie 1 que van de la *d* a la *j*: la *d* es do, la *e* es re, la *f* es mi, y así sucesivamente.
+
+<div className="tabla-contenedor">
+<table>
+  <caption>Las siete notas en corchea</caption>
+  <thead>
+    <tr><th scope="col">Nota</th><th scope="col">Letra de la serie 1</th><th scope="col">Signo</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Do</th><td>d</td><td><Signo puntos="145" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Re</th><td>e</td><td><Signo puntos="15" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Mi</th><td>f</td><td><Signo puntos="124" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Fa</th><td>g</td><td><Signo puntos="1245" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Sol</th><td>h</td><td><Signo puntos="125" mostrarPuntos /></td></tr>
+    <tr><th scope="row">La</th><td>i</td><td><Signo puntos="24" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Si</th><td>j</td><td><Signo puntos="245" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</div>
+
+<Nota titulo="Para recordar">
+  <p>Do es la <em>d</em>. A partir de ahí, las notas siguen el orden del alfabeto: re es la <em>e</em>, mi la <em>f</em>, fa la <em>g</em>, sol la <em>h</em>, la la <em>i</em> y si la <em>j</em>.</p>
+</Nota>

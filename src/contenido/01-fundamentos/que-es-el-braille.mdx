@@ -1,0 +1,30 @@
+El braille no es un idioma: es un **sistema de escritura**. Se basa en puntos en relieve sobre una superficie lisa, que se leen con el tacto. Se puede escribir a mano (con pizarra y punzón), con una máquina (como la Perkins) o con una impresora braille.
+
+## La celda braille
+
+Todo signo braille se escribe dentro de una **celda**: un espacio rectangular con seis posiciones, dispuestas en dos columnas verticales de tres puntos cada una. Los signos se escriben uno al lado del otro, de izquierda a derecha, en celdas sucesivas.
+
+La celda con los seis puntos en relieve se llama **signo generador**. Funciona como matriz de todos los signos braille: cada signo es una selección de esos seis puntos.
+
+<div className="celdas">
+  <Celda puntos="123456" numerar leyenda="Signo generador: los seis puntos en relieve" />
+</div>
+
+## Cómo se numeran los puntos
+
+Cada punto se identifica por la posición que ocupa en la celda:
+
+- **Columna izquierda**, de arriba hacia abajo: punto 1 (arriba), punto 2 (centro) y punto 3 (abajo).
+- **Columna derecha**, de arriba hacia abajo: punto 4 (arriba), punto 5 (centro) y punto 6 (abajo).
+
+Así, para nombrar un signo basta con decir qué puntos lo forman. Por ejemplo, el signo formado por el punto de arriba a la izquierda y los dos de arriba y del centro a la derecha es el de los puntos 1, 4 y 5:
+
+<div className="celdas">
+  <Celda puntos="145" numerar />
+</div>
+
+## Sesenta y tres combinaciones
+
+Con seis puntos se pueden formar **63 combinaciones** distintas (sin contar la celda vacía). Con ellas se representan letras, números, signos de puntuación y también signografías específicas: matemática, química, ajedrez y, por supuesto, música.
+
+Las combinaciones se ordenan en **series**, que van de lo más simple a lo más complejo. Las vemos en el próximo subtema.

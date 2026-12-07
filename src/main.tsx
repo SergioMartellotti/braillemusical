@@ -1,0 +1,26 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { MDXProvider } from '@mdx-js/react'
+import { componentesMdx } from './componentes/componentesMdx'
+import { Disposicion } from './componentes/Disposicion'
+import { Inicio } from './paginas/Inicio'
+import { PaginaTema } from './paginas/PaginaTema'
+import { NoEncontrada } from './paginas/NoEncontrada'
+import './estilos/base.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <MDXProvider components={componentesMdx}>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Disposicion />}>
+            <Route index element={<Inicio />} />
+            <Route path=":capitulo/:tema" element={<PaginaTema />} />
+            <Route path="*" element={<NoEncontrada />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </MDXProvider>
+  </StrictMode>,
+)

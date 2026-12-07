@@ -1,0 +1,132 @@
+import type { ComponentType } from 'react'
+
+/** Referencia al Nuevo Manual Internacional de Musicografía Braille. */
+export interface ReferenciaManual {
+  /** Ruta dentro del manual, por ejemplo "Primera parte › I. Signos básicos › A. Notas y silencios". */
+  seccion?: string
+  /** Párrafos numerados del manual, por ejemplo "1-1" o "1-4 a 1-6". */
+  parrafos?: string
+  /** Tabla de signos, por ejemplo "Tabla 1 A". */
+  tabla?: string
+  /** Si el tema no está en el manual, se explica aquí por qué. */
+  ninguna?: string
+}
+
+export interface Tema {
+  slug: string
+  titulo: string
+  manual: ReferenciaManual
+  Contenido: ComponentType
+}
+
+export interface Capitulo {
+  numero: number
+  slug: string
+  titulo: string
+  temas: Tema[]
+}
+
+// Carga todos los archivos .mdx de la carpeta contenido.
+const archivos = import.meta.glob<{ default: ComponentType }>('./**/*.mdx', { eager: true })
+
+function mdx(ruta: string): ComponentType {
+  const modulo = archivos[`./${ruta}.mdx`]
+  if (!modulo) throw new Error(`No se encontró el contenido ./${ruta}.mdx`)
+  return modulo.default
+}
+
+const SIGNOS_BASICOS = 'Primera parte › I. Signos básicos › A. Notas y silencios'
+
+export const capitulos: Capitulo[] = [
+  {
+    numero: 1,
+    slug: 'fundamentos-del-braille',
+    titulo: 'Fundamentos del braille',
+    temas: [
+      {
+        slug: 'que-es-el-braille',
+        titulo: '¿Qué es el braille?',
+        manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },
+        Contenido: mdx('01-fundamentos/que-es-el-braille'),
+      },
+      {
+        slug: 'las-series',
+        titulo: 'Las series del braille',
+        manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },
+        Contenido: mdx('01-fundamentos/las-series'),
+      },
+      {
+        slug: 'mayusculas-y-numeros',
+        titulo: 'Mayúsculas y números',
+        manual: { ninguna: 'este subtema no tiene un apartado propio. El manual da por sabido el braille básico.' },
+        Contenido: mdx('01-fundamentos/mayusculas-y-numeros'),
+      },
+      {
+        slug: 'un-signo-varios-significados',
+        titulo: 'Un signo, varios significados',
+        manual: { seccion: 'Primera parte › Propósito y principios generales', parrafos: 'A-9' },
+        Contenido: mdx('01-fundamentos/un-signo-varios-significados'),
+      },
+    ],
+  },
+  {
+    numero: 2,
+    slug: 'notas-valores-y-silencios',
+    titulo: 'Notas, valores y silencios',
+    temas: [
+      {
+        slug: 'nombre-y-duracion',
+        titulo: 'Nombre y duración de las notas',
+        manual: { seccion: SIGNOS_BASICOS, parrafos: '1-1', tabla: 'Tabla 1 A' },
+        Contenido: mdx('02-notas-valores-silencios/nombre-y-duracion'),
+      },
+      {
+        slug: 'corcheas-negras-blancas-redondas',
+        titulo: 'Corcheas, negras, blancas y redondas',
+        manual: { seccion: SIGNOS_BASICOS, parrafos: '1-1', tabla: 'Tabla 1 A' },
+        Contenido: mdx('02-notas-valores-silencios/corcheas-negras-blancas-redondas'),
+      },
+      {
+        slug: 'dos-valores-por-signo',
+        titulo: 'Cada signo, dos valores',
+        manual: { seccion: SIGNOS_BASICOS, parrafos: '1-1', tabla: 'Tabla 1 A' },
+        Contenido: mdx('02-notas-valores-silencios/dos-valores-por-signo'),
+      },
+      {
+        slug: 'silencios',
+        titulo: 'Los silencios',
+        manual: { seccion: SIGNOS_BASICOS, tabla: 'Tabla 1 A' },
+        Contenido: mdx('02-notas-valores-silencios/silencios'),
+      },
+      {
+        slug: 'compases-y-barra-final',
+        titulo: 'Compases y barra final',
+        manual: { seccion: 'Primera parte › IX. Signos de barras de compás y repeticiones › A. Barras de compás', parrafos: '9-1', tabla: 'Tabla 9 A' },
+        Contenido: mdx('02-notas-valores-silencios/compases-y-barra-final'),
+      },
+      {
+        slug: 'puntillo',
+        titulo: 'El puntillo',
+        manual: { seccion: SIGNOS_BASICOS, parrafos: '1-2' },
+        Contenido: mdx('02-notas-valores-silencios/puntillo'),
+      },
+      {
+        slug: 'signos-de-valor',
+        titulo: 'Separación de valores y signos de valor mayor y menor',
+        manual: { seccion: SIGNOS_BASICOS, parrafos: '1-4 a 1-6', tabla: 'Tabla 1 A' },
+        Contenido: mdx('02-notas-valores-silencios/signos-de-valor'),
+      },
+    ],
+  },
+]
+
+export interface TemaUbicado {
+  capitulo: Capitulo
+  tema: Tema
+  ruta: string
+}
+
+/** Todos los temas en orden de lectura, para "Anterior / Siguiente". */
+export const temasEnOrden: TemaUbicado[] = capitulos.flatMap((capitulo) =>
+  capitulo.temas.map((tema) => ({ capitulo, tema, ruta: `/${capitulo.slug}/${tema.slug}` })),
+)

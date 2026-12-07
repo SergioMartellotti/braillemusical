@@ -1,0 +1,9 @@
+# Para hostings con Apache (por ejemplo HostGator):
+# cualquier dirección que no sea un archivo real se responde con index.html,
+# así funcionan las direcciones de cada tema al entrar directo o recargar.
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]

@@ -1,0 +1,43 @@
+Los puntos 3 y 6 permiten solo cuatro combinaciones, pero las figuras musicales son más. La solución de la musicografía braille es que **cada signo de nota (y de silencio) representa dos valores**: uno grande y uno chico.
+
+## Los pares de valores
+
+<div className="tabla-contenedor">
+<table>
+  <caption>Qué dos valores representa cada signo</caption>
+  <thead>
+    <tr>
+      <th scope="col">Puntos de duración</th>
+      <th scope="col">Valor mayor</th>
+      <th scope="col">Valor menor</th>
+      <th scope="col">Ejemplo con do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Puntos 3 y 6</th><td>Redonda</td><td>Semicorchea</td><td><Signo puntos="13456" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Punto 3</th><td>Blanca</td><td>Fusa</td><td><Signo puntos="1345" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Punto 6</th><td>Negra</td><td>Semifusa</td><td><Signo puntos="1456" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Ninguno</th><td>Corchea</td><td>Garrapatea</td><td><Signo puntos="145" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</div>
+
+Es decir: el signo de la redonda también es el de la semicorchea, el de la blanca también es el de la fusa, el de la negra también es el de la semifusa, y el de la corchea también es el de la garrapatea.
+
+## ¿Cómo se sabe cuál de los dos es?
+
+Lo deduce quien lee, a partir del compás. En general es fácil: en un compás de 4/4 no pueden entrar cuatro redondas, así que si aparecen cuatro signos de redonda seguidos de otras notas, son semicorcheas.
+
+Por ejemplo, este compás de 4/4 tiene un do blanca y ocho semicorcheas (re, mi, fa, sol, la, si, do, re). Las semicorcheas se escriben con los signos de redonda:
+
+<div className="ejemplo">
+  <p><Signos puntos="1345 1356 12346 123456 12356 2346 23456 13456 1356" mostrarPuntos /></p>
+</div>
+
+Una blanca ocupa dos tiempos; si los ocho signos siguientes fueran redondas, el compás tendría treinta y cuatro tiempos. Por eso solo pueden ser semicorcheas.
+
+Cuando el contexto no alcanza para deducirlo, se usan signos especiales que vemos en el subtema [Separación de valores y signos de valor mayor y menor](/notas-valores-y-silencios/signos-de-valor).
+
+<Nota>
+  <p>En estos ejemplos todavía no escribimos los signos de octava, que indican la altura de cada nota. Los vemos en el tema 3.</p>
+</Nota>
