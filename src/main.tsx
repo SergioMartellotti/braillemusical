@@ -12,7 +12,7 @@ import './estilos/base.css'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MDXProvider components={componentesMdx}>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route element={<Disposicion />}>
             <Route index element={<Inicio />} />
