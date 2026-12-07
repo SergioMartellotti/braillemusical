@@ -18,6 +18,8 @@
   --pendiente-fondo: #fff4d6;
   --pendiente-borde: #8a5a00;
   --punto-vacio: #d8d3c7;
+  --bien: #1b6e2f;
+  --mal: #a4251c;
 
   --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --fuente-braille: 'Segoe UI Symbol', 'Apple Braille', 'DejaVu Sans', 'Noto Sans Symbols 2', sans-serif;
@@ -40,6 +42,8 @@
     --pendiente-fondo: #3a2e10;
     --pendiente-borde: #f0c060;
     --punto-vacio: #3b3f47;
+    --bien: #86d99a;
+    --mal: #ffb4a9;
   }
 }
 
@@ -193,7 +197,7 @@ h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
 .en-esta-pagina ul { margin: 0; padding-left: 1.25rem; }
 
 /* ---- Tablas ---- */
-.tabla-contenedor { overflow-x: auto; margin: 1.25rem 0; }
+.tabla-contenedor { overflow-x: auto; margin: 1.25rem 0; position: relative; } /* relative: el texto para lectores (sr-only) queda dentro y no ensancha la página */
 table { border-collapse: collapse; min-width: 50%; }
 caption { text-align: left; font-weight: 700; padding-bottom: 0.4rem; }
 th, td { border: 1px solid var(--borde); padding: 0.4rem 0.75rem; text-align: left; vertical-align: middle; }
@@ -212,8 +216,10 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 .signo__punto--sin-relieve { fill: var(--texto-suave); }
 .signos--con-puntos { display: inline-flex; flex-wrap: wrap; row-gap: 0.3rem; vertical-align: top; }
 .signo { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding-inline: 0.14em; }
-.signo .signo__dibujo { width: 1.3em; height: 1.95em; }
-.signo__numeros { font-size: 0.7rem; color: var(--texto-suave); white-space: nowrap; }
+.signo .signo__dibujo { width: 1.6em; height: 2.4em; }
+.signo__numeros { font-size: 0.85rem; color: var(--texto-suave); white-space: nowrap; }
+/* Signos de 4 puntos o más: números un poco más chicos, para que no sean más anchos que la celda. */
+.signo__numeros--largo { font-size: 0.72rem; letter-spacing: -0.02em; }
 
 /* Alto contraste de Windows: los colores los decide el sistema. */
 @media (forced-colors: active) {
@@ -235,6 +241,64 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 }
 .partitura__descripcion > :first-child { margin-top: 0; }
 .partitura .pendiente { margin: 0.75rem 0; }
+
+/* ---- Ejercicios ---- */
+.ejercicio {
+  margin: 1.5rem 0; padding: 1rem 1.25rem;
+  border: 2px solid var(--borde); border-radius: 8px; background: var(--fondo-suave);
+}
+.ejercicio__consigna { margin-top: 0; font-weight: 600; }
+.ejercicio__modos { border: 1px solid var(--borde); border-radius: 6px; padding: 0.5rem 1rem 0.75rem; margin: 0 0 0.5rem; }
+.ejercicio__modos legend { font-weight: 600; padding: 0 0.3rem; }
+.ejercicio__modo { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+.ejercicio__modo input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--acento); flex: none; }
+.ejercicio__ayuda { font-size: 0.9rem; color: var(--texto-suave); margin: 0 0 1rem; }
+.ejercicio__preguntas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.ejercicio__pregunta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.ejercicio__etiqueta { min-width: 8rem; font-weight: 600; }
+.ejercicio__campo {
+  font: inherit; width: 5.5rem; min-height: 2.75rem; padding: 0.3rem 0.6rem;
+  color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
+}
+.ejercicio__campo[aria-invalid="true"] { border-color: var(--mal); }
+.ejercicio__dibujo { line-height: 1; display: inline-flex; gap: 0.3rem; }
+.ejercicio__estado { font-weight: 600; min-width: 9.5rem; }
+.ejercicio__estado--bien { color: var(--bien); }
+.ejercicio__estado--mal { color: var(--mal); }
+.ejercicio__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.ejercicio__acciones button {
+  font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0.4rem 1rem; cursor: pointer;
+  color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
+}
+.ejercicio__acciones button:first-child { color: var(--fondo); background: var(--acento); border-color: var(--acento); }
+/* Botón activado: además del color, un borde más grueso (se ve también en alto contraste). */
+.ejercicio__acciones button[aria-pressed="true"] {
+  background: var(--acento-fondo); border: 4px solid var(--acento); padding: calc(0.4rem - 2px) calc(1rem - 2px);
+}
+.ejercicio__resultado { min-height: 1.5em; font-weight: 600; margin: 0.75rem 0 0; }
+.ejercicio__solucion { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.6rem; border-left: 2px solid var(--borde); }
+/* La celda que se escribe y la de la respuesta, del mismo tamaño. En la respuesta, los números
+   van al costado (no debajo) para que la fila no quede más alta que el campo. */
+.ejercicio__dibujo .signo__dibujo,
+.ejercicio__solucion .signo__dibujo { width: 1.6rem; height: 2.4rem; }
+.ejercicio__solucion .signos__dibujos { vertical-align: middle; }
+/* Respuesta en su propio renglón (ejercicios de varios signos), alineada con el campo. */
+.ejercicio__solucion--debajo {
+  flex: 0 0 auto; width: calc(100% - var(--sangria, 0px)); margin-left: var(--sangria, 0px);
+  flex-wrap: wrap;
+}
+.ejercicio__solucion-oculta { display: inline-flex; align-items: center; gap: 0.4rem; }
+.ejercicio__reserva { visibility: hidden; display: inline-flex; }
+.ejercicio__reserva .signo__dibujo { width: 1.6rem; height: 2.4rem; }
+/* Respuestas largas: las celdas pasan al renglón siguiente en vez de salirse del ancho. */
+.ejercicio__dibujo, .ejercicio__solucion .signos__dibujos { flex-wrap: wrap; max-width: 100%; }
+.ejercicio__solucion .signos { max-width: 100%; }
+.ejercicio__pregunta--apilada .ejercicio__etiqueta { flex-basis: 100%; }
+.ejercicio__campo { max-width: 100%; }
+@media (max-width: 40rem) {
+  .ejercicio__solucion--debajo { --sangria: 0px; }
+}
+.ejercicio__solucion-numeros { font-size: 0.85rem; color: var(--texto-suave); }
 
 /* ---- Celda ampliada ---- */
 .celdas { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.25rem 0; }
