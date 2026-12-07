@@ -1,0 +1,106 @@
+# Proyecto: BrailleMusical
+
+Sitio web para enseñar **musicografía braille** a personas de toda Latinoamérica, muchas de ellas con discapacidad visual. Dominio a futuro: [www.braillemusical.com](https://www.braillemusical.com) (todavía no lo compré).
+
+- Carpeta local: `C:\Users\Sergio\Desktop\web-braille\web-braille` (donde está `package.json`).
+- Repositorio: https://github.com/sergiomartellotti/braillemusical
+- GitHub Pages: https://sergiomartellotti.github.io/braillemusical/
+
+## La idea
+
+Explicar el *Nuevo Manual Internacional de Musicografía Braille* (Unión Mundial de Ciegos, compilado por Bettye Krolick, traducción de la ONCE de 1998). El manual no es pedagógico: no está ordenado para aprender y tiene saltos bruscos de dificultad. Por eso el sitio sigue el orden de **mi curso de 12 clases** ("Introducción a la Musicografía braille", Biblioteca Braille Digital y Parlante de la Prov. de Bs. As.), pero **cada explicación siempre indica qué parte del manual está explicando**.
+
+Fuentes: el PDF del manual y el PDF de las 12 clases.
+
+Diseño de referencia: https://ellibrodepython.com/introduccion-python, con un índice a la izquierda de temas desplegables que contienen subtemas.
+
+## La accesibilidad es la prioridad número uno
+
+Hay que ser muy, muy cuidadosos. La meta es WCAG 2.2 nivel AA, y que funcione de verdad con NVDA, JAWS, VoiceOver y TalkBack.
+
+Decisiones ya tomadas:
+
+- **Índice lateral:** cada tema es un `<button>` con `aria-expanded` y `aria-controls`, que despliega una lista de enlaces (el patrón "disclosure"). **No usar `role="tree"`**. El usuario decide si despliega o sigue navegando en ese nivel. El tema de la página actual se despliega solo, y el subtema actual lleva `aria-current="page"`.
+- **Estructura de cada página:**
+  - un enlace "Saltar al contenido";
+  - regiones bien marcadas: header, nav, main y footer;
+  - un `h1` por página y un `h2` por cada parte;
+  - un mini índice "En esta página", que se arma solo a partir de los `h2`;
+  - navegación "Anterior / Siguiente" al final.
+- **Cambio de página (es una SPA):** se actualiza `document.title` y el foco pasa al `h1`. Lo hace el hook `usePagina`.
+- **Signos braille:**
+  - El lector de pantalla los lee **punto por punto**: "puntos 1 4 5"; "punto 3" si es un solo punto; "espacio" si es una celda vacía. Varios signos seguidos se separan con coma.
+  - Visualmente se muestra el carácter braille Unicode, con `aria-hidden`, porque los lectores leen mal el Unicode braille.
+  - El texto se arma en un solo lugar: `describirSigno()` en `src/componentes/braille.ts`.
+- **Pentagramas:** se describen en palabras ("do corchea, re negra…") y siempre van acompañados de su transcripción en braille, que se lee signo por signo. **Las descripciones de las imágenes las escribe Sergio**, para respetar el orden de la signografía. Recordarle siempre si falta describir alguna.
+- **Estilos:**
+  - CSS propio con variables, sin Tailwind ni Bootstrap;
+  - modo claro y oscuro según la preferencia del sistema;
+  - tamaños en rem y foco bien visible;
+  - respetar `prefers-reduced-motion`.
+- **Comprobaciones:** eslint con `jsx-a11y` en modo estricto, y `npm run prueba:a11y` (axe con Playwright sobre `npm run preview`), en modo claro y oscuro. Igual hacen falta pruebas reales con lectores de pantalla y con usuarios ciegos.
+
+## Tecnología
+
+React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`BrowserRouter`, con `basename = import.meta.env.BASE_URL`).
+
+- `src/contenido/estructura.ts` define los temas, los subtemas y la referencia al manual de cada uno.
+- `src/contenido/**.mdx` tiene el texto de cada subtema.
+- Componentes disponibles en el MDX sin importarlos:
+  - `<Signo puntos="145" />` y `<Signos puntos="1456 156 _ 126 13" mostrarPuntos />` (`_` es una celda vacía);
+  - `<Celda puntos="145" numerar />`;
+  - `<Nota>`;
+  - `<Pendiente>` (marca un ejemplo o una descripción que falta).
+- `RefManual` muestra "En el manual: Primera parte › I. Signos básicos › A. Notas y silencios; párrafo 1-1; Tabla 1 A". Se citan los **párrafos numerados** del manual (1-1, 9-1, A-9), no las páginas.
+
+**Nombres:** en el sitio hay **temas** (1, 2…) y **subtemas** (2.1, 2.2…). En ningún lado del sitio debe aparecer la palabra "capítulo". En el código, por razones históricas, los temas se llaman `capitulos` y los subtemas `temas` (pendiente: renombrar con cuidado para que coincida).
+
+**Tono del contenido:** cercano pero técnico, y sin demasiada formalidad. En español neutro, para toda Latinoamérica, sin voseo: preferir formas impersonales ("escribimos", "se usa"). Con Sergio, hablar en rioplatense.
+
+## Contenido actual
+
+Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguiendo las clases.
+
+- **Inicio:** bienvenida y "Cómo usar este sitio" (navegación con lector, cómo se leen los signos, referencias al manual).
+- **1. Fundamentos del braille:**
+  - 1.1 ¿Qué es el braille?
+  - 1.2 Las series del braille
+  - 1.3 Mayúsculas y números
+  - 1.4 Un signo, varios significados
+- **2. Notas, valores y silencios:**
+  - 2.1 Nombre y duración de las notas
+  - 2.2 Corcheas, negras, blancas y redondas
+  - 2.3 Cada signo, dos valores
+  - 2.4 Los silencios
+  - 2.5 Compases y barra final
+  - 2.6 El puntillo
+  - 2.7 Separación de valores y signos de valor mayor y menor
+
+Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
+
+- **Notas en corchea:** do 145, re 15, mi 124, fa 1245, sol 125, la 24, si 245.
+- **Otras figuras:** negra = corchea + 6; blanca = corchea + 3; redonda = corchea + 3 y 6.
+- **Silencios:** redonda/semicorchea 134; blanca/fusa 136; negra/semifusa 1236; corchea/garrapatea 1346.
+- **Otros signos:** puntillo 3; barra final 126-13; separación de valores 126-2; valor mayor 45-126-2; valor menor 6-126-2; mayúscula 46; signo de número 3456.
+
+## Pendientes
+
+1. **Pentagramas y ejemplos de las clases:** los describe Sergio. Los tres `<Pendiente>` del subtema 2.7 (ejemplos 1-4, 1-5 y 1-6 del manual) esperan su descripción y la transcripción.
+2. **Ejemplos del tema 2.** Los ejemplos de compases los escribió una sesión anterior, sin signos de octava (una nota aclara que se ven en el tema 3). Sergio tiene que revisarlos.
+3. **Posible error en la Clase 3:** dice que el signo de octava va "detrás" de la nota, pero el manual (párrafo 1-9) dice "antes". Revisarlo al armar el tema 3.
+4. **GitHub Pages.** `base: process.env.BASE_PATH ?? '/'` en `vite.config.ts`; router con `basename`; `.github/workflows/publicar.yml` compila con `BASE_PATH=/<repo>/`, copia `index.html` a `404.html` y publica con `actions/deploy-pages`. Settings › Pages › Source tiene que estar en "GitHub Actions".
+5. **Hosting definitivo:** HostGator Argentina, plan Negocios (todavía no contratado). Ya está `public/.htaccess`, que redirige las rutas a `index.html` en Apache. Para publicar ahí: `npm run build` (sin `BASE_PATH`) y subir el contenido de `dist` a `public_html`.
+6. **Ideas para más adelante:**
+   - tabla de signos con buscador en las dos direcciones (puntos → significado y nombre → signo);
+   - glosario que muestre cómo se escribe cada cosa;
+   - más temas siguiendo las clases (octavas y claves, compás y armaduras, ligaduras, articulaciones, matices, adornos, digitación, barras y repeticiones, acordes, teclado, trémolos, segno y coda).
+7. **Ejercicios con autocorrección (más adelante).** Tres formas de responder:
+   - escribir los números de los puntos, que funciona en cualquier dispositivo;
+   - teclado tipo Perkins con F-D-S y J-K-L, solo con teclado físico;
+   - seis casillas en pantalla para celulares.
+
+   La corrección se anuncia con una región `aria-live`.
+
+## Forma de trabajo
+
+Avanzamos de a poco: armamos un tema, Sergio lo prueba (también con lector de pantalla), y recién después pasamos al siguiente. Antes de dar algo por terminado, correr `npm run lint`, `npm run build` y `npm run prueba:a11y`.
