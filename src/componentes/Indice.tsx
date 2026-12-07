@@ -3,7 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { capitulos } from '../contenido/estructura'
 
 /**
- * Índice lateral del curso.
+ * Índice lateral del sitio.
  * Cada capítulo es un botón que despliega u oculta su lista de temas
  * (patrón "disclosure": el lector anuncia "contraído" / "expandido").
  * El capítulo de la página actual se despliega solo.

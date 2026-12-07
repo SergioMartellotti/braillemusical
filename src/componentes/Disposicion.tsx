@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { Indice } from './Indice'
+import { BotonTema } from './BotonTema'
 
 /** Estructura común de todas las páginas: salto al contenido, encabezado, índice, contenido y pie. */
 export function Disposicion() {
@@ -14,18 +15,21 @@ export function Disposicion() {
           <span className="cabecera__logo" aria-hidden="true">⠃⠍</span>
           BrailleMusical
         </Link>
-        <button
-          type="button"
-          className="cabecera__menu"
-          aria-expanded={menuAbierto}
-          aria-controls="indice"
-          onClick={() => setMenuAbierto((a) => !a)}
-        >
-          Índice
-        </button>
+        <div className="cabecera__acciones">
+          <BotonTema />
+          <button
+            type="button"
+            className="cabecera__boton cabecera__menu"
+            aria-expanded={menuAbierto}
+            aria-controls="indice"
+            onClick={() => setMenuAbierto((a) => !a)}
+          >
+            Índice
+          </button>
+        </div>
       </header>
       <div className="disposicion">
-        <nav id="indice" aria-label="Índice del curso" className={menuAbierto ? 'indice indice--abierto' : 'indice'}>
+        <nav id="indice" aria-label="Índice" className={menuAbierto ? 'indice indice--abierto' : 'indice'}>
           <Indice alElegir={() => setMenuAbierto(false)} />
         </nav>
         <main id="contenido" tabIndex={-1} className="contenido">
@@ -34,8 +38,7 @@ export function Disposicion() {
       </div>
       <footer className="pie">
         <p>
-          BrailleMusical. Curso de musicografía braille basado en el <cite>Nuevo Manual Internacional de
-          Musicografía Braille</cite> (Unión Mundial de Ciegos).
+          BrailleMusical
         </p>
       </footer>
     </>

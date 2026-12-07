@@ -1,0 +1,40 @@
+Con los signos de las series ya podemos escribir palabras. La idea es muy simple: se coloca una celda braille al lado de la otra, en el mismo orden en que se escriben las letras.
+
+## Una letra al lado de la otra
+
+Veamos cómo se va armando la palabra *alas*, agregando una letra por vez. Las letras usadas son la *a* (punto 1), la *l* (puntos 1 2 3, de la serie 2) y la *s* (puntos 2 3 4, de la serie 2):
+
+<Tabla>
+<table>
+  <caption>Formación de la palabra alas, letra por letra</caption>
+  <thead>
+    <tr><th scope="col">Palabra</th><th scope="col">En braille</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">a</th><td><Signos puntos="1" mostrarPuntos /></td></tr>
+    <tr><th scope="row">al</th><td><Signos puntos="1 123" mostrarPuntos /></td></tr>
+    <tr><th scope="row">ala</th><td><Signos puntos="1 123 1" mostrarPuntos /></td></tr>
+    <tr><th scope="row">alas</th><td><Signos puntos="1 123 1 234" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+Las celdas de una misma palabra van pegadas, sin nada entre ellas.
+
+## El espacio entre palabras
+
+Para separar una palabra de otra se deja **una celda vacía**, es decir, una celda sin ningún punto en relieve. Cumple la misma función que el espacio en blanco en la escritura en tinta.
+
+Por ejemplo, *alas blancas* se escribe así:
+
+<div className="ejemplo">
+  <p><Signos puntos="1 123 1 234 _ 12 123 1 1345 14 1 234" mostrarPuntos /></p>
+</div>
+
+Primero vienen las cuatro celdas de *alas*; después, la celda vacía; y por último las siete celdas de *blancas*: *b* (puntos 1 2), *l* (puntos 1 2 3), *a* (punto 1), *n* (puntos 1 3 4 5), *c* (puntos 1 4), *a* (punto 1) y *s* (puntos 2 3 4).
+
+<Nota>
+  <p>La celda vacía también es importante en la música: en musicografía braille, por ejemplo, la barra de compás se representa dejando una celda vacía entre un compás y el siguiente (lo vemos en el subtema [2.5. Compases y barra final](/notas-valores-y-silencios/compases-y-barra-final)). Por eso conviene acostumbrarse desde ahora a reconocerla.</p>
+</Nota>
+
+Todos estos signos representan letras minúsculas. En el subtema siguiente vemos cómo se escriben las mayúsculas y los números.

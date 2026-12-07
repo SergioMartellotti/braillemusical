@@ -3,9 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="BrailleMusical: curso accesible de musicografía braille, basado en el Nuevo Manual Internacional de Musicografía Braille." />
+    <meta name="description" content="BrailleMusical: explicaciones, ejemplos y ejercicios de musicografía braille, con referencias al Nuevo Manual Internacional de Musicografía Braille." />
     <meta name="color-scheme" content="light dark" />
     <title>BrailleMusical</title>
+    <script>
+      // Aplica el modo claro u oscuro elegido antes de dibujar la página (evita un destello).
+      try {
+        var t = localStorage.getItem('braillemusical:tema')
+        if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
