@@ -200,15 +200,23 @@ th, td { border: 1px solid var(--borde); padding: 0.4rem 0.75rem; text-align: le
 thead th { background: var(--fondo-suave); }
 
 /* ---- Signos braille ---- */
-.signos__braille {
-  font-family: var(--fuente-braille);
-  font-size: 1.6em; line-height: 1; letter-spacing: 0.08em;
-  vertical-align: -0.12em;
+/* Cada celda es un SVG del tamaño del texto: puntos grandes = en relieve,
+   puntos chicos = posiciones sin relieve (como en el manual y las clases).
+   Las celdas van pegadas, como en el papel: entre celda y celda queda un poco
+   más de aire que entre las dos columnas de una misma celda, nada más. */
+.signos__dibujos { display: inline-flex; gap: 0.2em; vertical-align: -0.35em; }
+.signo__dibujo { width: 1em; height: 1.5em; flex: none; }
+.signo__punto { fill: var(--texto); }
+.signo__punto--sin-relieve { fill: var(--texto-suave); }
+.signos--con-puntos { display: inline-flex; flex-wrap: wrap; row-gap: 0.3rem; vertical-align: top; }
+.signo { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding-inline: 0.14em; }
+.signo .signo__dibujo { width: 1.3em; height: 1.95em; }
+.signo__numeros { font-size: 0.7rem; color: var(--texto-suave); white-space: nowrap; }
+
+/* Alto contraste de Windows: los colores los decide el sistema. */
+@media (forced-colors: active) {
+  .signo__punto, .signo__punto--sin-relieve { fill: CanvasText; }
 }
-.signos--con-puntos { display: inline-flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; vertical-align: top; }
-.signo { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2rem; }
-.signo__numeros { font-size: 0.75rem; color: var(--texto-suave); white-space: nowrap; }
-.signo--vacio .signos__braille { outline: 1px dashed var(--borde); min-width: 0.8em; }
 
 .ejemplo {
   margin: 1rem 0; padding: 0.75rem 1rem;

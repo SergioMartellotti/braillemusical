@@ -1,4 +1,4 @@
-import { aUnicode, CELDA_VACIA, describirSigno, numerosSigno, separarSignos } from './braille'
+import { CELDA_VACIA, describirSigno, numerosSigno, puntosEnRelieve, separarSignos } from './braille'
 
 interface SignosProps {
   /** Uno o más signos: "145" o "1456 156 _ 126 13". "_" = celda vacía. */
@@ -7,9 +7,35 @@ interface SignosProps {
   mostrarPuntos?: boolean
 }
 
+// Posición (x, y) de cada punto en el dibujo, dentro de un viewBox de 12 × 18.
+const POSICIONES: [string, number, number][] = [
+  ['1', 3, 3], ['2', 3, 9], ['3', 3, 15],
+  ['4', 9, 3], ['5', 9, 9], ['6', 9, 15],
+]
+
+/**
+ * Dibujo de un signo, del tamaño del texto: los puntos en relieve son grandes
+ * y los que no van se marcan con un punto chico, como en el manual y las clases.
+ * Es decorativo: lo que lee el lector de pantalla está en el texto oculto.
+ */
+function DibujoSigno({ puntos }: { puntos: string }) {
+  const relieve = puntosEnRelieve(puntos)
+  return (
+    <svg className="signo__dibujo" viewBox="0 0 12 18" aria-hidden="true" focusable="false">
+      {POSICIONES.map(([n, x, y]) =>
+        relieve.has(n) ? (
+          <circle key={n} cx={x} cy={y} r="2.3" className="signo__punto" />
+        ) : (
+          <circle key={n} cx={x} cy={y} r="0.8" className="signo__punto signo__punto--sin-relieve" />
+        ),
+      )}
+    </svg>
+  )
+}
+
 /**
  * Muestra signos braille.
- * - Visualmente: el carácter braille Unicode (oculto para lectores de pantalla).
+ * - Visualmente: un dibujo de cada celda (oculto para lectores de pantalla).
  * - Para lectores de pantalla y líneas braille: el texto "puntos 1 4 5".
  *   Varios signos se separan con coma, lo que produce una pausa al leer.
  */
@@ -19,8 +45,8 @@ export function Signos({ puntos, mostrarPuntos = false }: SignosProps) {
   if (!mostrarPuntos) {
     return (
       <span className="signos">
-        <span className="signos__braille" aria-hidden="true">
-          {signos.map(aUnicode).join('')}
+        <span className="signos__dibujos" aria-hidden="true">
+          {signos.map((s, i) => <DibujoSigno key={i} puntos={s} />)}
         </span>
         <span className="sr-only">{signos.map(describirSigno).join(', ')}</span>
       </span>
@@ -31,7 +57,7 @@ export function Signos({ puntos, mostrarPuntos = false }: SignosProps) {
     <span className="signos signos--con-puntos">
       {signos.map((s, i) => (
         <span key={i} className={s === CELDA_VACIA ? 'signo signo--vacio' : 'signo'}>
-          <span className="signos__braille" aria-hidden="true">{aUnicode(s)}</span>
+          <DibujoSigno puntos={s} />
           <span className="signo__numeros" aria-hidden="true">{numerosSigno(s)}</span>
           <span className="sr-only">
             {describirSigno(s)}

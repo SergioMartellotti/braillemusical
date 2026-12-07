@@ -110,4 +110,5 @@ Los commits y los push los hace Sergio: no commitear ni pushear, solo avisar qu�
 Material de referencia (fuera del repo; no subirlo a GitHub):
 - Manual: `C:\Users\Sergio\Downloads\nuevo_manual_musicografia.pdf` (301 págs.; la Tabla 1 está en la pág. 220, los párrafos 1-1 a 1-13 en las págs. 13-16).
 - Las 12 clases en un solo PDF: `C:\Users\Sergio\Downloads\12 Clases.pdf` (72 págs.). También por separado en `C:\Users\Sergio\Desktop\web-braille\Clase\`, y los trabajos prácticos en `...\Tps\`.
+- Braille literario (mayúsculas, números, signos ortográficos): `C:\Users\Sergio\Downloads\B2. Signografia basica de las lenguas cooficiales espanolas V3.pdf` (Documento técnico B 2, Comisión Braille Española, ONCE, v3, junio de 2023; cap. 7 mayúsculas, cap. 8 números). En el sitio se cita con el enlace a https://educacion.once.es/recursos-documentacion/documentacion/documentos-braille-y-didactica/signografia-braille
 - Los signos braille y los pentagramas son imágenes: el texto se extrae con `pdftotext -enc UTF-8` y las páginas se miran renderizándolas con PyMuPDF (`fitz`).

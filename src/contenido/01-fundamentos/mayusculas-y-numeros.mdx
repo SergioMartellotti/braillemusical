@@ -2,9 +2,11 @@ Los signos de la serie 1 representan letras minúsculas. Para escribir mayúscul
 
 ## El signo de mayúscula
 
-El signo de mayúscula está formado por los puntos 4 y 6: <Signo puntos="46" mostrarPuntos />. Colocado antes de una letra, indica que esa letra es mayúscula.
+El signo de mayúscula está formado por los puntos 4 y 6: <Signo puntos="46" mostrarPuntos />. Colocado antes de una letra, indica que esa letra es mayúscula. Va pegado a la letra, sin celda vacía en medio.
 
 Por ejemplo, la *A* mayúscula se escribe con el signo de mayúscula seguido de la *a*: <Signos puntos="46 1" mostrarPuntos />.
+
+Para ver más ejemplos, cómo se escriben las siglas y otros usos de la mayúscula, se puede consultar el capítulo 7 ("Signo de mayúscula") del documento técnico *Signografía básica* de la ONCE (ver [Para saber más](#para-saber-mas)).
 
 ## El signo de número
 
@@ -33,12 +35,38 @@ Colocado antes de un signo de la serie 1, lo convierte en una cifra: la *a* pasa
 </table>
 </div>
 
-Para un número de varias cifras, el signo de número se escribe una sola vez, al principio. Por ejemplo, 1888 (el año de la conferencia internacional de musicografía braille de Colonia, una de las que dieron origen al manual) se escribe:
+## Números de varias cifras
+
+Para un número de varias cifras, el signo de número se escribe **una sola vez, al principio**, y las cifras van pegadas una detrás de otra. Por ejemplo, 1888 (el año de la conferencia internacional de musicografía braille de Colonia, una de las que dieron origen al manual) se escribe:
 
 <div className="ejemplo">
   <p><Signos puntos="3456 1 125 125 125" mostrarPuntos /></p>
 </div>
 
+Cuando el original separa los grupos de tres cifras (por ejemplo, 501.439.678 o 501 439 678), en braille se separan con el punto 3. El signo de número sigue escribiéndose una sola vez:
+
+<div className="ejemplo">
+  <p><Signos puntos="3456 15 245 1 3 145 14 24 3 124 1245 125" mostrarPuntos /></p>
+</div>
+
+## Dónde termina un número
+
+El signo de número vale para todas las cifras que lo siguen, hasta que aparece un espacio en blanco u otro signo que no sea una cifra. Por eso, si hay dos números separados por un espacio, cada uno lleva su propio signo de número. Por ejemplo, 9 y 315:
+
+<div className="ejemplo">
+  <p><Signos puntos="3456 24 _ 3456 14 1 15" mostrarPuntos /></p>
+</div>
+
+Si un número termina y enseguida empieza otro, sin espacio entre ellos, se escribe **un nuevo signo de número**: así se marca dónde termina uno y empieza el siguiente. Por ejemplo, en el número de teléfono 49-900 000 000, el prefijo 49 y el resto del número se escriben así (el guion no se transcribe):
+
+<div className="ejemplo">
+  <p><Signos puntos="3456 145 24 3456 24 245 245 245 245 245 245 245 245" mostrarPuntos /></p>
+</div>
+
 <Nota>
   <p>En música también se usan números escritos en la parte baja de la celda (con los signos de la serie 5), por ejemplo en las indicaciones de compás. Los veremos en el tema 4.</p>
 </Nota>
+
+## Para saber más
+
+Las reglas de mayúsculas y números de este subtema están en el *Documento técnico B 2: Signografía básica de las lenguas cooficiales españolas* (Comisión Braille Española, ONCE, versión 3, junio de 2023): el capítulo 7 trata el signo de mayúscula y el apartado 8.1, los números arábigos. Se puede descargar desde la página [Signografía braille de la ONCE](https://educacion.once.es/recursos-documentacion/documentacion/documentos-braille-y-didactica/signografia-braille).

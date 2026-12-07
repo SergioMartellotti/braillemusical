@@ -27,6 +27,16 @@ export function separarSignos(secuencia: string): string[] {
   return secuencia.trim().split(/\s+/).filter(Boolean)
 }
 
+/**
+ * Los puntos en relieve de un signo, validados: "145" -> {"1","4","5"}.
+ * La celda vacía "_" no tiene ninguno.
+ */
+export function puntosEnRelieve(puntos: string): Set<string> {
+  if (puntos === CELDA_VACIA) return new Set()
+  aUnicode(puntos) // valida que solo haya puntos del 1 al 6
+  return new Set(puntos)
+}
+
 /** Los puntos ordenados: "541" -> ["1","4","5"]. */
 export function ordenarPuntos(puntos: string): string[] {
   return [...new Set(puntos)].sort()
@@ -44,7 +54,11 @@ export function describirSigno(puntos: string): string {
   return `${lista.length === 1 ? 'punto' : 'puntos'} ${lista.join(' ')}`
 }
 
-/** Solo los números, para mostrar visualmente: "145" -> "1 4 5". */
+/**
+ * Solo los números, para mostrar visualmente debajo del dibujo: "145" -> "145".
+ * Van juntos, sin espacios, para que la etiqueta no sea más ancha que la celda
+ * y las celdas puedan ir pegadas.
+ */
 export function numerosSigno(puntos: string): string {
-  return puntos === CELDA_VACIA ? 'espacio' : ordenarPuntos(puntos).join(' ')
+  return puntos === CELDA_VACIA ? 'vacio' : ordenarPuntos(puntos).join('')
 }
