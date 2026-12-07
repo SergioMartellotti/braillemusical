@@ -60,5 +60,5 @@ export function describirSigno(puntos: string): string {
  * y las celdas puedan ir pegadas.
  */
 export function numerosSigno(puntos: string): string {
-  return puntos === CELDA_VACIA ? 'vacio' : ordenarPuntos(puntos).join('')
+  return puntos === CELDA_VACIA ? 'vacío' : ordenarPuntos(puntos).join('')
 }
