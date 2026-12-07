@@ -18,7 +18,7 @@ const POSICIONES: [string, number, number][] = [
  * y los que no van se marcan con un punto chico, como en el manual y las clases.
  * Es decorativo: lo que lee el lector de pantalla está en el texto oculto.
  */
-function DibujoSigno({ puntos }: { puntos: string }) {
+export function DibujoSigno({ puntos }: { puntos: string }) {
   const relieve = puntosEnRelieve(puntos)
   return (
     <svg className="signo__dibujo" viewBox="0 0 12 18" aria-hidden="true" focusable="false">
@@ -58,7 +58,12 @@ export function Signos({ puntos, mostrarPuntos = false }: SignosProps) {
       {signos.map((s, i) => (
         <span key={i} className={s === CELDA_VACIA ? 'signo signo--vacio' : 'signo'}>
           <DibujoSigno puntos={s} />
-          <span className="signo__numeros" aria-hidden="true">{numerosSigno(s)}</span>
+          <span
+            className={s !== CELDA_VACIA && puntosEnRelieve(s).size >= 4 ? 'signo__numeros signo__numeros--largo' : 'signo__numeros'}
+            aria-hidden="true"
+          >
+            {numerosSigno(s)}
+          </span>
           <span className="sr-only">
             {describirSigno(s)}
             {i < signos.length - 1 ? ', ' : ''}

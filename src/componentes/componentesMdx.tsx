@@ -6,6 +6,8 @@ import { Celda } from './Celda'
 import { Nota } from './Nota'
 import { Pendiente } from './Pendiente'
 import { Partitura } from './Partitura'
+import { Ejercicio } from './Ejercicio'
+import { Tabla } from './Tabla'
 
 /** Componentes disponibles en cualquier archivo .mdx sin necesidad de importarlos. */
 export const componentesMdx: MDXComponents = {
@@ -17,4 +19,6 @@ export const componentesMdx: MDXComponents = {
   Nota,
   Pendiente,
   Partitura,
+  Ejercicio,
+  Tabla,
 }

@@ -2,7 +2,7 @@ Los puntos 3 y 6 permiten solo cuatro combinaciones, pero las figuras musicales 
 
 ## Los pares de valores
 
-<div className="tabla-contenedor">
+<Tabla>
 <table>
   <caption>Qué dos valores representa cada signo</caption>
   <thead>
@@ -20,7 +20,7 @@ Los puntos 3 y 6 permiten solo cuatro combinaciones, pero las figuras musicales 
     <tr><th scope="row">Ninguno</th><td>Corchea</td><td>Garrapatea</td><td><Signo puntos="145" mostrarPuntos /></td></tr>
   </tbody>
 </table>
-</div>
+</Tabla>
 
 Es decir: el signo de la redonda también es el de la semicorchea, el de la blanca también es el de la fusa, el de la negra también es el de la semifusa, y el de la corchea también es el de la garrapatea.
 
@@ -72,3 +72,26 @@ Cuando el contexto no alcanza para deducirlo, se usan signos especiales que vemo
 <Nota>
   <p>En estos ejemplos todavía no escribimos los signos de octava, que indican la altura de cada nota. Los vemos en el tema 3.</p>
 </Nota>
+
+## Ejercicio: compases de 4/4
+
+<Ejercicio
+  consigna="Cada pregunta es un compás completo de 4/4. Escribir en braille cada ritmo, todo con la nota do."
+  preguntas={[
+    { etiqueta: 'Negra, corchea, corchea, blanca', respuesta: '1456 145 145 1345' },
+    { etiqueta: 'Blanca, blanca', respuesta: '1345 1345' },
+    { etiqueta: 'Blanca, negra, cuatro semicorcheas', respuesta: '1345 1456 13456 13456 13456 13456' },
+    { etiqueta: 'Negra, corchea, dos semicorcheas, negra, dos semicorcheas, corchea', respuesta: '1456 145 13456 13456 1456 13456 13456 145' },
+  ]}
+/>
+
+## Ejercicio: compases de 3/4
+
+<Ejercicio
+  consigna="Cada pregunta es un compás completo de 3/4. Escribir en braille cada ritmo, todo con la nota do."
+  preguntas={[
+    { etiqueta: 'Negra, negra, negra', respuesta: '1456 1456 1456' },
+    { etiqueta: 'Blanca, corchea, corchea', respuesta: '1345 145 145' },
+    { etiqueta: 'Negra, cuatro semicorcheas, negra', respuesta: '1456 13456 13456 13456 13456 1456' },
+  ]}
+/>

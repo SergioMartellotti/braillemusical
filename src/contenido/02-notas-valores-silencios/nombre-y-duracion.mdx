@@ -16,7 +16,7 @@ El signo de una nota se divide en dos mitades:
 
 Cuando la nota no tiene ninguno de los puntos de abajo (ni el 3 ni el 6), es una **corchea**. Las siete notas en corchea son los signos de la serie 1 que van de la *d* a la *j*: la *d* es do, la *e* es re, la *f* es mi, y así sucesivamente.
 
-<div className="tabla-contenedor">
+<Tabla>
 <table>
   <caption>Las siete notas en corchea</caption>
   <thead>
@@ -32,8 +32,20 @@ Cuando la nota no tiene ninguno de los puntos de abajo (ni el 3 ni el 6), es una
     <tr><th scope="row">Si</th><td>j</td><td><Signo puntos="245" mostrarPuntos /></td></tr>
   </tbody>
 </table>
-</div>
+</Tabla>
 
 <Nota titulo="Para recordar">
   <p>Do es la <em>d</em>. A partir de ahí, las notas siguen el orden del alfabeto: re es la <em>e</em>, mi la <em>f</em>, fa la <em>g</em>, sol la <em>h</em>, la la <em>i</em> y si la <em>j</em>.</p>
 </Nota>
+
+## Ejercicio
+
+<Ejercicio
+  consigna="Escribir en braille estas cuatro notas, todas en corchea."
+  preguntas={[
+    { etiqueta: 'Do en corchea', respuesta: '145' },
+    { etiqueta: 'Re en corchea', respuesta: '15' },
+    { etiqueta: 'Mi en corchea', respuesta: '124' },
+    { etiqueta: 'Sol en corchea', respuesta: '125' },
+  ]}
+/>

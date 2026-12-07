@@ -21,8 +21,16 @@ const rutas = [
 
 const navegador = await chromium.launch()
 let errores = 0
-for (const esquema of ['light', 'dark']) {
-  const contexto = await navegador.newContext({ colorScheme: esquema })
+// Modo claro y oscuro en pantalla de computadora, y modo claro en ancho de celular
+// (360 px, equivale a un zoom grande): ahí aparecen los problemas de desplazamiento horizontal.
+const configuraciones = [
+  { esquema: 'light', ancho: 1280 },
+  { esquema: 'dark', ancho: 1280 },
+  { esquema: 'light', ancho: 360 },
+]
+for (const { esquema: modo, ancho } of configuraciones) {
+  const esquema = ancho === 1280 ? modo : `${modo}, ${ancho}px`
+  const contexto = await navegador.newContext({ colorScheme: modo, viewport: { width: ancho, height: 800 } })
   const pagina = await contexto.newPage()
   for (const ruta of rutas) {
     await pagina.goto(BASE + ruta)
@@ -44,6 +52,12 @@ for (const esquema of ['light', 'dark']) {
     for (const src of rotas) {
       errores++
       console.log(`[${esquema}] ${ruta}: imagen rota ${src}`)
+    }
+    // La página entera no debe desplazarse hacia el costado (WCAG 1.4.10, reflow).
+    const anchoPagina = await pagina.evaluate(() => document.documentElement.scrollWidth)
+    if (anchoPagina > ancho) {
+      errores++
+      console.log(`[${esquema}] ${ruta}: la página se desplaza hacia el costado (${anchoPagina} px de ancho)`)
     }
   }
   await contexto.close()

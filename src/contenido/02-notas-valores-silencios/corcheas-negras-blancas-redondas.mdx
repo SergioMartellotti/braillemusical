@@ -20,7 +20,7 @@ Por ejemplo, el do en las cuatro figuras:
 
 ## Tabla completa
 
-<div className="tabla-contenedor">
+<Tabla>
 <table>
   <caption>Las siete notas en corchea, negra, blanca y redonda</caption>
   <thead>
@@ -42,6 +42,24 @@ Por ejemplo, el do en las cuatro figuras:
     <tr><th scope="row">Si</th><td><Signo puntos="245" mostrarPuntos /></td><td><Signo puntos="2456" mostrarPuntos /></td><td><Signo puntos="2345" mostrarPuntos /></td><td><Signo puntos="23456" mostrarPuntos /></td></tr>
   </tbody>
 </table>
-</div>
+</Tabla>
 
 Con la corchea, la negra, la blanca y la redonda se agotan todas las combinaciones posibles de los puntos 3 y 6: ninguno, solo el 6, solo el 3, o los dos. ¿Y las semicorcheas, fusas y demás figuras? Lo vemos en el próximo subtema.
+
+## Ejercicio
+
+<Ejercicio
+  consigna="Escribir en braille cada nota con la figura indicada."
+  preguntas={[
+    { etiqueta: 'Re negra', respuesta: '156' },
+    { etiqueta: 'Fa blanca', respuesta: '12345' },
+    { etiqueta: 'La corchea', respuesta: '24' },
+    { etiqueta: 'Sol redonda', respuesta: '12356' },
+    { etiqueta: 'Mi negra', respuesta: '1246' },
+    { etiqueta: 'Si blanca', respuesta: '2345' },
+    { etiqueta: 'Do redonda', respuesta: '13456' },
+    { etiqueta: 'Fa corchea', respuesta: '1245' },
+    { etiqueta: 'La blanca', respuesta: '234' },
+    { etiqueta: 'Si redonda', respuesta: '23456' },
+  ]}
+/>
