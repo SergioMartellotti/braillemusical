@@ -44,9 +44,12 @@ for (const { esquema: modo, ancho } of configuraciones) {
     // Imágenes rotas (por ejemplo, un archivo de pentagrama que no carga).
     const rotas = await pagina.evaluate(async () => {
       const r = []
-      for (const img of document.images) {
-        const ok = await fetch(img.src).then((x) => x.ok).catch(() => false)
-        if (!ok) r.push(img.getAttribute('src'))
+      // Las imágenes y también sus versiones para celular (<source> dentro de <picture>).
+      const urls = [...document.images].map((i) => i.src)
+      for (const s of document.querySelectorAll('picture source')) urls.push(new URL(s.getAttribute('srcset'), location.href).href)
+      for (const url of urls) {
+        const ok = await fetch(url).then((x) => x.ok).catch(() => false)
+        if (!ok) r.push(url)
       }
       return r
     })

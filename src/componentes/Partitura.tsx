@@ -26,6 +26,8 @@ interface PartituraProps {
 
 /**
  * Un pentagrama con su descripción en palabras y su transcripción braille.
+ * - Si existe una imagen con el mismo nombre terminado en "-movil" (por ejemplo
+ *   clase-01-ejemplo-03-movil.png), se muestra esa en pantallas angostas.
  * - La descripción es texto visible para todos: así no hace falta un texto
  *   alternativo largo y se mantiene en un solo lugar.
  * - La imagen lleva un texto alternativo corto, para no repetir la descripción.
@@ -33,6 +35,8 @@ interface PartituraProps {
  */
 export function Partitura({ imagen, titulo, braille, children }: PartituraProps) {
   const url = imagen ? IMAGENES[imagen] : undefined
+  // Versión para pantallas angostas (el pentagrama partido en varias líneas): mismo nombre + "-movil".
+  const urlMovil = imagen ? IMAGENES[`${imagen}-movil`] : undefined
   const tieneDescripcion = Children.count(children) > 0
 
   return (
@@ -40,7 +44,12 @@ export function Partitura({ imagen, titulo, braille, children }: PartituraProps)
       <h3>{titulo}</h3>
 
       {url ? (
-        <img className="partitura__imagen" src={url} alt={`Pentagrama: ${titulo}`} loading="lazy" />
+        // <picture>: el navegador descarga solo la imagen que corresponde al ancho de la pantalla.
+        // El corte está en em: con zoom grande en la computadora también se usa la de celular.
+        <picture>
+          {urlMovil && <source media="(max-width: 40em)" srcSet={urlMovil} />}
+          <img className="partitura__imagen" src={url} alt={`Pentagrama: ${titulo}`} loading="lazy" />
+        </picture>
       ) : (
         <Pendiente>
           {imagen
