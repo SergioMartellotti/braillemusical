@@ -35,7 +35,7 @@ Decisiones ya tomadas:
 - **Pentagramas:** se describen en palabras ("do corchea, re negra…") y siempre van acompañados de su transcripción en braille, que se lee signo por signo. **Las descripciones de las imágenes las escribe Sergio**, para respetar el orden de la signografía. Recordarle siempre si falta describir alguna.
 - **Estilos:**
   - CSS propio con variables, sin Tailwind ni Bootstrap;
-  - modo claro y oscuro según la preferencia del sistema, con un botón arriba a la derecha que dice a qué modo se pasa ("Modo oscuro" / "Modo claro", sin `aria-pressed`, con aviso `aria-live`) y cuya elección se recuerda (`BotonTema.tsx`, atributo `data-tema` en `<html>`);
+  - modo claro y oscuro según la preferencia del sistema, con un botón de solo ícono (luna o sol) arriba a la derecha, cuyo nombre oculto dice a qué modo se pasa ("Modo oscuro" / "Modo claro", sin `aria-pressed`, con aviso `aria-live`) y cuya elección se recuerda (`BotonTema.tsx`, atributo `data-tema` en `<html>`);
   - tamaños en rem y foco bien visible;
   - respetar `prefers-reduced-motion`.
 - **Comprobaciones:** eslint con `jsx-a11y` en modo estricto, y `npm run prueba:a11y` (axe con Playwright sobre `npm run preview`), en modo claro y oscuro. Igual hacen falta pruebas reales con lectores de pantalla y con usuarios ciegos.

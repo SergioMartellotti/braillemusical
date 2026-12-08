@@ -20,7 +20,8 @@ function temaActual(): Tema {
 }
 
 /**
- * Botón para pasar de modo claro a oscuro y al revés. Su texto dice a qué modo se pasa:
+ * Botón para pasar de modo claro a oscuro y al revés. Visualmente es solo un ícono (luna o sol);
+ * su nombre, oculto para la vista, dice a qué modo se pasa:
  * "Modo oscuro" cuando la página está en modo claro, y "Modo claro" cuando está en oscuro.
  * Por eso no lleva aria-pressed (el estado y el texto se contradirían). Al pulsarlo, una región
  * aria-live anuncia el modo nuevo, porque algunos lectores no leen el cambio de nombre del botón.
@@ -53,10 +54,13 @@ export function BotonTema() {
   }
 
   const oscuro = tema === 'oscuro'
+  const nombre = oscuro ? 'Modo claro' : 'Modo oscuro'
 
   return (
     <>
-      <button type="button" className="cabecera__boton" onClick={cambiar}>
+      {/* Solo se ve el ícono; el nombre está en texto oculto para los lectores de pantalla,
+          y en title como globo de ayuda al pasar el mouse. */}
+      <button type="button" className="cabecera__boton cabecera__boton--icono" title={nombre} onClick={cambiar}>
         <svg className="cabecera__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           {oscuro ? (
             // Sol: pasar a modo claro
@@ -69,7 +73,7 @@ export function BotonTema() {
             <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor" />
           )}
         </svg>
-        {oscuro ? 'Modo claro' : 'Modo oscuro'}
+        <span className="sr-only">{nombre}</span>
       </button>
       <span className="sr-only" role="status">{aviso}</span>
     </>

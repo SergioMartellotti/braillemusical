@@ -135,6 +135,9 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
 }
 .cabecera__boton:hover { border-color: var(--acento); }
 .cabecera__icono { width: 1.2rem; height: 1.2rem; flex: none; }
+/* Botón de solo ícono: cuadrado, del mismo alto que los demás (área táctil de 2.75rem). */
+.cabecera__boton--icono { justify-content: center; min-width: 2.75rem; padding: 0.5rem; }
+.cabecera__boton--icono .cabecera__icono { width: 1.4rem; height: 1.4rem; }
 
 /* ---- Disposición general ---- */
 .disposicion { display: flex; align-items: flex-start; }
