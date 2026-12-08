@@ -243,7 +243,9 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
                 spellCheck={false}
                 value={valor}
                 aria-invalid={estado?.tipo === 'incorrecto' || estado?.tipo === 'invalido' ? true : undefined}
-                aria-describedby={`${id}-ayuda${estado ? ' ' + idEstado : ''}`}
+                // La explicación del modo se lee solo en el primer campo: repetirla en cada uno cansa.
+                // En todos, después de comprobar, se lee el resultado de esa respuesta.
+                aria-describedby={[i === 0 ? `${id}-ayuda` : '', estado ? idEstado : ''].filter(Boolean).join(' ') || undefined}
                 onChange={(e) => {
                   if (modo === 'numeros') cambiar(i, e.target.value)
                 }}
