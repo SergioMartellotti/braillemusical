@@ -240,7 +240,9 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 .signos--con-puntos { display: inline-flex; flex-wrap: wrap; row-gap: 0.3rem; vertical-align: top; }
 .signo { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding-inline: 0.14em; }
 .signo .signo__dibujo { width: 1.6em; height: 2.4em; }
-.signo__numeros { font-size: 0.85rem; color: var(--texto-suave); white-space: nowrap; }
+/* Alto de línea fijo (en rem): los números chicos y los grandes ocupan la misma altura y
+   quedan centrados en la misma línea, en vez de que los chicos suban. */
+.signo__numeros { font-size: 0.85rem; line-height: 1.35rem; color: var(--texto-suave); white-space: nowrap; }
 /* Signos de 4 puntos o más: números un poco más chicos, para que no sean más anchos que la celda. */
 .signo__numeros--largo { font-size: 0.72rem; letter-spacing: -0.02em; }
 
