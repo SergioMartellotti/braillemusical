@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 
 export default tseslint.config(
-  { ignores: ['dist'] },
+  { ignores: ['dist', '.github/modernize'] },
   { files: ['pruebas/**'], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   js.configs.recommended,
   ...tseslint.configs.recommended,

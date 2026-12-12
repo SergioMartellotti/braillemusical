@@ -15,18 +15,24 @@ export function Inicio() {
       </p>
       <EnEstaPagina contenedorId="cuerpo-inicio" clave="inicio" />
       <div id="cuerpo-inicio" className="cuerpo">
-        <ComoUsar />
         <h2 id="temas">Temas</h2>
-        <ol className="lista-capitulos">
+        <ul className="temas-tarjetas">
           {capitulos.map((c) => (
-            <li key={c.slug}>
-              <Link to={`/${c.slug}/${c.temas[0].slug}`}>
-                {c.numero}. {c.titulo}
-              </Link>{' '}
-              ({c.temas.length} subtemas)
+            <li key={c.slug} className="tema-tarjeta">
+              <h3>
+                <Link to={`/${c.slug}/${c.temas[0].slug}`}>
+                  <span className="tema-tarjeta__numero">{c.numero}</span>
+                  <span className="sr-only">. </span>
+                  {c.titulo}
+                </Link>
+              </h3>
+              <p className="tema-tarjeta__subtemas">
+                {c.temas.length} subtemas: {c.temas.map((t) => t.titulo).join('; ')}.
+              </p>
             </li>
           ))}
-        </ol>
+        </ul>
+        <ComoUsar />
       </div>
     </article>
   )

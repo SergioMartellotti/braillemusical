@@ -1,67 +1,94 @@
 /* ==========================================================================
-   BrailleMusical: estilos base
-   - Colores con contraste AA o mejor (texto normal ≥ 4.5:1).
-   - Modo claro y oscuro según la preferencia del sistema.
+   BrailleMusical: estilos
+   - Colores con contraste AA o mejor: texto ≥ 4.5:1; bordes de controles y
+     elementos que transmiten información ≥ 3:1 (--borde). --borde-suave solo
+     se usa para separadores decorativos.
+   - Modo claro y oscuro según el sistema o el botón de la cabecera.
    - Tamaños en rem: respetan el tamaño de letra elegido por el usuario.
-   - Foco siempre visible y grueso.
+   - Foco siempre visible y grueso. Áreas táctiles de 2.75rem (44 px).
    ========================================================================== */
 
 :root {
-  --fondo: #fcfaf6;
+  --fondo: #faf8f3;
+  --superficie: #ffffff;
   --fondo-suave: #f1ede4;
-  --texto: #1c1b1f;
-  --texto-suave: #4a4852;
-  --acento: #1d4e89;
-  --acento-fondo: #e3ecf7;
-  --borde: #8a8578;
+  --texto: #1b1a1f;
+  --texto-suave: #4b4954;
+  --acento: #1c4f8c;
+  --acento-intenso: #143b69;
+  --acento-fondo: #e5edf7;
+  --sobre-acento: #ffffff;
+  --borde: #85806f;
+  --borde-suave: #d6d0c2;
   --foco: #b3261e;
   --pendiente-fondo: #fff4d6;
   --pendiente-borde: #8a5a00;
   --punto-vacio: #d8d3c7;
   --bien: #1b6e2f;
+  --bien-fondo: #e8f4eb;
   --mal: #a4251c;
+  --mal-fondo: #fbeceb;
+  --sombra: 0 1px 2px rgb(40 35 20 / 0.06), 0 2px 8px rgb(40 35 20 / 0.05);
 
   --fuente: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --fuente-braille: 'Segoe UI Symbol', 'Apple Braille', 'DejaVu Sans', 'Noto Sans Symbols 2', sans-serif;
-  --ancho-indice: 19rem;
+  --ancho-indice: 18.5rem;
   --ancho-texto: 46rem;
+  --radio: 10px;
+  --radio-chico: 6px;
+  --toque: 2.75rem;
 
   color-scheme: light dark;
 }
 
 /* Modo oscuro: según el sistema, salvo que se haya elegido otro con el botón de la cabecera
-   (atributo data-tema en <html>, que pone el script de index.html y el componente BotonTema). */
+   (atributo data-tema en <html>, que pone el script de index.html y el componente BotonTema).
+   Los valores están repetidos en los dos bloques a propósito: CSS no permite compartirlos. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) {
-    --fondo: #14161a;
-    --fondo-suave: #1f2228;
+    --fondo: #121418;
+    --superficie: #1a1d23;
+    --fondo-suave: #23272e;
     --texto: #eceae4;
-    --texto-suave: #b9b6ad;
+    --texto-suave: #bdbab1;
     --acento: #9cc2ff;
-    --acento-fondo: #1f2d42;
-    --borde: #7d7a72;
+    --acento-intenso: #c4dbff;
+    --acento-fondo: #1c2a3e;
+    --sobre-acento: #0d1626;
+    --borde: #807c73;
+    --borde-suave: #343840;
     --foco: #ffb4a9;
     --pendiente-fondo: #3a2e10;
     --pendiente-borde: #f0c060;
     --punto-vacio: #3b3f47;
-    --bien: #86d99a;
+    --bien: #8fdca2;
+    --bien-fondo: #15291c;
     --mal: #ffb4a9;
+    --mal-fondo: #3a1c19;
+    --sombra: none;
   }
 }
 :root[data-tema="oscuro"] {
-  --fondo: #14161a;
-  --fondo-suave: #1f2228;
+  --fondo: #121418;
+  --superficie: #1a1d23;
+  --fondo-suave: #23272e;
   --texto: #eceae4;
-  --texto-suave: #b9b6ad;
+  --texto-suave: #bdbab1;
   --acento: #9cc2ff;
-  --acento-fondo: #1f2d42;
-  --borde: #7d7a72;
+  --acento-intenso: #c4dbff;
+  --acento-fondo: #1c2a3e;
+  --sobre-acento: #0d1626;
+  --borde: #807c73;
+  --borde-suave: #343840;
   --foco: #ffb4a9;
   --pendiente-fondo: #3a2e10;
   --pendiente-borde: #f0c060;
   --punto-vacio: #3b3f47;
-  --bien: #86d99a;
+  --bien: #8fdca2;
+  --bien-fondo: #15291c;
   --mal: #ffb4a9;
+  --mal-fondo: #3a1c19;
+  --sombra: none;
 }
 :root[data-tema="claro"] { color-scheme: light; }
 :root[data-tema="oscuro"] { color-scheme: dark; }
@@ -73,17 +100,19 @@ html { font-size: 112.5%; } /* 18 px si el usuario no cambió el tamaño */
 body {
   margin: 0;
   font-family: var(--fuente);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--texto);
   background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-a { color: var(--acento); text-underline-offset: 0.18em; }
-a:hover { text-decoration-thickness: 0.15em; }
+a { color: var(--acento); text-underline-offset: 0.18em; text-decoration-thickness: 0.07em; }
+a:hover { color: var(--acento-intenso); text-decoration-thickness: 0.14em; }
 
 :focus-visible {
   outline: 3px solid var(--foco);
@@ -91,7 +120,7 @@ a:hover { text-decoration-thickness: 0.15em; }
   border-radius: 2px;
 }
 /* El h1 y el main reciben foco por programa: sin recuadro, pero sí al usar teclado. */
-h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
+h1:focus:not(:focus-visible), h2:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
 
 /* Texto solo para lectores de pantalla */
 .sr-only {
@@ -102,12 +131,26 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
   white-space: nowrap; border: 0;
 }
 
+/* ---- Botones ---- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: var(--toque); padding: 0.4rem 1.05rem;
+  font: inherit; font-weight: 650; line-height: 1.2;
+  color: var(--texto); background: var(--superficie);
+  border: 2px solid var(--borde); border-radius: var(--radio-chico);
+  cursor: pointer;
+}
+.boton:hover { border-color: var(--acento); color: var(--acento); }
+.boton--principal { color: var(--sobre-acento); background: var(--acento); border-color: var(--acento); }
+.boton--principal:hover { color: var(--sobre-acento); background: var(--acento-intenso); border-color: var(--acento-intenso); }
+.boton--chico { min-height: 2.5rem; padding: 0.3rem 0.8rem; font-size: 0.95rem; }
+
 /* ---- Saltar al contenido ---- */
 .saltar {
   position: absolute; left: 1rem; top: -10rem;
   padding: 0.6rem 1rem;
   background: var(--texto); color: var(--fondo);
-  font-weight: 700; z-index: 10;
+  font-weight: 700; z-index: 10; border-radius: var(--radio-chico);
 }
 .saltar:focus { top: 1rem; }
 
@@ -115,28 +158,34 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
 .cabecera {
   flex-wrap: wrap;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.75rem 1.25rem;
-  border-bottom: 1px solid var(--borde);
-  background: var(--fondo-suave);
+  padding: 0.7rem 1.5rem;
+  border-bottom: 1px solid var(--borde-suave);
+  background: var(--superficie);
 }
 .cabecera__marca {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-size: 1.35rem; font-weight: 700; color: var(--texto); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-size: 1.3rem; font-weight: 750; letter-spacing: -0.01em; color: var(--texto); text-decoration: none;
 }
-.cabecera__logo { font-family: var(--fuente-braille); font-size: 1.6rem; color: var(--acento); }
+.cabecera__marca:hover { color: var(--texto); }
+.cabecera__logo {
+  display: inline-grid; place-items: center;
+  width: 2.4rem; height: 2.4rem; border-radius: var(--radio-chico);
+  font-family: var(--fuente-braille); font-size: 1.35rem; line-height: 1;
+  color: var(--sobre-acento); background: var(--acento);
+}
 .cabecera__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
 .cabecera__boton {
   display: inline-flex; align-items: center; gap: 0.45rem;
   white-space: nowrap;
-  font: inherit; font-weight: 600;
-  padding: 0.5rem 0.9rem; min-height: 2.75rem;
-  color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
+  font: inherit; font-weight: 650;
+  padding: 0.5rem 0.9rem; min-height: var(--toque);
+  color: var(--texto); background: var(--superficie); border: 2px solid var(--borde); border-radius: var(--radio-chico);
   cursor: pointer;
 }
-.cabecera__boton:hover { border-color: var(--acento); }
+.cabecera__boton:hover { border-color: var(--acento); color: var(--acento); }
 .cabecera__icono { width: 1.2rem; height: 1.2rem; flex: none; }
 /* Botón de solo ícono: cuadrado, del mismo alto que los demás (área táctil de 2.75rem). */
-.cabecera__boton--icono { justify-content: center; min-width: 2.75rem; padding: 0.5rem; }
+.cabecera__boton--icono { justify-content: center; min-width: var(--toque); padding: 0.5rem; }
 .cabecera__boton--icono .cabecera__icono { width: 1.4rem; height: 1.4rem; }
 
 /* ---- Disposición general ---- */
@@ -145,10 +194,10 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
   flex: 0 0 var(--ancho-indice);
   position: sticky; top: 0;
   max-height: 100vh; overflow-y: auto;
-  padding: 1.25rem 1rem 2rem;
-  border-right: 1px solid var(--borde);
+  padding: 1.5rem 1rem 2rem;
+  border-right: 1px solid var(--borde-suave);
 }
-.contenido { flex: 1; min-width: 0; padding: 1.5rem 2rem 3rem; }
+.contenido { flex: 1; min-width: 0; padding: 2rem 2.5rem 3.5rem; }
 .contenido > article { max-width: var(--ancho-texto); }
 
 @media (min-width: 60em) {
@@ -156,78 +205,97 @@ h1:focus:not(:focus-visible), main:focus:not(:focus-visible) { outline: none; }
 }
 @media (max-width: 59.99em) {
   .disposicion { display: block; }
-  .indice { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--borde); }
+  .indice { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--borde-suave); background: var(--superficie); }
   .indice:not(.indice--abierto) { display: none; }
-  .contenido { padding: 1.25rem; }
+  .contenido { padding: 1.5rem 1.25rem 2.5rem; }
+  .cabecera { padding: 0.6rem 1rem; gap: 0.5rem; }
+}
+/* Celular: marca un poco más chica, para que la marca y los dos botones entren en un renglón. */
+@media (max-width: 26em) {
+  .cabecera__marca { font-size: 1.1rem; gap: 0.5rem; }
+  .cabecera__logo { width: 2.1rem; height: 2.1rem; font-size: 1.2rem; }
+  .cabecera__acciones { gap: 0.45rem; }
 }
 
 /* ---- Índice lateral ---- */
 .indice ul { list-style: none; margin: 0; padding: 0; }
-.indice__capitulos > li { margin-bottom: 0.35rem; }
+.indice__capitulos > li { margin-bottom: 0.25rem; }
 .indice__inicio, .indice__capitulo {
-  display: flex; align-items: center; gap: 0.5rem; width: 100%;
-  padding: 0.5rem 0.6rem; min-height: 2.75rem;
-  font: inherit; font-weight: 700; text-align: left;
-  color: var(--texto); background: none; border: 0; border-radius: 6px;
+  display: flex; align-items: center; gap: 0.55rem; width: 100%;
+  padding: 0.5rem 0.65rem; min-height: var(--toque);
+  font: inherit; font-weight: 700; line-height: 1.3; text-align: left;
+  color: var(--texto); background: none; border: 0; border-radius: var(--radio-chico);
   text-decoration: none; cursor: pointer;
 }
-.indice__capitulo:hover, .indice__inicio:hover { background: var(--fondo-suave); }
+.indice__capitulo:hover, .indice__inicio:hover { background: var(--fondo-suave); color: var(--texto); }
 .indice__flecha {
   flex: none; width: 0; height: 0;
   border-left: 0.4em solid currentColor; border-top: 0.3em solid transparent; border-bottom: 0.3em solid transparent;
   transition: transform 0.15s;
 }
 .indice__capitulo[aria-expanded='true'] .indice__flecha { transform: rotate(90deg); }
-.indice__temas { padding-left: 1.5rem !important; margin: 0.15rem 0 0.5rem !important; }
+.indice__temas { padding-left: 1.15rem !important; margin: 0.15rem 0 0.6rem 0.95rem !important; border-left: 1px solid var(--borde-suave); }
 .indice__temas a {
-  display: block; padding: 0.35rem 0.6rem; border-radius: 6px;
-  color: var(--texto); text-decoration: none; font-size: 0.95rem;
+  display: block; padding: 0.4rem 0.65rem; border-radius: var(--radio-chico);
+  color: var(--texto); text-decoration: none; font-size: 0.95rem; line-height: 1.35;
 }
-.indice__temas a:hover { text-decoration: underline; }
+.indice__temas a:hover { background: var(--fondo-suave); text-decoration: underline; color: var(--texto); }
 .indice a[aria-current='page'] {
   background: var(--acento-fondo); color: var(--acento); font-weight: 700;
   box-shadow: inset 4px 0 0 var(--acento);
 }
 
 /* ---- Contenido ---- */
-h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1rem; }
-h2 { font-size: 1.45rem; line-height: 1.3; margin: 2.25rem 0 0.75rem; }
-h3 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; }
-.contenido__capitulo { margin: 0 0 0.25rem; color: var(--texto-suave); font-weight: 600; }
-.bajada { font-size: 1.15rem; color: var(--texto-suave); }
+h1, h2, h3 { letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: 2.1rem; font-weight: 780; line-height: 1.2; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; font-weight: 720; line-height: 1.3; margin: 2.75rem 0 0.75rem; }
+h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin: 1.75rem 0 0.5rem; }
+p, li { text-wrap: pretty; }
+.contenido__capitulo {
+  margin: 0 0 0.35rem; font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--acento);
+}
+.bajada { font-size: 1.2rem; line-height: 1.55; color: var(--texto-suave); margin: 0 0 1.75rem; }
 
 .ref-manual {
-  margin: 0 0 1.5rem; padding: 0.6rem 1rem;
-  border-left: 4px solid var(--acento); background: var(--acento-fondo);
+  margin: 0 0 1.75rem; padding: 0.7rem 1.1rem;
+  border-left: 4px solid var(--acento); border-radius: 0 var(--radio-chico) var(--radio-chico) 0;
+  background: var(--acento-fondo);
 }
 .ref-manual p { margin: 0; }
 
 .nota {
-  margin: 1.5rem 0; padding: 0.75rem 1rem;
-  border: 1px solid var(--borde); border-radius: 6px; background: var(--fondo-suave);
+  margin: 1.5rem 0; padding: 0.85rem 1.1rem;
+  border-left: 4px solid var(--texto-suave); border-radius: 0 var(--radio-chico) var(--radio-chico) 0;
+  background: var(--fondo-suave);
 }
 .nota > :last-child { margin-bottom: 0; }
 .nota__titulo { margin: 0 0 0.25rem; }
 
 .pendiente {
   margin: 1.5rem 0; padding: 0.75rem 1rem;
-  border: 2px dashed var(--pendiente-borde); border-radius: 6px; background: var(--pendiente-fondo);
+  border: 2px dashed var(--pendiente-borde); border-radius: var(--radio-chico); background: var(--pendiente-fondo);
 }
 .pendiente p { margin: 0; }
 
 .en-esta-pagina {
-  margin: 0 0 2rem; padding: 0.75rem 1rem;
-  border: 1px solid var(--borde); border-radius: 6px;
+  margin: 0 0 2.25rem; padding: 0.9rem 1.2rem 1rem;
+  border: 1px solid var(--borde-suave); border-radius: var(--radio); background: var(--superficie);
 }
-.en-esta-pagina__titulo { font-size: 1rem; margin: 0 0 0.4rem; }
-.en-esta-pagina ul { margin: 0; padding-left: 1.25rem; }
+.en-esta-pagina__titulo {
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--texto-suave); margin: 0 0 0.4rem;
+}
+.en-esta-pagina ul { margin: 0; padding-left: 1.2rem; }
+.en-esta-pagina li { margin: 0.15rem 0; }
 
 /* ---- Tablas ---- */
 .tabla-contenedor { overflow-x: auto; margin: 1.25rem 0; position: relative; } /* relative: el texto para lectores (sr-only) queda dentro y no ensancha la página */
-table { border-collapse: collapse; min-width: 50%; }
-caption { text-align: left; font-weight: 700; padding-bottom: 0.4rem; }
-th, td { border: 1px solid var(--borde); padding: 0.4rem 0.75rem; text-align: left; vertical-align: middle; }
-thead th { background: var(--fondo-suave); }
+table { border-collapse: collapse; min-width: 50%; background: var(--superficie); }
+caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+th, td { border: 1px solid var(--borde); padding: 0.45rem 0.8rem; text-align: left; vertical-align: middle; }
+thead th { background: var(--fondo-suave); font-size: 0.95rem; }
+tbody th { font-weight: 700; }
 /* En una tabla, un signo de varias celdas (126 2, 45 126 2) no se parte en dos renglones. */
 td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 
@@ -245,96 +313,119 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 .signo .signo__dibujo { width: 1.6em; height: 2.4em; }
 /* Alto de línea fijo (en rem): los números chicos y los grandes ocupan la misma altura y
    quedan centrados en la misma línea, en vez de que los chicos suban. */
-.signo__numeros { font-size: 0.85rem; line-height: 1.35rem; color: var(--texto-suave); white-space: nowrap; }
+.signo__numeros { font-size: 0.85rem; line-height: 1.35rem; color: var(--texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Signos de 4 puntos o más: números un poco más chicos, para que no sean más anchos que la celda. */
 .signo__numeros--largo { font-size: 0.72rem; letter-spacing: -0.02em; }
 
 /* Alto contraste de Windows: los colores los decide el sistema. */
 @media (forced-colors: active) {
   .signo__punto, .signo__punto--sin-relieve { fill: CanvasText; }
+  .ejercicio__icono { stroke: CanvasText; }
 }
 
 .ejemplo {
-  margin: 1rem 0; padding: 0.75rem 1rem;
-  border: 1px solid var(--borde); border-radius: 6px;
+  margin: 1.25rem 0; padding: 0.9rem 1.15rem;
+  border: 1px solid var(--borde-suave); border-radius: var(--radio);
+  background: var(--superficie); box-shadow: var(--sombra);
 }
 .ejemplo > :first-child { margin-top: 0; }
 .ejemplo > :last-child { margin-bottom: 0; }
+.ejemplo h3 { font-size: 1.05rem; }
 
 /* ---- Partitura: pentagrama + descripción + braille ---- */
 /* Las imágenes tienen fondo blanco: en modo oscuro se ven sobre una tarjeta blanca. */
 .partitura__imagen, .figura img {
   display: block; max-width: 100%; height: auto; margin: 0.75rem 0;
-  background: #fff; padding: 0.5rem; border: 1px solid var(--borde); border-radius: 6px;
+  background: #fff; padding: 0.5rem; border: 1px solid var(--borde-suave); border-radius: var(--radio-chico);
 }
 .partitura__descripcion > :first-child { margin-top: 0; }
+.partitura__braille { margin-bottom: 0; }
 .figura { margin: 1.5rem 0; }
-.figura figcaption { color: var(--texto-suave); }
+.figura figcaption { color: var(--texto-suave); font-size: 0.95rem; }
 .partitura .pendiente { margin: 0.75rem 0; }
 
 /* ---- Ejercicios ---- */
 .ejercicio {
-  margin: 1.5rem 0; padding: 1rem 1.25rem;
-  border: 2px solid var(--borde); border-radius: 8px; background: var(--fondo-suave);
+  margin: 1.5rem 0; padding: 1.25rem 1.35rem 1.1rem;
+  border: 2px solid var(--borde); border-radius: var(--radio);
+  background: var(--superficie); box-shadow: var(--sombra);
 }
-.ejercicio__consigna { margin-top: 0; font-weight: 600; }
-.ejercicio__modos { border: 1px solid var(--borde); border-radius: 6px; padding: 0.5rem 1rem 0.75rem; margin: 0 0 0.5rem; }
-.ejercicio__modos legend { font-weight: 600; padding: 0 0.3rem; }
-.ejercicio__modo { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+.ejercicio__consigna { margin: 0 0 1rem; font-weight: 650; font-size: 1.05rem; }
+
+.ejercicio__modos {
+  margin: 0 0 1.25rem; padding: 0.6rem 1rem 0.8rem;
+  border: 1px solid var(--borde); border-radius: var(--radio-chico); background: var(--fondo-suave);
+}
+.ejercicio__modos legend { font-weight: 700; padding: 0 0.35rem; }
+.ejercicio__modos-opciones { display: flex; flex-wrap: wrap; column-gap: 1.75rem; }
+.ejercicio__modo { display: flex; align-items: center; gap: 0.6rem; min-height: var(--toque); cursor: pointer; }
 .ejercicio__modo input { width: 1.3rem; height: 1.3rem; margin: 0; accent-color: var(--acento); flex: none; }
-.ejercicio__ayuda { font-size: 0.9rem; color: var(--texto-suave); margin: 0 0 1rem; }
-.ejercicio__preguntas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-.ejercicio__pregunta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
-.ejercicio__etiqueta { min-width: 8rem; font-weight: 600; }
-.ejercicio__campo {
-  font: inherit; width: 5.5rem; min-height: 2.75rem; padding: 0.3rem 0.6rem;
-  color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
+.ejercicio__ayuda { font-size: 0.9rem; line-height: 1.55; color: var(--texto-suave); margin: 0.25rem 0 0; }
+
+.ejercicio__preguntas { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--borde-suave); }
+.ejercicio__pregunta {
+  padding: 0.7rem 0.6rem 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--borde-suave);
+  border-left: 4px solid transparent;
 }
+/* Además del color, el estado se ve en el texto y el ícono de la propia fila. */
+.ejercicio__pregunta--bien { border-left-color: var(--bien); background: var(--bien-fondo); }
+.ejercicio__pregunta--mal { border-left-color: var(--mal); background: var(--mal-fondo); }
+.ejercicio__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.ejercicio__etiqueta { flex: 0 0 auto; min-width: 8rem; max-width: 100%; font-weight: 650; }
+.ejercicio__preguntas--apiladas .ejercicio__etiqueta { flex-basis: 100%; }
+.ejercicio__campo {
+  font: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+  max-width: 100%; min-height: var(--toque); padding: 0.3rem 0.6rem;
+  color: var(--texto); background: var(--superficie); border: 2px solid var(--borde); border-radius: var(--radio-chico);
+}
+.ejercicio__campo:hover { border-color: var(--acento); }
 .ejercicio__campo[aria-invalid="true"] { border-color: var(--mal); }
-.ejercicio__dibujo { line-height: 1; display: inline-flex; gap: 0.3rem; }
-.ejercicio__estado { font-weight: 600; min-width: 9.5rem; }
+.ejercicio__dibujo { line-height: 1; display: inline-flex; flex-wrap: wrap; gap: 0.3rem; max-width: 100%; }
+.ejercicio__dibujo .signo__dibujo { width: 1.6rem; height: 2.4rem; }
+/* Respuestas largas: campo y botón en el mismo renglón; lo escrito, dibujado debajo.
+   (El dibujo está oculto para el lector, así que cambiar su orden visual no afecta la lectura.) */
+.ejercicio__preguntas--apiladas .ejercicio__dibujo { order: 1; flex-basis: 100%; }
+.ejercicio__estado { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; }
 .ejercicio__estado--bien { color: var(--bien); }
 .ejercicio__estado--mal { color: var(--mal); }
+.ejercicio__icono { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* "Ver respuesta": <details> nativo, una por pregunta. */
+.ejercicio__ver { margin-top: 0.2rem; }
+.ejercicio__ver summary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 2.5rem; padding: 0.2rem 0.4rem; margin-left: -0.4rem;
+  color: var(--acento); font-weight: 650; font-size: 0.95rem;
+  cursor: pointer; list-style: none; border-radius: var(--radio-chico);
+}
+.ejercicio__ver summary::-webkit-details-marker { display: none; }
+.ejercicio__ver summary::before {
+  content: ''; flex: none; width: 0; height: 0;
+  border-left: 0.4em solid currentColor; border-top: 0.3em solid transparent; border-bottom: 0.3em solid transparent;
+  transition: transform 0.15s;
+}
+.ejercicio__ver[open] summary::before { transform: rotate(90deg); }
+.ejercicio__ver summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.ejercicio__solucion { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin: 0.2rem 0 0.4rem; }
+.ejercicio__solucion-rotulo { font-weight: 650; padding-top: 0.6rem; }
+
 .ejercicio__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-.ejercicio__acciones button {
-  font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0.4rem 1rem; cursor: pointer;
-  color: var(--texto); background: var(--fondo); border: 2px solid var(--borde); border-radius: 6px;
+/* Celular: menos márgenes, para que campo, dibujo y botón entren en un renglón. */
+@media (max-width: 40em) {
+  .ejercicio { padding: 1rem 0.85rem 0.9rem; }
+  .ejercicio__modos { padding: 0.5rem 0.75rem 0.7rem; }
+  .ejercicio__pregunta { padding: 0.6rem 0.35rem 0.45rem 0.5rem; }
+  .ejercicio__fila { column-gap: 0.55rem; }
+  .ejercicio__etiqueta { flex-basis: 100% !important; }
 }
-.ejercicio__acciones button:first-child { color: var(--fondo); background: var(--acento); border-color: var(--acento); }
-/* Botón activado: además del color, un borde más grueso (se ve también en alto contraste). */
-.ejercicio__acciones button[aria-pressed="true"] {
-  background: var(--acento-fondo); border: 4px solid var(--acento); padding: calc(0.4rem - 2px) calc(1rem - 2px);
-}
-.ejercicio__resultado { min-height: 1.5em; font-weight: 600; margin: 0.75rem 0 0; }
-.ejercicio__solucion { display: inline-flex; align-items: center; gap: 0.4rem; padding-left: 0.6rem; border-left: 2px solid var(--borde); }
-/* La celda que se escribe y la de la respuesta, del mismo tamaño. En la respuesta, los números
-   van al costado (no debajo) para que la fila no quede más alta que el campo. */
-.ejercicio__dibujo .signo__dibujo,
-.ejercicio__solucion .signo__dibujo { width: 1.6rem; height: 2.4rem; }
-.ejercicio__solucion .signos__dibujos { vertical-align: middle; }
-/* Respuesta en su propio renglón (ejercicios de varios signos), alineada con el campo. */
-.ejercicio__solucion--debajo {
-  flex: 0 0 auto; width: calc(100% - var(--sangria, 0px)); margin-left: var(--sangria, 0px);
-  flex-wrap: wrap;
-}
-.ejercicio__solucion-oculta { display: inline-flex; align-items: center; gap: 0.4rem; }
-.ejercicio__reserva { visibility: hidden; display: inline-flex; }
-.ejercicio__reserva .signo__dibujo { width: 1.6rem; height: 2.4rem; }
-/* Respuestas largas: las celdas pasan al renglón siguiente en vez de salirse del ancho. */
-.ejercicio__dibujo, .ejercicio__solucion .signos__dibujos { flex-wrap: wrap; max-width: 100%; }
-.ejercicio__solucion .signos { max-width: 100%; }
-.ejercicio__pregunta--apilada .ejercicio__etiqueta { flex-basis: 100%; }
-.ejercicio__campo { max-width: 100%; }
-@media (max-width: 40rem) {
-  .ejercicio__solucion--debajo { --sangria: 0px; }
-}
-.ejercicio__solucion-numeros { font-size: 0.85rem; color: var(--texto-suave); }
+.ejercicio__resultado { min-height: 1.5em; font-weight: 650; margin: 0.75rem 0 0; }
 
 /* ---- Celda ampliada ---- */
 .celdas { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 1.25rem 0; }
 .celda { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 0.4rem; }
 .celda__dibujo { width: 5.5rem; height: auto; }
-.celda__marco { fill: none; stroke: var(--borde); stroke-width: 2; }
+.celda__marco { fill: var(--superficie); stroke: var(--borde); stroke-width: 2; }
 .celda__punto { fill: var(--punto-vacio); }
 .celda__punto--lleno { fill: var(--texto); }
 .celda__num { font: 700 16px var(--fuente); text-anchor: middle; dominant-baseline: central; fill: var(--texto); }
@@ -344,17 +435,38 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 /* ---- Anterior / siguiente ---- */
 .anterior-siguiente {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
-  margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--borde);
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--borde-suave);
 }
 .anterior-siguiente a {
-  display: block; padding: 0.6rem 0.9rem; max-width: 22rem;
-  border: 1px solid var(--borde); border-radius: 6px; text-decoration: none;
+  display: block; padding: 0.7rem 1rem; max-width: 22rem; min-width: min(100%, 13rem);
+  border: 1px solid var(--borde); border-radius: var(--radio); background: var(--superficie);
+  text-decoration: none; font-weight: 650; line-height: 1.4;
 }
-.anterior-siguiente a:hover { background: var(--fondo-suave); }
+.anterior-siguiente a:hover { border-color: var(--acento); background: var(--acento-fondo); }
 .anterior-siguiente__siguiente { margin-left: auto; text-align: right; }
-.anterior-siguiente__rotulo { display: block; font-size: 0.85rem; color: var(--texto-suave); }
+.anterior-siguiente__rotulo { display: block; font-size: 0.85rem; font-weight: 500; color: var(--texto-suave); }
 
-.lista-capitulos li { margin-bottom: 0.35rem; }
+/* ---- Inicio: tarjetas de temas ---- */
+.temas-tarjetas { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.tema-tarjeta {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1.1rem 1.2rem 1.15rem;
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  background: var(--superficie); box-shadow: var(--sombra);
+}
+.tema-tarjeta:hover { border-color: var(--acento); }
+.tema-tarjeta h3 { margin: 0; font-size: 1.2rem; }
+.tema-tarjeta h3 a { color: var(--texto); text-decoration: none; }
+/* Toda la tarjeta es clickeable con el mouse, pero para el teclado y el lector es un solo enlace. */
+.tema-tarjeta h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radio); }
+/* El foco se dibuja alrededor de toda la tarjeta (en el ::after del enlace). */
+.tema-tarjeta h3 a:focus-visible { outline: none; }
+.tema-tarjeta h3 a:focus-visible::after { outline: 3px solid var(--foco); outline-offset: 3px; }
+.tema-tarjeta__numero {
+  display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-right: 0.5rem;
+  border-radius: 50%; background: var(--acento); color: var(--sobre-acento); font-size: 1rem;
+}
+.tema-tarjeta__subtemas { margin: 0; font-size: 0.95rem; color: var(--texto-suave); }
 
 kbd {
   font-family: ui-monospace, monospace; font-size: 0.9em;
@@ -362,8 +474,10 @@ kbd {
 }
 
 /* ---- Pie ---- */
-.pie { padding: 1.25rem 2rem; border-top: 1px solid var(--borde); color: var(--texto-suave); font-size: 0.9rem; }
+.pie { padding: 1.5rem 2.5rem; border-top: 1px solid var(--borde-suave); background: var(--superficie); color: var(--texto-suave); font-size: 0.9rem; }
+.pie p { margin: 0; }
 
 @media print {
-  .saltar, .cabecera__acciones, .indice, .anterior-siguiente, .en-esta-pagina { display: none !important; }
+  .saltar, .cabecera__acciones, .indice, .anterior-siguiente, .en-esta-pagina, .ejercicio__acciones { display: none !important; }
+  .ejemplo, .ejercicio, .tema-tarjeta { box-shadow: none; }
 }

@@ -19,7 +19,20 @@ export function usePagina(titulo: string) {
   }, [titulo])
 
   useEffect(() => {
-    if (rutaAnterior !== null && rutaAnterior !== pathname && !hash) {
+    const cambioDePagina = rutaAnterior !== null && rutaAnterior !== pathname
+    if (hash) {
+      // Dirección con sección (#ejercicio): el navegador no la encuentra solo, porque el contenido
+      // se dibuja después de cargar. Se lleva la vista a esa sección y, si se llegó desde otra
+      // página del sitio, también el foco, para que el lector empiece a leer desde ahí.
+      const destino = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (destino) {
+        destino.scrollIntoView()
+        if (cambioDePagina) {
+          if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1')
+          destino.focus({ preventScroll: true })
+        }
+      }
+    } else if (cambioDePagina) {
       h1.current?.focus()
       window.scrollTo(0, 0)
     }

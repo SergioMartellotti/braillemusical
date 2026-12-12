@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { describirSigno, ordenarPuntos } from './braille'
 import { DibujoSigno, Signos } from './Signos'
 
@@ -78,16 +78,20 @@ function evaluar(texto: string, correcta: string): Estado {
 
 /**
  * Ejercicio con autocorrección: escribir en braille. Cada respuesta puede tener uno o varios signos.
- * Dos formas de responder (números de puntos o teclado tipo Perkins); la elegida se recuerda en
- * este navegador. El resultado se anuncia en una región aria-live, y las respuestas correctas se
- * pueden mostrar en la misma fila de cada pregunta.
+ * - Dos formas de responder (números de puntos o teclado tipo Perkins); la elegida se recuerda.
+ * - Cada pregunta se resuelve por separado: su botón "Comprobar" (o Intro en el campo) la corrige,
+ *   y "Ver respuesta" (un <details> nativo) muestra la solución de esa pregunta sola.
+ * - Al final, "Comprobar todas" da un resumen y "Borrar respuestas" deja todo en blanco.
+ * - Los resultados se anuncian en una única región aria-live y, además, quedan escritos junto a
+ *   cada pregunta y asociados a su campo (aria-describedby).
  */
 export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   const id = useId()
   const [modo, setModo] = useState<Modo>(leerModo)
   const [respuestas, setRespuestas] = useState<string[]>(() => preguntas.map(() => ''))
   const [estados, setEstados] = useState<(Estado | null)[]>(() => preguntas.map(() => null))
-  const [mostrarSolucion, setMostrarSolucion] = useState(false)
+  // Para cerrar todos los "Ver respuesta" al borrar: cambiar la clave vuelve a crear los <details>.
+  const [ronda, setRonda] = useState(0)
   const [anuncio, setAnuncio] = useState('')
   const alternar = useRef(false)
   const acordes = useRef(new Map<number, { pulsadas: Set<string>; puntos: Set<string> }>())
@@ -97,7 +101,7 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   function anunciar(texto: string) {
     // Un espacio invisible que alterna obliga a repetir el anuncio aunque el texto sea igual.
     alternar.current = !alternar.current
-    setAnuncio(texto + (alternar.current ? ' ' : ''))
+    setAnuncio(texto + (alternar.current ? ' ' : ''))
   }
 
   function elegirModo(m: Modo) {
@@ -124,7 +128,12 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   }
 
   function teclaAbajo(i: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (e.ctrlKey || e.altKey || e.metaKey) return
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      comprobarUna(i)
+      return
+    }
+    if (modo !== 'perkins' || e.ctrlKey || e.altKey || e.metaKey) return
     const punto = TECLAS[e.code]
     if (punto) {
       e.preventDefault()
@@ -147,7 +156,7 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   }
 
   function teclaArriba(i: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (!TECLAS[e.code]) return
+    if (modo !== 'perkins' || !TECLAS[e.code]) return
     e.preventDefault()
     const a = acorde(i)
     a.pulsadas.delete(e.code)
@@ -160,7 +169,13 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     }
   }
 
-  function comprobar() {
+  function comprobarUna(i: number) {
+    const estado = evaluar(respuestas[i], preguntas[i].respuesta)
+    setEstados((e) => e.map((v, j) => (j === i ? estado : v)))
+    anunciar(`${preguntas[i].etiqueta}: ${estado.texto}`)
+  }
+
+  function comprobarTodas() {
     const nuevos = preguntas.map((p, i) => evaluar(respuestas[i], p.respuesta))
     setEstados(nuevos)
     const bien = nuevos.filter((e) => e.tipo === 'correcto').length
@@ -175,15 +190,9 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   function borrar() {
     setRespuestas(preguntas.map(() => ''))
     setEstados(preguntas.map(() => null))
-    setMostrarSolucion(false)
+    setRonda((r) => r + 1)
     acordes.current.clear()
     anunciar('Respuestas borradas.')
-  }
-
-  function alternarSolucion() {
-    const nuevo = !mostrarSolucion
-    setMostrarSolucion(nuevo)
-    anunciar(nuevo ? 'Se muestra la respuesta correcta junto a cada pregunta.' : 'Respuestas ocultas.')
   }
 
   // Ancho del campo: suficiente para la respuesta más larga del ejercicio.
@@ -192,13 +201,10 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   // Ancho de las etiquetas: el de la más larga, para que todos los campos queden alineados.
   const largoEtiqueta = Math.max(...preguntas.map((p) => p.etiqueta.length))
   const anchoEtiqueta = `min(100%, max(8rem, ${Math.ceil(largoEtiqueta * 0.9)}ch))`
-  // Lugar para el dibujo: tantas celdas como la respuesta más larga, así el resultado queda alineado.
+  // Lugar para el dibujo: tantas celdas como la respuesta más larga, así todo queda alineado.
   const maxSignos = Math.max(...preguntas.map((p) => (parsear(p.respuesta) ?? []).length))
   const anchoDibujo = `${maxSignos * 1.6 + (maxSignos - 1) * 0.3}rem`
-  // Con respuestas de varios signos, "Respuesta:" queda siempre en su propio renglón debajo de la
-  // pregunta (la respuesta aparece al mostrarlas), así nada se desplaza.
-  const varios = maxSignos > 1
-  // Con respuestas largas (compases), la etiqueta va arriba y el campo debajo, a todo el ancho.
+  // Con respuestas largas (compases), la etiqueta va arriba y el campo debajo.
   const apilado = maxSignos > 3
 
   return (
@@ -207,94 +213,90 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
 
       <fieldset className="ejercicio__modos">
         <legend>Forma de responder</legend>
-        {MODOS.map((m) => (
-          <label key={m.valor} className="ejercicio__modo">
-            <input type="radio" name={`${id}-modo`} value={m.valor} checked={modo === m.valor} onChange={() => elegirModo(m.valor)} />
-            {m.nombre}
-          </label>
-        ))}
+        <div className="ejercicio__modos-opciones">
+          {MODOS.map((m) => (
+            <label key={m.valor} className="ejercicio__modo">
+              <input type="radio" name={`${id}-modo`} value={m.valor} checked={modo === m.valor} onChange={() => elegirModo(m.valor)} />
+              {m.nombre}
+            </label>
+          ))}
+        </div>
+        <p id={`${id}-ayuda`} className="ejercicio__ayuda">
+          {ayudaModo} Para corregir una respuesta, usar su botón Comprobar o pulsar Intro en el campo.
+        </p>
       </fieldset>
-      <p id={`${id}-ayuda`} className="ejercicio__ayuda">{ayudaModo}</p>
 
-      <ol className="ejercicio__preguntas">
+      <ol className={apilado ? 'ejercicio__preguntas ejercicio__preguntas--apiladas' : 'ejercicio__preguntas'}>
         {preguntas.map((p, i) => {
           const valor = respuestas[i]
           const estado = estados[i]
           const idCampo = `${id}-p${i}`
           const idEstado = `${id}-e${i}`
           const signos = parsear(valor) ?? []
+          const claseEstado = estado ? (estado.tipo === 'correcto' ? 'bien' : 'mal') : ''
 
           return (
-            <li
-              key={i}
-              className={apilado ? 'ejercicio__pregunta ejercicio__pregunta--apilada' : 'ejercicio__pregunta'}
-              style={{ '--sangria': apilado ? '0px' : `calc(${anchoEtiqueta} + 0.9rem)` } as CSSProperties}
-            >
-              <label htmlFor={idCampo} className="ejercicio__etiqueta" style={apilado ? undefined : { minWidth: anchoEtiqueta }}>
-                {p.etiqueta}
-              </label>
-              <input
-                id={idCampo}
-                className="ejercicio__campo"
-                style={{ width: anchoCampo }}
-                type="text"
-                inputMode={modo === 'numeros' ? 'numeric' : 'none'}
-                autoComplete="off"
-                spellCheck={false}
-                value={valor}
-                aria-invalid={estado?.tipo === 'incorrecto' || estado?.tipo === 'invalido' ? true : undefined}
-                // La explicación del modo se lee solo en el primer campo: repetirla en cada uno cansa.
-                // En todos, después de comprobar, se lee el resultado de esa respuesta.
-                aria-describedby={[i === 0 ? `${id}-ayuda` : '', estado ? idEstado : ''].filter(Boolean).join(' ') || undefined}
-                onChange={(e) => {
-                  if (modo === 'numeros') cambiar(i, e.target.value)
-                }}
-                onKeyDown={modo === 'perkins' ? (e) => teclaAbajo(i, e) : undefined}
-                onKeyUp={modo === 'perkins' ? (e) => teclaArriba(i, e) : undefined}
-                onBlur={() => acordes.current.delete(i)}
-              />
-              <span className="ejercicio__dibujo" style={{ minWidth: `min(100%, ${anchoDibujo})` }} aria-hidden="true">
-                {signos.length > 0 ? signos.map((s, k) => <DibujoSigno key={k} puntos={s} />) : <DibujoSigno puntos="_" />}
-              </span>
-              {estado && (
-                <span id={idEstado} className={`ejercicio__estado ejercicio__estado--${estado.tipo === 'correcto' ? 'bien' : 'mal'}`}>
-                  <span aria-hidden="true">{estado.tipo === 'correcto' ? '✓ ' : '✗ '}</span>
-                  {estado.texto}
+            <li key={i} className={`ejercicio__pregunta${claseEstado ? ` ejercicio__pregunta--${claseEstado}` : ''}`}>
+              <div className="ejercicio__fila">
+                <label htmlFor={idCampo} className="ejercicio__etiqueta" style={apilado ? undefined : { flexBasis: anchoEtiqueta }}>
+                  {p.etiqueta}
+                </label>
+                <input
+                  id={idCampo}
+                  className="ejercicio__campo"
+                  style={{ width: anchoCampo }}
+                  type="text"
+                  inputMode={modo === 'numeros' ? 'numeric' : 'none'}
+                  enterKeyHint="done"
+                  autoComplete="off"
+                  spellCheck={false}
+                  value={valor}
+                  aria-invalid={estado?.tipo === 'incorrecto' || estado?.tipo === 'invalido' ? true : undefined}
+                  // La explicación del modo se lee solo en el primer campo: repetirla en cada uno cansa.
+                  // En todos, después de comprobar, se lee el resultado de esa respuesta.
+                  aria-describedby={[i === 0 ? `${id}-ayuda` : '', estado ? idEstado : ''].filter(Boolean).join(' ') || undefined}
+                  onChange={(e) => {
+                    if (modo === 'numeros') cambiar(i, e.target.value)
+                  }}
+                  onKeyDown={(e) => teclaAbajo(i, e)}
+                  onKeyUp={(e) => teclaArriba(i, e)}
+                  onBlur={() => acordes.current.delete(i)}
+                />
+                <span className="ejercicio__dibujo" style={apilado ? undefined : { minWidth: `min(100%, ${anchoDibujo})` }} aria-hidden="true">
+                  {signos.length > 0 ? signos.map((s, k) => <DibujoSigno key={k} puntos={s} />) : <DibujoSigno puntos="_" />}
                 </span>
-              )}
-              {varios && (
-                <span className="ejercicio__solucion ejercicio__solucion--debajo">
-                  {mostrarSolucion ? (
-                    <>
-                      Respuesta: <Signos puntos={p.respuesta} />
-                      <span className="ejercicio__solucion-numeros" aria-hidden="true">{p.respuesta}</span>
-                    </>
-                  ) : (
-                    // Mientras está oculta, la palabra se ve pero el lector no la lee (no hay nada después).
-                    // La celda invisible reserva el mismo alto que ocupa la respuesta al mostrarla.
-                    <span aria-hidden="true" className="ejercicio__solucion-oculta">
-                      Respuesta: <span className="ejercicio__reserva"><DibujoSigno puntos="_" /></span>
-                    </span>
-                  )}
-                </span>
-              )}
-              {!varios && mostrarSolucion && (
-                <span className="ejercicio__solucion">
-                  Respuesta: <Signos puntos={p.respuesta} />
-                  <span className="ejercicio__solucion-numeros" aria-hidden="true">{p.respuesta}</span>
-                </span>
-              )}
+                <button type="button" className="boton boton--chico" onClick={() => comprobarUna(i)}>
+                  Comprobar<span className="sr-only"> {p.etiqueta}</span>
+                </button>
+                {estado && (
+                  <span id={idEstado} className={`ejercicio__estado ejercicio__estado--${claseEstado}`}>
+                    <svg className="ejercicio__icono" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                      {estado.tipo === 'correcto' ? (
+                        <path d="M4 10.5l4 4 8-9" />
+                      ) : (
+                        <path d="M5 5l10 10M15 5L5 15" />
+                      )}
+                    </svg>
+                    {estado.texto}
+                  </span>
+                )}
+              </div>
+              <details key={ronda} className="ejercicio__ver">
+                <summary>
+                  Ver respuesta<span className="sr-only"> de {p.etiqueta}</span>
+                </summary>
+                <p className="ejercicio__solucion">
+                  <span className="ejercicio__solucion-rotulo">Respuesta:</span> <Signos puntos={p.respuesta} mostrarPuntos />
+                </p>
+              </details>
             </li>
           )
         })}
       </ol>
 
       <div className="ejercicio__acciones">
-        <button type="button" onClick={comprobar}>Comprobar</button>
-        <button type="button" onClick={borrar}>Borrar respuestas</button>
-        <button type="button" aria-pressed={mostrarSolucion} onClick={alternarSolucion}>
-          Mostrar respuestas
-        </button>
+        <button type="button" className="boton boton--principal" onClick={comprobarTodas}>Comprobar todas</button>
+        <button type="button" className="boton" onClick={borrar}>Borrar respuestas</button>
       </div>
 
       <p className="ejercicio__resultado" role="status">{anuncio}</p>
