@@ -105,6 +105,26 @@ for (const v of rTema.violations) {
   errores++
   console.log(`[oscuro elegido con el botón] ${v.id} - ${v.help} (${v.nodes.length})`)
 }
+// Ejercicios: cada pregunta se corrige sola (Intro en el campo) y tiene su propio "Ver respuesta".
+const e = await (await navegador.newContext()).newPage()
+await e.goto(BASE + '/notas-valores-y-silencios/corcheas-negras-blancas-redondas')
+const campo = e.getByRole('textbox', { name: 'Fa blanca' })
+await campo.fill('1245')
+await campo.press('Enter')
+const anuncioEj = (await e.locator('.ejercicio [role="status"]').textContent())?.trim()
+const descripcionEj = await campo.evaluate((c) => (c.getAttribute('aria-describedby') ?? '').split(' ').map((i) => document.getElementById(i)?.textContent).join(' | '))
+await e.getByText('Ver respuesta de Fa blanca').click()
+const respuestaVisible = await e.locator('details[open] .ejercicio__solucion .sr-only').first().textContent()
+console.log('Ejercicio:', anuncioEj, '| descripción del campo:', descripcionEj, '| respuesta:', respuestaVisible)
+if (anuncioEj !== 'Fa blanca: Incorrecto.' || !descripcionEj.includes('Incorrecto.') || respuestaVisible !== 'puntos 1 2 3 4 5') {
+  errores++
+  console.log('Los ejercicios no responden como se espera')
+}
+const rEj = await new AxeBuilder({ page: e }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+for (const v of rEj.violations) {
+  errores++
+  console.log(`[ejercicio con respuestas abiertas] ${v.id} - ${v.help} (${v.nodes.length})`)
+}
 await navegador.close()
 console.log(errores ? `${errores} problemas` : 'Sin problemas de axe')
 process.exit(errores ? 1 : 0)

@@ -2,7 +2,7 @@
 
 Sitio web para enseñar **musicografía braille** a personas de toda Latinoamérica, muchas de ellas con discapacidad visual. Dominio a futuro: [www.braillemusical.com](https://www.braillemusical.com) (todavía no lo compré).
 
-- Carpeta local: `C:\Users\Sergio\Desktop\web-braille\web-braille` (donde está `package.json`).
+- Carpeta local: `C:\Users\Sergio\Desktop\webs\web-braille\web-braille` (donde está `package.json`). Abrir Claude Code en esta carpeta, no en la de arriba: si no, no lee este archivo.
 - Repositorio: https://github.com/sergiomartellotti/braillemusical
 - GitHub Pages: https://sergiomartellotti.github.io/braillemusical/
 
@@ -53,7 +53,7 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
   - `<Pendiente>` (marca un ejemplo o una descripción que falta);
   - `<Partitura imagen="manual-1-4" titulo="Ejemplo 1-4 del manual" braille="1345 _ 126 2">descripción en palabras</Partitura>`: pentagrama + descripción visible + transcripción braille. Si falta la imagen, la descripción o el braille, muestra un `<Pendiente>`.
   - `<Tabla>` envuelve cada `<table>` (con su `<caption>`): si la tabla no entra en la pantalla, se vuelve una región enfocable con Tab y se desplaza con las flechas;
-  - `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }, …]} />`: ejercicio con autocorrección. La respuesta puede tener varios signos separados por espacio (`'1456 3'`). Se responde con números de puntos o con teclado tipo Perkins (F D S J K L).
+  - `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }, …]} />`: ejercicio con autocorrección. La respuesta puede tener varios signos separados por espacio (`'1456 3'`). Se responde con números de puntos o con teclado tipo Perkins (F D S J K L). Cada pregunta se corrige sola (su botón "Comprobar" o Intro en el campo) y tiene su propio "Ver respuesta" (`<details>`); abajo, "Comprobar todas" da un resumen. Los resultados se anuncian en una región `aria-live` y quedan asociados al campo con `aria-describedby`.
 - **Imágenes:** en `src/imagenes/`, sin subcarpetas. Nombres en minúsculas, sin espacios ni tildes: `manual-1-4.png` (ejemplo del manual), `clase-02-ejemplo-01.png` (ejemplo de una clase). PNG con fondo blanco (no transparente), recortadas al pentagrama, de 1200 a 1600 px de ancho. Versión para celular (opcional): el mismo nombre terminado en `-movil` (`clase-01-ejemplo-03-movil.png`), con el pentagrama partido en dos líneas; `<Partitura>` la usa sola en pantallas de 40em o menos. `prueba:a11y` avisa si alguna imagen no carga.
 - `RefManual` muestra "En el manual: Primera parte › I. Signos básicos › A. Notas y silencios; párrafo 1-1; Tabla 1 A". Se citan los **párrafos numerados** del manual (1-1, 9-1, A-9), no las páginas.
 
@@ -101,12 +101,7 @@ Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
    - tabla de signos con buscador en las dos direcciones (puntos → significado y nombre → signo);
    - glosario que muestre cómo se escribe cada cosa;
    - más temas siguiendo las clases (octavas y claves, compás y armaduras, ligaduras, articulaciones, matices, adornos, digitación, barras y repeticiones, acordes, teclado, trémolos, segno y coda).
-7. **Ejercicios con autocorrección (más adelante).** Tres formas de responder:
-   - escribir los números de los puntos, que funciona en cualquier dispositivo;
-   - teclado tipo Perkins con F-D-S y J-K-L, solo con teclado físico;
-   - seis casillas en pantalla para celulares.
-
-   La corrección se anuncia con una región `aria-live`.
+7. **Ejercicios con autocorrección:** hechos (números de puntos y teclado tipo Perkins). Sergio descartó la opción de seis casillas en pantalla. Falta probarlos con NVDA (en modo Perkins, "leer caracteres al escribir" puede repetir las letras).
 
 ## Forma de trabajo
 
@@ -116,6 +111,7 @@ Los commits y los push los hace Sergio: no commitear ni pushear, solo avisar qu�
 
 Material de referencia (fuera del repo; no subirlo a GitHub):
 - Manual: `C:\Users\Sergio\Downloads\nuevo_manual_musicografia.pdf` (301 págs.; la Tabla 1 está en la pág. 220, los párrafos 1-1 a 1-13 en las págs. 13-16).
-- Las 12 clases en un solo PDF: `C:\Users\Sergio\Downloads\12 Clases.pdf` (72 págs.). También por separado en `C:\Users\Sergio\Desktop\web-braille\Clase\`, y los trabajos prácticos en `...\Tps\`.
+- Las 12 clases en un solo PDF: `C:\Users\Sergio\Downloads\12 Clases.pdf` (72 págs.). También por separado en `C:\Users\Sergio\Desktop\webs\web-braille\Clase\`, y los trabajos prácticos en `...\Tps\`.
 - Braille literario (mayúsculas, números, signos ortográficos): `C:\Users\Sergio\Downloads\B2. Signografia basica de las lenguas cooficiales espanolas V3.pdf` (Documento técnico B 2, Comisión Braille Española, ONCE, v3, junio de 2023; cap. 7 mayúsculas, cap. 8 números). En el sitio se cita con el enlace a https://educacion.once.es/recursos-documentacion/documentacion/documentos-braille-y-didactica/signografia-braille
+- Originales de las imágenes (antes de achicarlas): `C:\Users\Sergio\Desktop\webs\web-braille\imagenes-originales\`.
 - Los signos braille y los pentagramas son imágenes: el texto se extrae con `pdftotext -enc UTF-8` y las páginas se miran renderizándolas con PyMuPDF (`fitz`).
