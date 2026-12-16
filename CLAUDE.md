@@ -18,6 +18,11 @@ Diseño de referencia: https://ellibrodepython.com/introduccion-python, con un �
 
 Hay que ser muy, muy cuidadosos. La meta es WCAG 2.2 nivel AA, y que funcione de verdad con NVDA, JAWS, VoiceOver y TalkBack.
 
+**Pensar primero en el celular.** La mayoría de las personas va a entrar desde el celular, muchas con TalkBack (Android) o VoiceOver (iPhone). Eso implica:
+- se navega deslizando y se activa con doble toque: no hay Tab ni atajos de teclado, así que nada puede depender de ellos (Intro, F D S J K L, etc. son extras para la compu);
+- el teclado en pantalla es el numérico (sin barra espaciadora): todo lo que se escribe tiene que poder escribirse con él;
+- probar siempre a 360–375 px, con zoom grande y con datos lentos (imágenes livianas, versión `-movil` de los pentagramas).
+
 Decisiones ya tomadas:
 
 - **Índice lateral:** cada tema es un `<button>` con `aria-expanded` y `aria-controls`, que despliega una lista de enlaces (el patrón "disclosure"). **No usar `role="tree"`**. El usuario decide si despliega o sigue navegando en ese nivel. El tema de la página actual se despliega solo, y el subtema actual lleva `aria-current="page"`.

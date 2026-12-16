@@ -27,7 +27,7 @@ const MODOS: { valor: Modo; nombre: string; ayuda: string }[] = [
     valor: 'numeros',
     nombre: 'Escribir los números de los puntos',
     ayuda:
-      'En cada campo, escribir los números de los puntos de cada signo, juntos (por ejemplo 145). Si la respuesta tiene varios signos, separarlos con un espacio (por ejemplo 1456 3). Funciona en cualquier dispositivo.',
+      'En cada campo, escribir los números de los puntos de cada signo, juntos (por ejemplo 145). Si la respuesta tiene varios signos, separarlos con un espacio, un punto o una coma (por ejemplo 1456 3, o 1456.3 en el teclado numérico del celular). Funciona en cualquier dispositivo.',
   },
   {
     valor: 'perkins',
@@ -53,11 +53,12 @@ function leerModo(): Modo {
 
 /**
  * Separa una respuesta en signos: "1456 3" -> ["1456", "3"]; "541" -> ["145"].
- * Los signos se separan con espacios (también se aceptan guion, barra o coma).
+ * Los signos se separan con espacios, y también con punto, coma, guion o barra: el teclado
+ * numérico del celular no tiene barra espaciadora, pero sí punto o coma.
  * Devuelve null si algún signo tiene algo que no sea un punto del 1 al 6.
  */
 function parsear(texto: string): string[] | null {
-  const signos = texto.split(/[\s,/-]+/).filter(Boolean)
+  const signos = texto.split(/[\s.,/-]+/).filter(Boolean)
   if (signos.some((s) => !/^[1-6]+$/.test(s))) return null
   return signos.map((s) => ordenarPuntos(s).join(''))
 }
@@ -66,7 +67,7 @@ function parsear(texto: string): string[] | null {
 function evaluar(texto: string, correcta: string): Estado {
   const r = parsear(texto)
   const c = parsear(correcta) ?? []
-  if (r === null) return { tipo: 'invalido', texto: 'Usar solo números del 1 al 6, y un espacio entre signos.' }
+  if (r === null) return { tipo: 'invalido', texto: 'Usar solo números del 1 al 6, y un espacio o un punto entre signos.' }
   if (r.length === 0) return { tipo: 'vacio', texto: 'Sin responder.' }
   if (r.length === c.length && r.every((s, k) => s === c[k])) return { tipo: 'correcto', texto: 'Correcto.' }
   if (c.length === 1) return { tipo: 'incorrecto', texto: 'Incorrecto.' }
@@ -246,7 +247,9 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
                   className="ejercicio__campo"
                   style={{ width: anchoCampo }}
                   type="text"
-                  inputMode={modo === 'numeros' ? 'numeric' : 'none'}
+                  // Celular: teclado numérico. Si la respuesta tiene varios signos, el teclado "decimal",
+                  // que además trae punto o coma para separarlos. En modo Perkins, sin teclado en pantalla.
+                  inputMode={modo === 'perkins' ? 'none' : maxSignos > 1 ? 'decimal' : 'numeric'}
                   enterKeyHint="done"
                   autoComplete="off"
                   spellCheck={false}
