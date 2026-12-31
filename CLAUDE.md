@@ -4,7 +4,6 @@ Sitio web para enseñar **musicografía braille** a personas de toda Latinoamér
 
 - Carpeta local: `C:\Users\Sergio\Desktop\webs\web-braille\web-braille` (donde está `package.json`). Abrir Claude Code en esta carpeta, no en la de arriba: si no, no lee este archivo.
 - Repositorio: https://github.com/sergiomartellotti/braillemusical
-- Copia en GitHub Pages: https://sergiomartellotti.github.io/braillemusical/ (ver "Publicación")
 
 ## La idea
 
@@ -78,7 +77,9 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
 - **Sitio principal: https://braillemusical.com.ar/, en Cloudflare**, desde la rama `main`. `wrangler.jsonc` le dice que publique `dist/` y que, si una dirección no existe, muestre `404.html` con el código 404 (`"not_found_handling": "404-page"`).
 - **Un archivo por página:** Cloudflare solo encuentra archivos que existen. Por eso `paginas-publicadas.ts` (lo usa `vite.config.ts`) genera, al compilar, `dist/tema/subtema.html` para cada página, con su título y su dirección (`canonical` y `og:url`). Sin eso, recargar un subtema o entrar por un enlace directo daría error. La lista sale de `estructura.ts`: un subtema nuevo no necesita nada más.
 - **El dominio está en un solo lugar:** los enlaces `canonical` y `og:url` de `index.html`. No sacarlos: si faltan, la compilación se corta.
-- **GitHub Pages** (`.github/workflows/publicar.yml`) sigue publicando una copia en `/braillemusical/`. Su dirección canónica también es la de braillemusical.com.ar.
+- **GitHub Pages se dio de baja** el 31/12/2026: en este proyecto no van ni `.github/workflows/publicar.yml` ni el `base` con el nombre del repositorio.
+- **`www.braillemusical.com.ar`** redirige a la dirección sin «www». Se configura en el panel de Cloudflare, no en el código.
+- **Si un push no se ve en el sitio,** probablemente falló la compilación: Cloudflare deja publicada la última versión que anduvo. Se ve en GitHub, en la cruz roja al lado del commit, o corriendo `npm run build`.
 - `public/.htaccess` quedó de cuando se pensaba usar HostGator. Cloudflare no lo usa.
 
 ## Contenido actual

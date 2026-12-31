@@ -3,7 +3,7 @@ import { Signos } from './Signos'
 import { Pendiente } from './Pendiente'
 
 // Todas las imágenes de src/imagenes, por nombre de archivo sin extensión:
-// "manual-1-4" -> URL final del archivo (con el prefijo correcto en GitHub Pages).
+// "manual-1-4" -> URL final del archivo (al compilar, Vite le cambia el nombre).
 const archivos = import.meta.glob<string>('../imagenes/*.{png,jpg,jpeg,webp,svg}', {
   eager: true,
   query: '?url',

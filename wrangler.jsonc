@@ -3,6 +3,7 @@
   "compatibility_date": "2026-12-31",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    // Cada página tiene su archivo en dist/. Lo que no existe muestra dist/404.html y responde con el código 404.
+    "not_found_handling": "404-page"
   }
 }

@@ -8,7 +8,7 @@ const escapar = (texto: string) => texto.replace(/&/g, '&amp;').replace(/"/g, '&
 
 /** Reemplaza una parte de index.html y, si ya no está, corta la compilación en vez de publicar algo mal. */
 function cambiar(html: string, parte: RegExp, nuevo: string): string {
-  if (!parte.test(html)) throw new Error(`index.html cambió: no se encontró ${parte}`)
+  if (!parte.test(html)) throw new Error(`Falta una línea en index.html y no se puede publicar. Hay que reponerla: ${parte}`)
   return html.replace(parte, () => nuevo)
 }
 
@@ -46,7 +46,7 @@ export function paginasPublicadas(pluginsContenido: () => PluginOption[]): Plugi
       })
       const inicio = readFileSync(join(salida, 'index.html'), 'utf8')
       const dominio = CANONICA.exec(inicio)?.[1]
-      if (!dominio) throw new Error('index.html no tiene la dirección del sitio en <link rel="canonical">')
+      if (!dominio) throw new Error('Falta una línea en index.html y no se puede publicar. Hay que reponerla: <link rel="canonical" href="https://…/" />')
 
       for (const { ruta, titulo } of module.paginas) {
         const url = new URL(ruta, dominio).href
