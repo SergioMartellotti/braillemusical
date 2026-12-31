@@ -1,10 +1,10 @@
 # Proyecto: BrailleMusical
 
-Sitio web para enseñar **musicografía braille** a personas de toda Latinoamérica, muchas de ellas con discapacidad visual. Dominio a futuro: [www.braillemusical.com](https://www.braillemusical.com) (todavía no lo compré).
+Sitio web para enseñar **musicografía braille** a personas de toda Latinoamérica, muchas de ellas con discapacidad visual. Publicado en https://braillemusical.com.ar/ (Cloudflare).
 
 - Carpeta local: `C:\Users\Sergio\Desktop\webs\web-braille\web-braille` (donde está `package.json`). Abrir Claude Code en esta carpeta, no en la de arriba: si no, no lee este archivo.
 - Repositorio: https://github.com/sergiomartellotti/braillemusical
-- GitHub Pages: https://sergiomartellotti.github.io/braillemusical/
+- Copia en GitHub Pages: https://sergiomartellotti.github.io/braillemusical/ (ver "Publicación")
 
 ## La idea
 
@@ -73,11 +73,20 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
 
 **Tono del contenido:** cercano pero técnico, y sin demasiada formalidad. En español neutro, para toda Latinoamérica, sin voseo: preferir formas impersonales ("escribimos", "se usa"). Con Sergio, hablar en rioplatense.
 
+## Publicación
+
+- **Sitio principal: https://braillemusical.com.ar/, en Cloudflare**, desde la rama `main`. `wrangler.jsonc` le dice que publique `dist/` y que, si una dirección no existe, muestre `404.html` con el código 404 (`"not_found_handling": "404-page"`).
+- **Un archivo por página:** Cloudflare solo encuentra archivos que existen. Por eso `paginas-publicadas.ts` (lo usa `vite.config.ts`) genera, al compilar, `dist/tema/subtema.html` para cada página, con su título y su dirección (`canonical` y `og:url`). Sin eso, recargar un subtema o entrar por un enlace directo daría error. La lista sale de `estructura.ts`: un subtema nuevo no necesita nada más.
+- **El dominio está en un solo lugar:** los enlaces `canonical` y `og:url` de `index.html`. No sacarlos: si faltan, la compilación se corta.
+- **GitHub Pages** (`.github/workflows/publicar.yml`) sigue publicando una copia en `/braillemusical/`. Su dirección canónica también es la de braillemusical.com.ar.
+- `public/.htaccess` quedó de cuando se pensaba usar HostGator. Cloudflare no lo usa.
+
 ## Contenido actual
 
 Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguiendo las clases.
 
 - **Inicio:** primero la finalidad del sitio (divulgar y explicar cómo se escribe música en braille, y facilitar el aprendizaje a quien le interese; la referencia al manual no va en ese mensaje, sino en "Cómo está organizado"), después los temas y "Cómo usar este sitio" (navegación con lector, cómo se leen los signos, referencias al manual).
+- **Página no encontrada (error 404):** cómo seguir, el 404 escrito en braille (que además es do, si, do en corcheas) y los temas.
 - **1. Fundamentos del braille:**
   - 1.1 ¿Qué es el braille?
   - 1.2 Las series del braille
@@ -105,14 +114,12 @@ Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
 1. **Pentagramas y ejemplos de las clases:** los describe Sergio. Los tres `<Pendiente>` del subtema 2.7 (ejemplos 1-4, 1-5 y 1-6 del manual) esperan su descripción y la transcripción.
 2. **Ejemplos del tema 2.** Los ejemplos de compases los escribió una sesión anterior, sin signos de octava (una nota aclara que se ven en el tema 3). Sergio tiene que revisarlos.
 3. **Error confirmado en la Clase 3:** dice que el signo de octava va "detrás" de la nota; el manual (párrafo 1-9 y ejemplo 1-9) dice "antes". En el sitio va "antes". Los signos de octava de la Clase 3 coinciden con el manual (4, 45, 456, 5, 46, 56, 6).
-4. **GitHub Pages.** `base: process.env.BASE_PATH ?? '/'` en `vite.config.ts`; router con `basename`; `.github/workflows/publicar.yml` compila con `BASE_PATH=/<repo>/`, copia `index.html` a `404.html` y publica con `actions/deploy-pages`. Settings › Pages › Source tiene que estar en "GitHub Actions".
-5. **Hosting definitivo:** HostGator Argentina, plan Negocios (todavía no contratado). Ya está `public/.htaccess`, que redirige las rutas a `index.html` en Apache. Para publicar ahí: `npm run build` (sin `BASE_PATH`) y subir el contenido de `dist` a `public_html`.
-6. **Ideas para más adelante:**
+4. **Ideas para más adelante:**
    - tabla de signos con buscador en las dos direcciones (puntos → significado y nombre → signo);
    - glosario que muestre cómo se escribe cada cosa;
    - decidir si el 2.3 también tiene página "Más ejercicios": son 7 compases entre sus dos ejercicios (el 2.1 tiene 4 preguntas y queda como está);
    - más temas siguiendo las clases (octavas y claves, compás y armaduras, ligaduras, articulaciones, matices, adornos, digitación, barras y repeticiones, acordes, teclado, trémolos, segno y coda).
-7. **Ejercicios con autocorrección:** hechos (números de puntos y teclado tipo Perkins). Sergio descartó la opción de seis casillas en pantalla. Falta probarlos con NVDA (en modo Perkins, "leer caracteres al escribir" puede repetir las letras).
+5. **Ejercicios con autocorrección:** hechos (números de puntos y teclado tipo Perkins). Sergio descartó la opción de seis casillas en pantalla. Falta probarlos con NVDA (en modo Perkins, "leer caracteres al escribir" puede repetir las letras).
 
 ## Forma de trabajo
 

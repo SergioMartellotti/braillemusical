@@ -452,6 +452,15 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 }
 .ejercicio__resultado { font-weight: 650; margin: 0.75rem 0 0; }
 
+/* Página de error: el 404 escrito en braille. */
+.error-404 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem;
+  margin: 1.75rem 0 0; padding: 1.1rem 1.25rem;
+  border: 1px solid var(--borde-suave); border-radius: var(--radio); background: var(--superficie);
+}
+.error-404 p { margin: 0; flex: 1 1 18rem; }
+.error-404 .error-404__signos { flex: 0 0 auto; font-size: 1.35rem; }
+
 /* Enlace a la página "Más ejercicios", debajo del último ejercicio del subtema. */
 .mas-ejercicios { margin: 1.25rem 0 0; }
 @media (max-width: 40em) { .mas-ejercicios .boton { width: 100%; } }

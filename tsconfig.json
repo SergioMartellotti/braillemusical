@@ -14,5 +14,5 @@
     "noEmit": true,
     "types": ["vite/client", "mdx", "node"]
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts", "paginas-publicadas.ts"]
 }

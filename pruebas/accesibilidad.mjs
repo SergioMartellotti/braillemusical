@@ -4,6 +4,8 @@ import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
 const BASE = process.env.BASE ?? 'http://localhost:4173'
+// Una dirección que no existe, para revisar también la página de error.
+const INEXISTENTE = '/direccion-que-no-existe'
 const rutas = [
   '/',
   '/fundamentos-del-braille/que-es-el-braille',
@@ -20,6 +22,7 @@ const rutas = [
   '/notas-valores-y-silencios/puntillo',
   '/notas-valores-y-silencios/puntillo/ejercicios',
   '/notas-valores-y-silencios/signos-de-valor',
+  INEXISTENTE,
 ]
 
 const navegador = await chromium.launch()
@@ -37,7 +40,24 @@ await Promise.all(configuraciones.map(async ({ esquema: modo, ancho }) => {
   const contexto = await navegador.newContext({ colorScheme: modo, viewport: { width: ancho, height: 800 } })
   const pagina = await contexto.newPage()
   for (const ruta of rutas) {
-    await pagina.goto(BASE + ruta)
+    const respuesta = await pagina.goto(BASE + ruta)
+    if (ruta === INEXISTENTE) {
+      const h1 = await pagina.locator('h1').textContent()
+      if (h1 !== 'Página no encontrada') {
+        errores++
+        console.log(`[${esquema}] ${ruta}: no muestra la página de error, sino "${h1}"`)
+      }
+    } else {
+      // Cada página se publica en su propio archivo, con su título y su dirección (paginas-publicadas.ts).
+      // Si falta, en el sitio publicado no se puede entrar directo ni recargar.
+      const archivo = await respuesta.text()
+      const titulo = await pagina.title()
+      const canonica = await pagina.locator('link[rel="canonical"]').getAttribute('href')
+      if (!archivo.includes(`<title>${titulo}</title>`) || !archivo.includes(`href="${canonica}"`) || new URL(canonica).pathname !== ruta) {
+        errores++
+        console.log(`[${esquema}] ${ruta}: la página no tiene su propio archivo publicado (título "${titulo}", dirección ${canonica})`)
+      }
+    }
     const r = await new AxeBuilder({ page: pagina }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze()
     for (const v of r.violations) {
       errores++
