@@ -17,6 +17,11 @@ export interface Tema {
   titulo: string
   manual: ReferenciaManual
   Contenido: ComponentType
+  /**
+   * Página "Más ejercicios" del subtema, en /capitulo/tema/ejercicios (opcional). Si está, el
+   * enlace "Resolver más ejercicios" aparece solo al final del subtema, y la página, en el índice.
+   */
+  Ejercicios?: ComponentType
 }
 
 export interface Capitulo {
@@ -91,6 +96,7 @@ export const capitulos: Capitulo[] = [
         titulo: 'Corcheas, negras, blancas y redondas',
         manual: { seccion: SIGNOS_BASICOS, parrafos: '1-1', tabla: 'Tabla 1 A' },
         Contenido: mdx('02-notas-valores-silencios/corcheas-negras-blancas-redondas'),
+        Ejercicios: mdx('02-notas-valores-silencios/corcheas-negras-blancas-redondas-ejercicios'),
       },
       {
         slug: 'dos-valores-por-signo',
@@ -115,6 +121,7 @@ export const capitulos: Capitulo[] = [
         titulo: 'El puntillo',
         manual: { seccion: SIGNOS_BASICOS, parrafos: '1-2' },
         Contenido: mdx('02-notas-valores-silencios/puntillo'),
+        Ejercicios: mdx('02-notas-valores-silencios/puntillo-ejercicios'),
       },
       {
         slug: 'signos-de-valor',
@@ -129,10 +136,22 @@ export const capitulos: Capitulo[] = [
 export interface TemaUbicado {
   capitulo: Capitulo
   tema: Tema
+  /** Número completo del subtema: "2.6". */
+  numero: string
   ruta: string
 }
 
 /** Todos los temas en orden de lectura, para "Anterior / Siguiente". */
 export const temasEnOrden: TemaUbicado[] = capitulos.flatMap((capitulo) =>
-  capitulo.temas.map((tema) => ({ capitulo, tema, ruta: `/${capitulo.slug}/${tema.slug}` })),
+  capitulo.temas.map((tema, i) => ({
+    capitulo,
+    tema,
+    numero: `${capitulo.numero}.${i + 1}`,
+    ruta: `/${capitulo.slug}/${tema.slug}`,
+  })),
 )
+
+/** Posición de un subtema en temasEnOrden, según los nombres de la dirección. Si no existe, -1. */
+export function indiceDeTema(slugCapitulo?: string, slugTema?: string): number {
+  return temasEnOrden.findIndex((t) => t.capitulo.slug === slugCapitulo && t.tema.slug === slugTema)
+}

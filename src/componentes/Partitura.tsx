@@ -13,6 +13,10 @@ const IMAGENES: Record<string, string> = Object.fromEntries(
   Object.entries(archivos).map(([ruta, url]) => [ruta.replace(/^.*\//, '').replace(/\.[^.]+$/, ''), url]),
 )
 
+// Ancho y alto de cada PNG (los lee vite.config.ts): el navegador reserva el lugar y el texto
+// no salta cuando la imagen termina de cargar.
+const medidas = (nombre?: string) => (nombre ? __MEDIDAS_IMAGENES__[nombre] : undefined)
+
 interface PartituraProps {
   /** Nombre del archivo en src/imagenes, sin extensión: "manual-1-4". */
   imagen?: string
@@ -47,8 +51,8 @@ export function Partitura({ imagen, titulo, braille, children }: PartituraProps)
         // <picture>: el navegador descarga solo la imagen que corresponde al ancho de la pantalla.
         // El corte está en em: con zoom grande en la computadora también se usa la de celular.
         <picture>
-          {urlMovil && <source media="(max-width: 40em)" srcSet={urlMovil} />}
-          <img className="partitura__imagen" src={url} alt={`Pentagrama: ${titulo}`} loading="lazy" />
+          {urlMovil && <source media="(max-width: 40em)" srcSet={urlMovil} {...medidas(`${imagen}-movil`)} />}
+          <img className="partitura__imagen" src={url} {...medidas(imagen)} alt={`Pentagrama: ${titulo}`} loading="lazy" />
         </picture>
       ) : (
         <Pendiente>

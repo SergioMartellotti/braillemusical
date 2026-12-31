@@ -15,6 +15,7 @@ Sitio accesible con explicaciones de musicografía braille, con referencias al *
 
 - `src/contenido/estructura.ts`: capítulos, temas y referencia al manual de cada tema.
 - `src/contenido/**.mdx`: el texto de cada tema.
+- `src/contenido/**-ejercicios.mdx`: las preguntas de la página "Más ejercicios" de un subtema (se registra en `estructura.ts`, en `Ejercicios`).
 - `src/componentes/`: componentes del sitio.
 
 ## Componentes para usar en el contenido (.mdx)

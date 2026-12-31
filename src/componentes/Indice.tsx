@@ -53,9 +53,15 @@ export function Indice({ alElegir }: { alElegir?: () => void }) {
             <ul id={idLista} className="indice__temas" hidden={!abierto}>
               {capitulo.temas.map((tema, i) => (
                 <li key={tema.slug}>
-                  <NavLink to={`/${capitulo.slug}/${tema.slug}`} onClick={alElegir}>
+                  {/* end: en la página de ejercicios, la página actual es esa y no el subtema. */}
+                  <NavLink to={`/${capitulo.slug}/${tema.slug}`} end onClick={alElegir}>
                     {capitulo.numero}.{i + 1}. {tema.titulo}
                   </NavLink>
+                  {tema.Ejercicios && (
+                    <NavLink to={`/${capitulo.slug}/${tema.slug}/ejercicios`} className="indice__ejercicios" onClick={alElegir}>
+                      Más ejercicios<span className="sr-only"> del {capitulo.numero}.{i + 1}</span>
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>

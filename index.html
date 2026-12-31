@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="BrailleMusical: explicaciones, ejemplos y ejercicios de musicografía braille, con referencias al Nuevo Manual Internacional de Musicografía Braille." />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1d23" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_419" />
+    <meta property="og:title" content="BrailleMusical" />
+    <meta property="og:description" content="Explicaciones, ejemplos y ejercicios de musicografía braille." />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>BrailleMusical</title>
     <script>
       // Aplica el modo claro u oscuro elegido antes de dibujar la página (evita un destello).
@@ -16,6 +23,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>BrailleMusical necesita JavaScript para funcionar. Hay que activarlo en el navegador y volver a cargar la página.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

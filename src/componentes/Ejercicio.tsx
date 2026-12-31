@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
 import { describirSigno, ordenarPuntos } from './braille'
 import { DibujoSigno, Signos } from './Signos'
 
@@ -22,20 +22,19 @@ interface Estado {
   texto: string
 }
 
-const MODOS: { valor: Modo; nombre: string; ayuda: string }[] = [
-  {
-    valor: 'numeros',
-    nombre: 'Escribir los números de los puntos',
-    ayuda:
-      'En cada campo, escribir los números de los puntos de cada signo, juntos (por ejemplo 145). Si la respuesta tiene varios signos, separarlos con un espacio, un punto o una coma (por ejemplo 1456 3, o 1456.3 en el teclado numérico del celular). Funciona en cualquier dispositivo.',
-  },
-  {
-    valor: 'perkins',
-    nombre: 'Teclado tipo Perkins (F D S J K L)',
-    ayuda:
-      'Requiere teclado físico. Mantener presionadas a la vez las teclas de los puntos y soltarlas: F es el punto 1, D el 2, S el 3, J el 4, K el 5 y L el 6. Cada vez que se sueltan las teclas se agrega un signo. Retroceso borra el último signo.',
-  },
+const MODOS: { valor: Modo; nombre: string }[] = [
+  { valor: 'numeros', nombre: 'Números de los puntos' },
+  { valor: 'perkins', nombre: 'Teclado tipo Perkins (requiere teclado físico)' },
 ]
+
+/** Explicación corta de cómo responder. Se lee antes de las preguntas, así que tiene que ser breve. */
+function ayuda(modo: Modo, variosSignos: boolean): string {
+  if (modo === 'perkins')
+    return 'Mantener presionadas a la vez las teclas de los puntos y soltarlas: F es el punto 1, D el 2, S el 3, J el 4, K el 5 y L el 6. Retroceso borra el último signo.'
+  if (variosSignos)
+    return 'Escribir los números de los puntos y separar los signos con un espacio, un punto o una coma. Por ejemplo: 12 45.'
+  return 'Escribir los números de los puntos. Por ejemplo: 135.'
+}
 
 // Teclas tipo Perkins, por posición física (sirve con cualquier distribución de teclado).
 const TECLAS: Record<string, string> = { KeyF: '1', KeyD: '2', KeyS: '3', KeyJ: '4', KeyK: '5', KeyL: '6' }
@@ -49,6 +48,48 @@ function leerModo(): Modo {
     // Sin almacenamiento disponible: se usa el modo por defecto.
   }
   return 'numeros'
+}
+
+// La forma de responder es una sola para todo el sitio: si una página tiene dos ejercicios,
+// al cambiarla en uno cambia también en el otro.
+let modoActual = leerModo()
+const oyentesModo = new Set<() => void>()
+const suscribirModo = (oyente: () => void) => {
+  oyentesModo.add(oyente)
+  return () => oyentesModo.delete(oyente)
+}
+function elegirModo(modo: Modo) {
+  modoActual = modo
+  try {
+    localStorage.setItem(CLAVE_MODO, modo)
+  } catch {
+    // Sin almacenamiento: vale solo para esta visita.
+  }
+  oyentesModo.forEach((avisar) => avisar())
+}
+
+/** Lo que se lleva hecho de un ejercicio: lo escrito y el resultado de cada pregunta. */
+interface Avance {
+  respuestas: string[]
+  estados: (Estado | null)[]
+}
+
+// El avance se guarda mientras la pestaña está abierta: así se puede ir a repasar la explicación,
+// que a veces está en otra página, y volver sin tener que escribir todo de nuevo.
+function leerAvance(clave: string): Avance | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(clave) ?? 'null')
+  } catch {
+    return null // Sin almacenamiento disponible: se empieza en blanco.
+  }
+}
+
+function guardarAvance(clave: string, avance: Avance) {
+  try {
+    sessionStorage.setItem(clave, JSON.stringify(avance))
+  } catch {
+    // Sin almacenamiento: las respuestas valen hasta cambiar de página.
+  }
 }
 
 /**
@@ -79,25 +120,39 @@ function evaluar(texto: string, correcta: string): Estado {
 
 /**
  * Ejercicio con autocorrección: escribir en braille. Cada respuesta puede tener uno o varios signos.
- * - Dos formas de responder (números de puntos o teclado tipo Perkins); la elegida se recuerda.
+ * - Se responde con los números de los puntos. En un desplegable se puede pasar al teclado tipo
+ *   Perkins; la elección se recuerda y vale para todos los ejercicios.
  * - Cada pregunta se resuelve por separado: su botón "Comprobar" (o Intro en el campo) la corrige,
  *   y "Ver respuesta" (un <details> nativo) muestra la solución de esa pregunta sola.
  * - Al final, "Comprobar todas" da un resumen y "Borrar respuestas" deja todo en blanco.
  * - Los resultados se anuncian en una única región aria-live y, además, quedan escritos junto a
  *   cada pregunta y asociados a su campo (aria-describedby).
+ * - Lo hecho se conserva al cambiar de página, hasta cerrar la pestaña o borrar las respuestas.
  */
 export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   const id = useId()
-  const [modo, setModo] = useState<Modo>(leerModo)
-  const [respuestas, setRespuestas] = useState<string[]>(() => preguntas.map(() => ''))
-  const [estados, setEstados] = useState<(Estado | null)[]>(() => preguntas.map(() => null))
+  const modo = useSyncExternalStore(suscribirModo, () => modoActual)
+  // La clave incluye las preguntas: si el ejercicio cambia, no se mezclan respuestas viejas.
+  const clave = `braillemusical:avance:${[consigna, ...preguntas.map((p) => p.etiqueta)].join('|')}`
+  const [guardado] = useState(() => leerAvance(clave))
+  const [respuestas, setRespuestas] = useState<string[]>(() => guardado?.respuestas ?? preguntas.map(() => ''))
+  const [estados, setEstados] = useState<(Estado | null)[]>(() => guardado?.estados ?? preguntas.map(() => null))
   // Para cerrar todos los "Ver respuesta" al borrar: cambiar la clave vuelve a crear los <details>.
   const [ronda, setRonda] = useState(0)
   const [anuncio, setAnuncio] = useState('')
+  const [resumen, setResumen] = useState('')
   const alternar = useRef(false)
   const acordes = useRef(new Map<number, { pulsadas: Set<string>; puntos: Set<string> }>())
 
-  const ayudaModo = MODOS.find((m) => m.valor === modo)!.ayuda
+  // El anuncio se vacía después de un rato: ya se leyó, y así no queda un texto suelto
+  // al final del ejercicio para quien recorre la página deslizando.
+  useEffect(() => {
+    if (!anuncio) return
+    const espera = setTimeout(() => setAnuncio(''), 10000)
+    return () => clearTimeout(espera)
+  }, [anuncio])
+
+  useEffect(() => guardarAvance(clave, { respuestas, estados }), [clave, respuestas, estados])
 
   function anunciar(texto: string) {
     // Un espacio invisible que alterna obliga a repetir el anuncio aunque el texto sea igual.
@@ -105,18 +160,10 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     setAnuncio(texto + (alternar.current ? ' ' : ''))
   }
 
-  function elegirModo(m: Modo) {
-    setModo(m)
-    try {
-      localStorage.setItem(CLAVE_MODO, m)
-    } catch {
-      // No pasa nada si no se puede guardar.
-    }
-  }
-
   function cambiar(i: number, valor: string) {
     setRespuestas((r) => r.map((v, j) => (j === i ? valor : v)))
     setEstados((e) => e.map((v, j) => (j === i ? null : v)))
+    setResumen('') // el resumen anterior ya no vale
   }
 
   function acorde(i: number) {
@@ -173,6 +220,7 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   function comprobarUna(i: number) {
     const estado = evaluar(respuestas[i], preguntas[i].respuesta)
     setEstados((e) => e.map((v, j) => (j === i ? estado : v)))
+    setResumen('')
     anunciar(`${preguntas[i].etiqueta}: ${estado.texto}`)
   }
 
@@ -181,17 +229,19 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     setEstados(nuevos)
     const bien = nuevos.filter((e) => e.tipo === 'correcto').length
     const revisar = preguntas.filter((_, i) => nuevos[i].tipo !== 'correcto').map((p) => p.etiqueta)
-    anunciar(
+    const texto =
       bien === preguntas.length
         ? `${bien} de ${preguntas.length} correctas. ¡Todas bien!`
-        : `${bien} de ${preguntas.length} correctas. Para revisar: ${revisar.join(', ')}.`,
-    )
+        : `${bien} de ${preguntas.length} correctas. Para revisar: ${revisar.join('; ')}.`
+    setResumen(texto)
+    anunciar(texto)
   }
 
   function borrar() {
     setRespuestas(preguntas.map(() => ''))
     setEstados(preguntas.map(() => null))
     setRonda((r) => r + 1)
+    setResumen('')
     acordes.current.clear()
     anunciar('Respuestas borradas.')
   }
@@ -212,20 +262,21 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     <div className="ejercicio">
       <p className="ejercicio__consigna">{consigna}</p>
 
-      <fieldset className="ejercicio__modos">
-        <legend>Forma de responder</legend>
-        <div className="ejercicio__modos-opciones">
+      <p id={`${id}-ayuda`} className="ejercicio__ayuda">{ayuda(modo, maxSignos > 1)}</p>
+
+      {/* Plegado: la mayoría responde con números y no necesita recorrer estas opciones. */}
+      <details className="desplegable">
+        <summary>Cambiar la forma de responder</summary>
+        <fieldset className="ejercicio__modos">
+          <legend>Forma de responder</legend>
           {MODOS.map((m) => (
             <label key={m.valor} className="ejercicio__modo">
               <input type="radio" name={`${id}-modo`} value={m.valor} checked={modo === m.valor} onChange={() => elegirModo(m.valor)} />
               {m.nombre}
             </label>
           ))}
-        </div>
-        <p id={`${id}-ayuda`} className="ejercicio__ayuda">
-          {ayudaModo} Para corregir una respuesta, usar su botón Comprobar o pulsar Intro en el campo.
-        </p>
-      </fieldset>
+        </fieldset>
+      </details>
 
       <ol className={apilado ? 'ejercicio__preguntas ejercicio__preguntas--apiladas' : 'ejercicio__preguntas'}>
         {preguntas.map((p, i) => {
@@ -234,7 +285,8 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
           const idCampo = `${id}-p${i}`
           const idEstado = `${id}-e${i}`
           const signos = parsear(valor) ?? []
-          const claseEstado = estado ? (estado.tipo === 'correcto' ? 'bien' : 'mal') : ''
+          // Dejar una respuesta en blanco no es un error: se marca sin rojo ni cruz.
+          const claseEstado = estado ? { correcto: 'bien', incorrecto: 'mal', invalido: 'mal', vacio: 'vacio' }[estado.tipo] : ''
 
           return (
             <li key={i} className={`ejercicio__pregunta${claseEstado ? ` ejercicio__pregunta--${claseEstado}` : ''}`}>
@@ -273,18 +325,16 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
                 </button>
                 {estado && (
                   <span id={idEstado} className={`ejercicio__estado ejercicio__estado--${claseEstado}`}>
-                    <svg className="ejercicio__icono" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
-                      {estado.tipo === 'correcto' ? (
-                        <path d="M4 10.5l4 4 8-9" />
-                      ) : (
-                        <path d="M5 5l10 10M15 5L5 15" />
-                      )}
-                    </svg>
+                    {estado.tipo !== 'vacio' && (
+                      <svg className="ejercicio__icono" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                        <path d={estado.tipo === 'correcto' ? 'M4 10.5l4 4 8-9' : 'M5 5l10 10M15 5L5 15'} />
+                      </svg>
+                    )}
                     {estado.texto}
                   </span>
                 )}
               </div>
-              <details key={ronda} className="ejercicio__ver">
+              <details key={ronda} className="desplegable">
                 <summary>
                   Ver respuesta<span className="sr-only"> de {p.etiqueta}</span>
                 </summary>
@@ -302,7 +352,8 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
         <button type="button" className="boton" onClick={borrar}>Borrar respuestas</button>
       </div>
 
-      <p className="ejercicio__resultado" role="status">{anuncio}</p>
+      {resumen && <p className="ejercicio__resultado">{resumen}</p>}
+      <p className="sr-only" role="status">{anuncio}</p>
     </div>
   )
 }
