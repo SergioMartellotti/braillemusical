@@ -13,10 +13,12 @@ const rutas = [
   '/fundamentos-del-braille/un-signo-varios-significados',
   '/notas-valores-y-silencios/nombre-y-duracion',
   '/notas-valores-y-silencios/corcheas-negras-blancas-redondas',
+  '/notas-valores-y-silencios/corcheas-negras-blancas-redondas/ejercicios',
   '/notas-valores-y-silencios/dos-valores-por-signo',
   '/notas-valores-y-silencios/silencios',
   '/notas-valores-y-silencios/compases-y-barra-final',
   '/notas-valores-y-silencios/puntillo',
+  '/notas-valores-y-silencios/puntillo/ejercicios',
   '/notas-valores-y-silencios/signos-de-valor',
 ]
 
@@ -29,7 +31,8 @@ const configuraciones = [
   { esquema: 'dark', ancho: 1280 },
   { esquema: 'light', ancho: 360 },
 ]
-for (const { esquema: modo, ancho } of configuraciones) {
+// Las tres a la vez, cada una en su propio contexto del navegador: no dependen entre sí.
+await Promise.all(configuraciones.map(async ({ esquema: modo, ancho }) => {
   const esquema = ancho === 1280 ? modo : `${modo}, ${ancho}px`
   const contexto = await navegador.newContext({ colorScheme: modo, viewport: { width: ancho, height: 800 } })
   const pagina = await contexto.newPage()
@@ -65,7 +68,7 @@ for (const { esquema: modo, ancho } of configuraciones) {
     }
   }
   await contexto.close()
-}
+}))
 
 // Prueba de teclado: desplegar un capítulo y navegar.
 const p = await (await navegador.newContext()).newPage()
@@ -120,10 +123,57 @@ if (anuncioEj !== 'Fa blanca: Incorrecto.' || !descripcionEj.includes('Incorrect
   errores++
   console.log('Los ejercicios no responden como se espera')
 }
+// "En esta página": el foco tiene que pasar a la sección elegida.
+await e.locator('.en-esta-pagina a').last().click()
+const focoEn = await e.evaluate(() => document.activeElement?.id)
+if (focoEn !== 'ejercicio') {
+  errores++
+  console.log('"En esta página" no lleva el foco a la sección:', focoEn)
+}
+// La forma de responder se cambia en un desplegable. Con Perkins, F + J + K da el signo 145.
+await e.getByText('Cambiar la forma de responder').click()
+await e.getByLabel(/Teclado tipo Perkins/).check()
+const campoP = e.getByRole('textbox', { name: 'Re negra' })
+await campoP.focus()
+for (const tecla of ['KeyF', 'KeyJ', 'KeyK']) await e.keyboard.down(tecla)
+for (const tecla of ['KeyF', 'KeyJ', 'KeyK']) await e.keyboard.up(tecla)
+if ((await campoP.inputValue()) !== '145') {
+  errores++
+  console.log('El teclado tipo Perkins no escribe el signo esperado:', await campoP.inputValue())
+}
 const rEj = await new AxeBuilder({ page: e }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
 for (const v of rEj.violations) {
   errores++
   console.log(`[ejercicio con respuestas abiertas] ${v.id} - ${v.help} (${v.nodes.length})`)
+}
+
+// Página "Más ejercicios": al llegar, el foco va a su título y el índice la marca como página actual.
+// Lo respondido se conserva al ir a repasar el subtema y volver.
+const m = await (await navegador.newContext()).newPage()
+// La dirección cambia un instante antes que la página: se espera a que el foco llegue al título.
+// Si no llega nunca, la comprobación del final lo informa.
+const esperarTitulo = (texto) =>
+  m.waitForFunction((t) => document.activeElement?.tagName === 'H1' && document.activeElement.textContent.startsWith(t), texto, { timeout: 5000 }).catch(() => {})
+await m.goto(BASE + '/notas-valores-y-silencios/puntillo')
+await m.locator('.ejercicio__campo').first().fill('135 3')
+await m.getByRole('link', { name: 'Resolver más ejercicios' }).focus()
+await m.keyboard.press('Enter')
+await esperarTitulo('Más ejercicios')
+const focoMas = await m.evaluate(() => `${document.activeElement?.tagName} ${document.activeElement?.textContent}`)
+const actuales = await m.locator('#indice [aria-current="page"]').allTextContents()
+await m.locator('.ejercicio__campo').first().fill('12')
+await m.locator('.ejercicio__campo').first().press('Enter')
+await m.getByRole('link', { name: /^Volver a:/ }).click()
+await esperarTitulo('2.6.')
+const enSubtema = await m.locator('.ejercicio__campo').first().inputValue()
+await m.goBack()
+await esperarTitulo('Más ejercicios')
+const alVolver = await m.locator('.ejercicio__campo').first().inputValue()
+const resultadoAlVolver = await m.locator('.ejercicio__estado').first().textContent()
+console.log('Más ejercicios: foco en', focoMas, '| actual en el índice:', actuales.join(', '), '| respuestas al ir y volver:', enSubtema, '/', alVolver, resultadoAlVolver)
+if (!focoMas.startsWith('H1 Más ejercicios') || actuales.join() !== 'Más ejercicios del 2.6' || enSubtema !== '135 3' || alVolver !== '12' || !resultadoAlVolver) {
+  errores++
+  console.log('La página de más ejercicios no responde como se espera')
 }
 await navegador.close()
 console.log(errores ? `${errores} problemas` : 'Sin problemas de axe')

@@ -13,8 +13,7 @@ export function Inicio() {
         Explicaciones, ejemplos y ejercicios de musicografía braille. Cada subtema indica qué parte del{' '}
         <cite>Nuevo Manual Internacional de Musicografía Braille</cite> explica.
       </p>
-      <EnEstaPagina contenedorId="cuerpo-inicio" clave="inicio" />
-      <div id="cuerpo-inicio" className="cuerpo">
+      <section className="cuerpo" aria-labelledby="temas">
         <h2 id="temas">Temas</h2>
         <ul className="temas-tarjetas">
           {capitulos.map((c) => (
@@ -23,15 +22,18 @@ export function Inicio() {
                 <Link to={`/${c.slug}/${c.temas[0].slug}`}>
                   <span className="tema-tarjeta__numero">{c.numero}</span>
                   <span className="sr-only">. </span>
-                  {c.titulo}
+                  <span>{c.titulo}</span>
                 </Link>
               </h3>
               <p className="tema-tarjeta__subtemas">
-                {c.temas.length} subtemas: {c.temas.map((t) => t.titulo).join('; ')}.
+                {c.temas.length} subtemas, de «{c.temas[0].titulo}» a «{c.temas[c.temas.length - 1].titulo}».
               </p>
             </li>
           ))}
         </ul>
+      </section>
+      <EnEstaPagina contenedorId="cuerpo-inicio" clave="inicio" titulo="Cómo usar este sitio" />
+      <div id="cuerpo-inicio" className="cuerpo">
         <ComoUsar />
       </div>
     </article>

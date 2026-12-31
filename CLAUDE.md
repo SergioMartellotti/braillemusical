@@ -25,7 +25,7 @@ Hay que ser muy, muy cuidadosos. La meta es WCAG 2.2 nivel AA, y que funcione de
 
 Decisiones ya tomadas:
 
-- **Índice lateral:** cada tema es un `<button>` con `aria-expanded` y `aria-controls`, que despliega una lista de enlaces (el patrón "disclosure"). **No usar `role="tree"`**. El usuario decide si despliega o sigue navegando en ese nivel. El tema de la página actual se despliega solo, y el subtema actual lleva `aria-current="page"`.
+- **Índice lateral:** cada tema es un `<button>` con `aria-expanded` y `aria-controls`, que despliega una lista de enlaces (el patrón "disclosure"). **No usar `role="tree"`**. El usuario decide si despliega o sigue navegando en ese nivel. El tema de la página actual se despliega solo, y el subtema actual lleva `aria-current="page"`. Si un subtema tiene página "Más ejercicios", su enlace va justo debajo.
 - **Estructura de cada página:**
   - un enlace "Saltar al contenido";
   - regiones bien marcadas: header, nav, main y footer;
@@ -41,6 +41,8 @@ Decisiones ya tomadas:
 - **Estilos:**
   - CSS propio con variables, sin Tailwind ni Bootstrap;
   - modo claro y oscuro según la preferencia del sistema, con un botón de solo ícono (luna o sol) arriba a la derecha, cuyo nombre oculto dice a qué modo se pasa ("Modo oscuro" / "Modo claro", sin `aria-pressed`, con aviso `aria-live`) y cuya elección se recuerda (`BotonTema.tsx`, atributo `data-tema` en `<html>`);
+  - tipografía Atkinson Hyperlegible Next (`@fontsource-variable`), del Braille Institute, pensada para baja visión;
+  - todo el sitio centrado con un ancho máximo (`--ancho-sitio`), también la cabecera;
   - tamaños en rem y foco bien visible;
   - respetar `prefers-reduced-motion`.
 - **Comprobaciones:** eslint con `jsx-a11y` en modo estricto, y `npm run prueba:a11y` (axe con Playwright sobre `npm run preview`), en modo claro y oscuro. Igual hacen falta pruebas reales con lectores de pantalla y con usuarios ciegos.
@@ -58,7 +60,10 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
   - `<Pendiente>` (marca un ejemplo o una descripción que falta);
   - `<Partitura imagen="manual-1-4" titulo="Ejemplo 1-4 del manual" braille="1345 _ 126 2">descripción en palabras</Partitura>`: pentagrama + descripción visible + transcripción braille. Si falta la imagen, la descripción o el braille, muestra un `<Pendiente>`.
   - `<Tabla>` envuelve cada `<table>` (con su `<caption>`): si la tabla no entra en la pantalla, se vuelve una región enfocable con Tab y se desplaza con las flechas;
-  - `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }, …]} />`: ejercicio con autocorrección. La respuesta puede tener varios signos separados por espacio (`'1456 3'`). Se responde con números de puntos o con teclado tipo Perkins (F D S J K L). Cada pregunta se corrige sola (su botón "Comprobar" o Intro en el campo) y tiene su propio "Ver respuesta" (`<details>`); abajo, "Comprobar todas" da un resumen. Los resultados se anuncian en una región `aria-live` y quedan asociados al campo con `aria-describedby`.
+  - `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }, …]} />`: ejercicio con autocorrección. La respuesta puede tener varios signos separados por espacio (`'1456 3'`). Se responde con números de puntos; en el desplegable "Cambiar la forma de responder" se puede pasar al teclado tipo Perkins (F D S J K L), y la elección vale para todos los ejercicios. Las instrucciones tienen que ser cortas (una o dos oraciones), y su ejemplo no puede ser la respuesta de una pregunta. Cada pregunta se corrige sola (su botón "Comprobar" o Intro en el campo) y tiene su propio "Ver respuesta" (`<details>`); abajo, "Comprobar todas" da un resumen. Los resultados se anuncian en una región `aria-live` oculta, que se vacía a los 10 segundos, y quedan asociados al campo con `aria-describedby`. Lo respondido se conserva al cambiar de página (`sessionStorage`), hasta cerrar la pestaña o borrar.
+- **Página "Más ejercicios"** (`/tema/subtema/ejercicios`): para no cansar a quien usa lector, al final de un subtema quedan como mucho 3 preguntas, que representen lo explicado y no estén ya resueltas como ejemplo en esa página. El resto va en `X-ejercicios.mdx`, al lado de `X.mdx`, en bloques de 3 o 4 preguntas, cada uno con su `##`.
+  - Para activarla: agregar `Ejercicios: mdx('…/X-ejercicios')` al subtema en `estructura.ts`, y su dirección a la lista de `pruebas/accesibilidad.mjs`. El enlace "Resolver más ejercicios" y el del índice aparecen solos.
+  - Se abre en la misma pestaña, no en una ventana nueva: con lector desorienta, y "Atrás" deja de funcionar.
 - **Imágenes:** en `src/imagenes/`, sin subcarpetas. Nombres en minúsculas, sin espacios ni tildes: `manual-1-4.png` (ejemplo del manual), `clase-02-ejemplo-01.png` (ejemplo de una clase). PNG con fondo blanco (no transparente), recortadas al pentagrama, de 1200 a 1600 px de ancho. Versión para celular (opcional): el mismo nombre terminado en `-movil` (`clase-01-ejemplo-03-movil.png`), con el pentagrama partido en dos líneas; `<Partitura>` la usa sola en pantallas de 40em o menos. `prueba:a11y` avisa si alguna imagen no carga.
 - `RefManual` muestra "En el manual: Primera parte › I. Signos básicos › A. Notas y silencios; párrafo 1-1; Tabla 1 A". Se citan los **párrafos numerados** del manual (1-1, 9-1, A-9), no las páginas.
 
@@ -81,11 +86,11 @@ Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguien
   - 1.5 Un signo, varios significados
 - **2. Notas, valores y silencios:**
   - 2.1 Nombre y duración de las notas
-  - 2.2 Corcheas, negras, blancas y redondas
+  - 2.2 Corcheas, negras, blancas y redondas (con "Más ejercicios")
   - 2.3 Cada signo, dos valores
   - 2.4 Los silencios
   - 2.5 Compases y barra final
-  - 2.6 El puntillo
+  - 2.6 El puntillo (con "Más ejercicios")
   - 2.7 Separación de valores y signos de valor mayor y menor
 
 Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
@@ -105,6 +110,7 @@ Signos usados (los revisa Sergio, pero hay que tratar de no cometer errores):
 6. **Ideas para más adelante:**
    - tabla de signos con buscador en las dos direcciones (puntos → significado y nombre → signo);
    - glosario que muestre cómo se escribe cada cosa;
+   - decidir si el 2.3 también tiene página "Más ejercicios": son 7 compases entre sus dos ejercicios (el 2.1 tiene 4 preguntas y queda como está);
    - más temas siguiendo las clases (octavas y claves, compás y armaduras, ligaduras, articulaciones, matices, adornos, digitación, barras y repeticiones, acordes, teclado, trémolos, segno y coda).
 7. **Ejercicios con autocorrección:** hechos (números de puntos y teclado tipo Perkins). Sergio descartó la opción de seis casillas en pantalla. Falta probarlos con NVDA (en modo Perkins, "leer caracteres al escribir" puede repetir las letras).
 

@@ -6,7 +6,9 @@ import { componentesMdx } from './componentes/componentesMdx'
 import { Disposicion } from './componentes/Disposicion'
 import { Inicio } from './paginas/Inicio'
 import { PaginaTema } from './paginas/PaginaTema'
+import { PaginaEjercicios } from './paginas/PaginaEjercicios'
 import { NoEncontrada } from './paginas/NoEncontrada'
+import '@fontsource-variable/atkinson-hyperlegible-next'
 import './estilos/base.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -17,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
           <Route element={<Disposicion />}>
             <Route index element={<Inicio />} />
             <Route path=":capitulo/:tema" element={<PaginaTema />} />
+            <Route path=":capitulo/:tema/ejercicios" element={<PaginaEjercicios />} />
             <Route path="*" element={<NoEncontrada />} />
           </Route>
         </Routes>

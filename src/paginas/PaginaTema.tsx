@@ -1,22 +1,20 @@
 import { Link, useParams } from 'react-router-dom'
-import { temasEnOrden } from '../contenido/estructura'
+import { indiceDeTema, temasEnOrden } from '../contenido/estructura'
+import { AnteriorSiguiente } from '../componentes/AnteriorSiguiente'
 import { RefManual } from '../componentes/RefManual'
 import { EnEstaPagina } from '../componentes/EnEstaPagina'
 import { usePagina } from '../componentes/usePagina'
 import { NoEncontrada } from './NoEncontrada'
 
 export function PaginaTema() {
-  const { capitulo: slugCapitulo, tema: slugTema } = useParams()
-  const indice = temasEnOrden.findIndex((t) => t.capitulo.slug === slugCapitulo && t.tema.slug === slugTema)
+  const { capitulo, tema } = useParams()
+  const indice = indiceDeTema(capitulo, tema)
   if (indice === -1) return <NoEncontrada />
   return <Tema indice={indice} />
 }
 
 function Tema({ indice }: { indice: number }) {
-  const { capitulo, tema, ruta } = temasEnOrden[indice]
-  const anterior = temasEnOrden[indice - 1]
-  const siguiente = temasEnOrden[indice + 1]
-  const numero = `${capitulo.numero}.${capitulo.temas.indexOf(tema) + 1}`
+  const { capitulo, tema, numero, ruta } = temasEnOrden[indice]
   const h1 = usePagina(`${numero}. ${tema.titulo}`)
   const Contenido = tema.Contenido
 
@@ -30,21 +28,18 @@ function Tema({ indice }: { indice: number }) {
       <EnEstaPagina contenedorId="cuerpo-tema" clave={ruta} />
       <div id="cuerpo-tema" className="cuerpo">
         <Contenido />
+        {tema.Ejercicios && (
+          <p className="mas-ejercicios">
+            <Link to={`${ruta}/ejercicios`} className="boton">
+              Resolver más ejercicios
+              <svg className="boton__flecha" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5" />
+              </svg>
+            </Link>
+          </p>
+        )}
       </div>
-      <nav className="anterior-siguiente" aria-label="Anterior y siguiente subtema">
-        {anterior && (
-          <Link to={anterior.ruta} className="anterior-siguiente__anterior">
-            <span className="anterior-siguiente__rotulo">Anterior: </span>
-            {anterior.tema.titulo}
-          </Link>
-        )}
-        {siguiente && (
-          <Link to={siguiente.ruta} className="anterior-siguiente__siguiente">
-            <span className="anterior-siguiente__rotulo">Siguiente: </span>
-            {siguiente.tema.titulo}
-          </Link>
-        )}
-      </nav>
+      <AnteriorSiguiente indice={indice} />
     </article>
   )
 }

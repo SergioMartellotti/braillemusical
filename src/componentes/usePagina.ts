@@ -22,12 +22,13 @@ export function usePagina(titulo: string) {
     const cambioDePagina = rutaAnterior !== null && rutaAnterior !== pathname
     if (hash) {
       // Dirección con sección (#ejercicio): el navegador no la encuentra solo, porque el contenido
-      // se dibuja después de cargar. Se lleva la vista a esa sección y, si se llegó desde otra
-      // página del sitio, también el foco, para que el lector empiece a leer desde ahí.
+      // se dibuja después de cargar. Se lleva la vista a esa sección y también el foco, para que
+      // el lector siga leyendo desde ahí (VoiceOver y TalkBack no siempre siguen el salto solos).
+      // En la primera carga el foco no se mueve.
       const destino = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (destino) {
         destino.scrollIntoView()
-        if (cambioDePagina) {
+        if (rutaAnterior !== null) {
           if (!destino.hasAttribute('tabindex')) destino.setAttribute('tabindex', '-1')
           destino.focus({ preventScroll: true })
         }
