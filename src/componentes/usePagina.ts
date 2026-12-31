@@ -11,6 +11,15 @@ import { useLocation } from 'react-router-dom'
  */
 let rutaAnterior: string | null = null
 
+/** La sección que pide la dirección (#ejercicio). Un enlace mal copiado, como "#%", no se puede leer: es como si no pidiera ninguna. */
+function seccionPedida(hash: string): HTMLElement | null {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)))
+  } catch {
+    return null
+  }
+}
+
 export function usePagina(titulo: string) {
   const h1 = useRef<HTMLHeadingElement>(null)
   const { pathname, hash } = useLocation()
@@ -32,7 +41,7 @@ export function usePagina(titulo: string) {
       // se dibuja después de cargar. Se lleva la vista a esa sección y también el foco, para que
       // el lector siga leyendo desde ahí (VoiceOver y TalkBack no siempre siguen el salto solos).
       // En la primera carga el foco no se mueve.
-      const destino = document.getElementById(decodeURIComponent(hash.slice(1)))
+      const destino = seccionPedida(hash)
       if (destino) {
         destino.scrollIntoView()
         if (rutaAnterior !== null) {

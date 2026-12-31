@@ -80,7 +80,7 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
 - **GitHub Pages se dio de baja** el 31/12/2026: en este proyecto no van ni `.github/workflows/publicar.yml` ni el `base` con el nombre del repositorio.
 - **`www.braillemusical.com.ar`** redirige a la dirección sin «www». Se configura en el panel de Cloudflare, no en el código.
 - **Si un push no se ve en el sitio,** probablemente falló la compilación: Cloudflare deja publicada la última versión que anduvo. Se ve en GitHub, en la cruz roja al lado del commit, o corriendo `npm run build`.
-- `public/.htaccess` quedó de cuando se pensaba usar HostGator. Cloudflare no lo usa.
+- **Encabezados de seguridad:** están en `public/_headers`, que lee Cloudflare. Impiden, entre otras cosas, que otra web muestre esta adentro de la suya (`frame-ancestors 'none'`); si algún día hace falta (por ejemplo, para un campus virtual), se cambia ahí.
 
 ## Contenido actual
 

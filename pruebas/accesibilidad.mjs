@@ -106,6 +106,13 @@ console.log('Título:', await p.title(), '| foco:', await p.evaluate(() => docum
 console.log('Actual:', await p.locator('[aria-current="page"]').textContent())
 console.log('Texto de un signo:', await p.locator('.signo').first().innerText().catch(() => ''), '|', await p.locator('td .sr-only').first().textContent())
 
+// Un enlace mal copiado, terminado en "#%", tiene que mostrar la página igual (antes quedaba en blanco).
+await p.goto(BASE + '/notas-valores-y-silencios/puntillo#%')
+if ((await p.locator('h1').count()) !== 1) {
+  errores++
+  console.log('Una dirección terminada en "#%" deja la página en blanco')
+}
+
 // Botón de modo oscuro: en un sistema en modo claro, al pulsarlo pasa a oscuro y se recuerda.
 const t = await (await navegador.newContext({ colorScheme: 'light' })).newPage()
 await t.goto(BASE + '/notas-valores-y-silencios/corcheas-negras-blancas-redondas')

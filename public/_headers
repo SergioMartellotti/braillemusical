@@ -1,0 +1,10 @@
+# Encabezados de seguridad. Los lee Cloudflare al publicar; este archivo no se ve en el sitio.
+# frame-ancestors y X-Frame-Options: otra web no puede mostrar esta adentro de la suya.
+# Strict-Transport-Security: el navegador recuerda por seis meses que el sitio va siempre con HTTPS.
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=15552000

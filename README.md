@@ -53,6 +53,7 @@ El sitio queda en http://localhost:5173 y se actualiza solo al guardar un cambio
 - El sitio se publica en Cloudflare desde la rama `main`, según `wrangler.jsonc`.
 - `npm run build` genera un archivo por página, para que se pueda entrar directo a cualquier subtema o recargarlo. Lo hace `paginas-publicadas.ts`, a partir de `src/contenido/estructura.ts`.
 - Una dirección que no existe muestra la página de error del sitio (`404.html`).
+- `public/_headers` tiene los encabezados de seguridad.
 - Las líneas `canonical` y `og:url` de `index.html` no se pueden borrar: sin ellas, la compilación se corta y no se publica nada.
 
 ## Dónde está cada cosa
