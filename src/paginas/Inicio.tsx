@@ -9,9 +9,10 @@ export function Inicio() {
   return (
     <article>
       <h1 ref={h1} tabIndex={-1}>BrailleMusical</h1>
+      {/* Lo primero que lee quien entra: qué es esto y con qué finalidad existe el sitio. */}
+      <p className="lema">La música también se escribe en braille.</p>
       <p className="bajada">
-        Explicaciones, ejemplos y ejercicios de musicografía braille. Cada subtema indica qué parte del{' '}
-        <cite>Nuevo Manual Internacional de Musicografía Braille</cite> explica.
+        Este sitio existe para divulgarlo, explicar cómo se hace y facilitar el aprendizaje a cualquier persona interesada.
       </p>
       <section className="cuerpo" aria-labelledby="temas">
         <h2 id="temas">Temas</h2>

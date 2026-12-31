@@ -12,7 +12,7 @@ Un manual impreso, sobrio y legible: fondo papel, tarjetas blancas, un solo colo
 
 ## Páginas
 
-- **Inicio:** qué es el sitio, las tarjetas de los temas y "Cómo usar este sitio".
+- **Inicio:** la finalidad del sitio, en dos frases (la primera, `.lema`, más grande y sin negrita, para que no compita con los títulos), las tarjetas de los temas y "Cómo usar este sitio".
 - **Subtema:** referencia al manual, "En esta página", la explicación y un ejercicio corto (hasta 3 preguntas).
 - **Más ejercicios** (2.2 y 2.6): el resto de las preguntas, en bloques cortos. Tiene poco texto arriba, para llegar rápido a la primera pregunta en el celular.
 - **Página no encontrada.**

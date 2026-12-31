@@ -77,7 +77,7 @@ React 19, Vite, TypeScript, MDX (`@mdx-js/rollup`) y react-router-dom 7 (`Browse
 
 Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguiendo las clases.
 
-- **Inicio:** bienvenida y "Cómo usar este sitio" (navegación con lector, cómo se leen los signos, referencias al manual).
+- **Inicio:** primero la finalidad del sitio (divulgar y explicar cómo se escribe música en braille, y facilitar el aprendizaje a quien le interese; la referencia al manual no va en ese mensaje, sino en "Cómo está organizado"), después los temas y "Cómo usar este sitio" (navegación con lector, cómo se leen los signos, referencias al manual).
 - **1. Fundamentos del braille:**
   - 1.1 ¿Qué es el braille?
   - 1.2 Las series del braille
