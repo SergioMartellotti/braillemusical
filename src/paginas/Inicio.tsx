@@ -13,6 +13,7 @@ export function Inicio() {
       <p className="bajada">
         Este sitio existe para divulgarlo, explicar cómo se hace y facilitar el aprendizaje a cualquier persona interesada.
       </p>
+      <p className="en-construccion"><strong>Sitio en construcción.</strong> Próximamente habrá nuevos temas.</p>
       <TarjetasTemas />
       <EnEstaPagina contenedorId="cuerpo-inicio" clave="inicio" titulo="Cómo usar este sitio" />
       <div id="cuerpo-inicio" className="cuerpo">
