@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { Indice } from './Indice'
+import { Logo } from './Logo'
 import { BotonTema } from './BotonTema'
 import { Pie } from './Pie'
 
@@ -13,12 +14,7 @@ export function Disposicion() {
       <a className="saltar" href="#contenido">Saltar al contenido</a>
       <header className="cabecera">
         <Link to="/" className="cabecera__marca">
-          {/* Las letras b y m en braille, dibujadas: no dependen de la tipografía del dispositivo. */}
-          <svg className="cabecera__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            {[[8, 10], [8, 16], [18.5, 10], [18.5, 22], [24.5, 10]].map(([x, y]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r="2.4" fill="currentColor" />
-            ))}
-          </svg>
+          <Logo className="cabecera__logo" />
           BrailleMusical
         </Link>
         <div className="cabecera__acciones">

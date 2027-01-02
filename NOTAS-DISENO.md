@@ -12,7 +12,7 @@ Un manual impreso, sobrio y legible: fondo papel, tarjetas blancas, un solo colo
 
 ## Páginas
 
-- **Inicio:** la finalidad del sitio, en dos frases (la primera, `.lema`, más grande y sin negrita, para que no compita con los títulos), el aviso "Sitio en construcción" (sacarlo cuando estén todos los temas), las tarjetas de los temas y "Cómo usar este sitio".
+- **Inicio:** la finalidad del sitio, en dos frases (la primera, `.lema`, más grande y sin negrita, para que no compita con los títulos), el aviso "Sitio en construcción" (sacarlo cuando estén todos los temas), las tarjetas de los temas y "Cómo usar este sitio". En pantallas anchas, el logo completo va a la derecha del título; en el celular no, porque alargaría el comienzo.
 - **Subtema:** referencia al manual, "En esta página", la explicación y un ejercicio corto (hasta 3 preguntas). Si un ejemplo lleva un análisis largo, va plegado debajo ("Ver el análisis…"), con el mismo triángulo azul que "Ver respuesta".
 - **Más ejercicios** (2.2, 2.6, 3.1, 3.2, 3.3 y 3.5): el resto de las preguntas, en bloques cortos. Tiene poco texto arriba, para llegar rápido a la primera pregunta en el celular.
 - **Página no encontrada:** qué pasó y un botón al inicio; después, una tarjeta con el 404 en braille (3456 145 245 145), que en música es do, si, do en corcheas; y las tarjetas de los temas.
@@ -38,7 +38,23 @@ Un manual impreso, sobrio y legible: fondo papel, tarjetas blancas, un solo colo
 
 - El recuadro "¡Importante!" usa el ámbar de los avisos y una barra más gruesa que la de "Nota".
 - Atkinson Hyperlegible Next (licencia OFL), diseñada por el Braille Institute para baja visión. Distingue bien 1, l, I y 0, O.
-- El logo son las letras b y m en braille. Es un dibujo (SVG), igual que el favicon.
+
+## Logo
+
+Una celda braille de seis puntos dibujada como una huella digital. La idea es de Sergio, que hizo tres versiones; se usó la de la derecha, su preferida y la más simple. Es la imagen que representa al sitio, no una marca registrada.
+
+Está redibujado de cero con un programa, sin fondo, en tres versiones, porque al achicarlo las líneas se juntan:
+
+| Versión | Dónde va | Cómo es |
+| --- | --- | --- |
+| Completa | Inicio en pantallas anchas e imagen para compartir el enlace | Tres anillos por punto y uniones de tres líneas |
+| Simple | Cabecera e ícono en la pantalla de inicio del celular | Un anillo por punto y uniones de dos líneas |
+| Mínima | Ícono de la pestaña | Seis puntos unidos por una línea, en blanco sobre el azul del sitio |
+
+- Lleva el color de acento: azul en modo claro, celeste en modo oscuro.
+- En la cabecera mide lo mismo que los botones, y es angosto: entra en un renglón desde los 344 px.
+- **De dónde sale:** la idea es de Sergio. El dibujo se hizo de cero, con círculos y líneas: no usa partes de ninguna otra imagen. Los bocetos no se publican; el motivo está en el `LEEME.txt` de su carpeta.
+- El programa, los bocetos y las versiones sin fondo para usar en otros lados están en `imagenes-originales\logo\`, fuera del repositorio.
 
 ## Transcripciones señaladas
 
@@ -57,6 +73,9 @@ Salen de las clases de Sergio, que marcan cada signo con un corchete y una palab
 ## Se probó y se descartó
 
 - La tipografía del sistema: cambiaba en cada dispositivo.
+- El primer logo, con las letras b y m en braille: eran cinco puntos sueltos y no decía mucho.
+- El logo de la izquierda, de los tres de Sergio: muy cargado, no se notaba la celda braille.
+- El logo completo en la cabecera: a ese tamaño las líneas se juntan y se ve borroso.
 - El contenido pegado a la izquierda en monitores grandes: ahora está centrado.
 - Las instrucciones completas arriba de cada ejercicio: eran unas 10 líneas en el celular.
 - "Mostrar respuestas" para todo el ejercicio: cada pregunta tiene la suya.
@@ -65,6 +84,5 @@ Salen de las clases de Sergio, que marcan cada signo con un corchete y una palab
 
 ## Falta
 
-- Imagen para compartir el enlace en redes (`og:image`).
 - Las imágenes y descripciones de los ejemplos del 2.7.
 - Probar con TalkBack, VoiceOver y NVDA.

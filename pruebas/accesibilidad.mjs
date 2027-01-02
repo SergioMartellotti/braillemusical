@@ -1,39 +1,19 @@
 // Revisa todas las páginas con axe (WCAG 2.2 A/AA) y prueba el índice desplegable con teclado.
-// Uso: npx vite preview (en otra terminal) y luego: node pruebas/accesibilidad.mjs
+// Uso: npm run build, npx vite preview (en otra terminal) y luego: node pruebas/accesibilidad.mjs
+import { readdirSync } from 'node:fs'
 import { chromium } from 'playwright'
 import { AxeBuilder } from '@axe-core/playwright'
 
 const BASE = process.env.BASE ?? 'http://localhost:4173'
 // Una dirección que no existe, para revisar también la página de error.
 const INEXISTENTE = '/direccion-que-no-existe'
-const rutas = [
-  '/',
-  '/fundamentos-del-braille/que-es-el-braille',
-  '/fundamentos-del-braille/las-series',
-  '/fundamentos-del-braille/formacion-de-palabras',
-  '/fundamentos-del-braille/mayusculas-y-numeros',
-  '/fundamentos-del-braille/un-signo-varios-significados',
-  '/notas-valores-y-silencios/nombre-y-duracion',
-  '/notas-valores-y-silencios/corcheas-negras-blancas-redondas',
-  '/notas-valores-y-silencios/corcheas-negras-blancas-redondas/ejercicios',
-  '/notas-valores-y-silencios/dos-valores-por-signo',
-  '/notas-valores-y-silencios/silencios',
-  '/notas-valores-y-silencios/compases-y-barra-final',
-  '/notas-valores-y-silencios/puntillo',
-  '/notas-valores-y-silencios/puntillo/ejercicios',
-  '/notas-valores-y-silencios/signos-de-valor',
-  '/signos-de-octava/las-octavas',
-  '/signos-de-octava/las-octavas/ejercicios',
-  '/signos-de-octava/cuando-se-escribe',
-  '/signos-de-octava/cuando-se-escribe/ejercicios',
-  '/signos-de-octava/ejemplos-nota-a-nota',
-  '/signos-de-octava/ejemplos-nota-a-nota/ejercicios',
-  '/signos-de-octava/8va-y-loco',
-  '/signos-de-octava/las-claves',
-  '/signos-de-octava/las-claves/ejercicios',
-  '/privacidad',
-  INEXISTENTE,
-]
+// Las páginas salen de lo que arma `npm run build`, un archivo por página: las nuevas se revisan solas.
+const rutas = readdirSync('dist', { recursive: true })
+  .map((archivo) => `/${archivo.replaceAll('\\', '/')}`)
+  .filter((archivo) => archivo.endsWith('.html') && archivo !== '/404.html')
+  .map((archivo) => archivo.replace(/(index)?\.html$/, ''))
+  .sort()
+rutas.push(INEXISTENTE)
 
 const navegador = await chromium.launch()
 let errores = 0
@@ -235,5 +215,5 @@ if (!focoMas.startsWith('H1 Más ejercicios') || actuales.join() !== 'Más ejerc
   console.log('La página de más ejercicios no responde como se espera')
 }
 await navegador.close()
-console.log(errores ? `${errores} problemas` : 'Sin problemas de axe')
+console.log(`${rutas.length} páginas revisadas:`, errores ? `${errores} problemas` : 'sin problemas de axe')
 process.exit(errores ? 1 : 0)

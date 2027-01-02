@@ -184,10 +184,9 @@ h1:focus:not(:focus-visible), h2:focus:not(:focus-visible), main:focus:not(:focu
   font-size: 1.3rem; font-weight: 750; letter-spacing: -0.01em; color: var(--texto); text-decoration: none;
 }
 .cabecera__marca:hover { color: var(--texto); }
-.cabecera__logo {
-  flex: none; width: 2.4rem; height: 2.4rem; border-radius: var(--radio-chico);
-  color: var(--sobre-acento); background: var(--acento);
-}
+.logo { flex: none; overflow: visible; color: var(--acento); }
+/* Del alto de los botones: en el celular entra igual, porque es angosto. */
+.cabecera__logo { height: var(--toque); }
 .cabecera__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-left: auto; }
 .cabecera__boton {
   display: inline-flex; align-items: center; gap: 0.45rem;
@@ -229,14 +228,12 @@ h1:focus:not(:focus-visible), h2:focus:not(:focus-visible), main:focus:not(:focu
 /* Celular: marca un poco más chica, para que la marca y los dos botones entren en un renglón. */
 @media (max-width: 26em) {
   .cabecera__marca { font-size: 1.1rem; gap: 0.5rem; }
-  .cabecera__logo { width: 2.1rem; height: 2.1rem; }
   .cabecera__acciones { gap: 0.45rem; }
 }
 /* Celulares angostos (360 px, muy común en Android): sin esto, los botones caen a otro renglón. */
 @media (max-width: 23em) {
   .cabecera { padding-inline: 0.75rem; }
   .cabecera__marca { font-size: 1rem; gap: 0.4rem; }
-  .cabecera__logo { width: 1.9rem; height: 1.9rem; }
 }
 
 /* ---- Índice lateral ---- */
@@ -284,6 +281,13 @@ p, li { text-wrap: pretty; }
   margin: 0 0 0.35rem; font-size: 0.9rem; font-weight: 700;
   letter-spacing: 0.04em; text-transform: uppercase; color: var(--acento);
 }
+/* Inicio: en pantallas anchas, el logo completo va al lado del título. En el celular alargaría el
+   comienzo, y ya se ve justo arriba, en la cabecera. */
+.portada { display: flex; align-items: flex-start; gap: 2.5rem; }
+/* Sin esto, con la letra muy grande el título no se parte y se sale de la pantalla. */
+.portada > div { min-width: 0; }
+.portada__logo { display: none; height: 9.25rem; }
+@media (min-width: 60em) { .portada__logo { display: block; } }
 .lema { font-size: 1.5rem; line-height: 1.35; margin: 0 0 0.5rem; text-wrap: balance; }
 .bajada { font-size: 1.2rem; line-height: 1.55; color: var(--texto-suave); margin: 0 0 1.75rem; }
 .en-construccion {
@@ -395,6 +399,7 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 /* Alto contraste de Windows: los colores los decide el sistema. */
 @media (forced-colors: active) {
   .signo__punto, .signo__punto--sin-relieve { fill: CanvasText; }
+  .logo { color: CanvasText; }
   .ejercicio__icono { stroke: CanvasText; }
   /* Las flechas se dibujan con bordes transparentes, que en este modo se pintarían enteros. */
   .indice__flecha, .desplegable > summary::before { forced-color-adjust: none; }
