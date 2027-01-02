@@ -1,0 +1,35 @@
+## Los signos de clave
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille cada clave."
+  preguntas={[
+    { etiqueta: 'Clave de sol en segunda línea', respuesta: '345 34 123' },
+    { etiqueta: 'Clave de fa en cuarta línea', respuesta: '345 3456 123' },
+    { etiqueta: 'Clave de do en tercera línea', respuesta: '345 346 123' },
+  ]}
+/>
+
+## La clave y lo que sigue
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille la clave y lo que sigue. Según el caso, hace falta un signo de octava o un punto 3."
+  preguntas={[
+    { etiqueta: 'Clave de sol en segunda línea y mi negra de la quinta octava', respuesta: '345 34 123 46 1246', porque: 'La nota que sigue a una clave siempre lleva signo de octava.' },
+    { etiqueta: 'Clave de fa en cuarta línea y silencio de redonda', respuesta: '345 3456 123 3 134', porque: 'El silencio de redonda tiene los puntos 1 y 3: por eso va el punto 3 después de la clave.' },
+    { etiqueta: 'Clave de fa en cuarta línea y si corchea de la segunda octava', respuesta: '345 3456 123 45 245', porque: 'La nota que sigue a una clave siempre lleva signo de octava.' },
+    { etiqueta: 'Clave de do en tercera línea y silencio de corchea', respuesta: '345 346 123 3 1346', porque: 'El silencio de corchea tiene los puntos 1 y 3: por eso va el punto 3 después de la clave.' },
+  ]}
+/>
+
+## Cambios de clave
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille todo seguido: la primera nota, la clave nueva y la otra nota."
+  preguntas={[
+    { etiqueta: 'Do negra de la cuarta octava, clave de sol en segunda línea y re negra de la cuarta octava', respuesta: '5 1456 345 34 123 5 156', porque: 'De do a re hay una segunda, pero el re sigue a una clave: por eso lleva signo de octava.' },
+    { etiqueta: 'Mi corchea de la cuarta octava, clave de do en tercera línea y mi corchea de la cuarta octava', respuesta: '5 124 345 346 123 5 124', porque: 'Es la misma nota, pero sigue a una clave: por eso lleva otra vez el signo de octava.' },
+  ]}
+/>

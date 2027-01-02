@@ -1,0 +1,72 @@
+En el pentagrama, la clave es la que dice qué nota corresponde a cada línea. En braille no hace falta para eso, porque la altura ya está en los signos de octava. Aun así, las claves también tienen su signo: conocerlo permite saber con exactitud cómo está escrita la partitura en tinta.
+
+## El signo de cada clave
+
+<Tabla>
+<table>
+  <caption>Signos de las claves de sol, fa y do</caption>
+  <thead>
+    <tr><th scope="col">Clave</th><th scope="col">En tinta</th><th scope="col">En braille</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Sol en segunda línea</th><td><Pentagrama imagen="clave-sol" alt="Clave de sol en el pentagrama" chico /></td><td><Signos puntos="345 34 123" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Fa en cuarta línea</th><td><Pentagrama imagen="clave-fa" alt="Clave de fa en el pentagrama" chico /></td><td><Signos puntos="345 3456 123" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Do en tercera línea</th><td><Pentagrama imagen="clave-do" alt="Clave de do en el pentagrama" chico /></td><td><Signos puntos="345 346 123" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+Cada clave ocupa tres celdas. Las tres empiezan con los puntos 3 4 5 y terminan con los puntos 1 2 3. El signo del medio es el que dice qué clave es.
+
+## Cuándo se escriben
+
+En tinta hay una clave al comienzo de cada pentagrama. En braille, cuando se usan, las claves aparecen **solo al comienzo de la pieza** y en los lugares donde la clave cambia.
+
+## Qué va después de la clave
+
+La primera nota que sigue a una clave **siempre lleva signo de octava**, sea cual sea el intervalo con la nota anterior.
+
+<div className="ejemplo">
+  <h3>Clave de fa en cuarta línea y do negra de la tercera octava</h3>
+  <p><Signos puntos="345 3456 123 456 1456" rotulos /></p>
+</div>
+
+Además, si el signo que sigue a la clave tiene alguno de los puntos 1, 2 o 3, entre los dos se escribe un **punto 3**. Aquí no es un puntillo: solo separa la clave de lo que sigue.
+
+<div className="ejemplo">
+  <h3>Clave de sol en segunda línea y silencio de negra</h3>
+  <p><Signos puntos="345 34 123 3 1236" rotulos /></p>
+</div>
+
+Delante de una nota el punto 3 no hace falta, porque la nota empieza con su signo de octava, que solo tiene puntos 4, 5 o 6.
+
+## Un ejemplo con cambios de clave
+
+<Partitura imagen="clase-03-ejemplo-05" titulo="Ejemplo en 4/4 con clave de fa y clave de do" braille="3456 145 256 _ 345 3456 123 3 1236 5 1456 1246 1256 _ 345 346 123 46 1456 156 5 246 345 3456 123 5 1456">
+  <p>Compás de 4/4, espacio, clave de fa en cuarta línea, punto 3, silencio de negra, cuarta octava, do negra, mi negra, sol negra, espacio, clave de do en tercera línea, quinta octava, do negra, re negra, cuarta octava, la negra, clave de fa en cuarta línea, cuarta octava, do negra.</p>
+</Partitura>
+
+Nota a nota:
+
+1. La primera clave de fa va seguida del punto 3, porque el silencio de negra tiene los puntos 1, 2 y 3.
+2. Do: es la primera nota. Lleva signo.
+3. Mi y sol: terceras. No llevan.
+4. La clave de do no necesita el punto 3, porque después viene un signo de octava.
+5. Do: es la primera nota después de una clave. Lleva signo.
+6. Re: segunda. No lleva.
+7. La: cuarta hacia abajo, y cambia la octava. Lleva signo.
+8. Do: otra vez es la primera nota después de una clave. Lleva signo.
+
+En tinta, la clave de do aparece al final del primer compás. En este ejemplo en braille va al comienzo del segundo, después de la celda vacía.
+
+## Ejercicio
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille la clave y lo que sigue."
+  preguntas={[
+    { etiqueta: 'Clave de do en tercera línea y do negra de la cuarta octava', respuesta: '345 346 123 5 1456', porque: 'Después de una clave, la nota siempre lleva signo de octava. El punto 3 no hace falta.' },
+    { etiqueta: 'Clave de sol en segunda línea y silencio de blanca', respuesta: '345 34 123 3 136', porque: 'El silencio de blanca tiene los puntos 1 y 3: por eso va el punto 3 después de la clave.' },
+    { etiqueta: 'Clave de fa en cuarta línea y sol negra de la segunda octava', respuesta: '345 3456 123 45 1256', porque: 'La nota lleva signo de octava, y el punto 3 no hace falta.' },
+  ]}
+/>

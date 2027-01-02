@@ -41,6 +41,8 @@ function mdx(ruta: string): ComponentType {
 }
 
 const SIGNOS_BASICOS = 'Primera parte › I. Signos básicos › A. Notas y silencios'
+const OCTAVAS = 'Primera parte › I. Signos básicos › B. Signos de octava'
+const CLAVES = 'Primera parte › II. Claves'
 
 export const capitulos: Capitulo[] = [
   {
@@ -128,6 +130,47 @@ export const capitulos: Capitulo[] = [
         titulo: 'Separación de valores y signos de valor mayor y menor',
         manual: { seccion: SIGNOS_BASICOS, parrafos: '1-4 a 1-6', tabla: 'Tabla 1 A' },
         Contenido: mdx('02-notas-valores-silencios/signos-de-valor'),
+      },
+    ],
+  },
+  {
+    numero: 3,
+    slug: 'signos-de-octava',
+    titulo: 'Signos de octava',
+    temas: [
+      {
+        slug: 'las-octavas',
+        titulo: 'Las octavas y sus signos',
+        manual: { seccion: OCTAVAS, parrafos: '1-8 y 1-9', tabla: 'Tabla 1 B' },
+        Contenido: mdx('03-signos-de-octava/las-octavas'),
+        Ejercicios: mdx('03-signos-de-octava/las-octavas-ejercicios'),
+      },
+      {
+        slug: 'cuando-se-escribe',
+        titulo: 'Cuándo se escribe el signo de octava',
+        manual: { seccion: OCTAVAS, parrafos: '1-10' },
+        Contenido: mdx('03-signos-de-octava/cuando-se-escribe'),
+        Ejercicios: mdx('03-signos-de-octava/cuando-se-escribe-ejercicios'),
+      },
+      {
+        slug: 'ejemplos-nota-a-nota',
+        titulo: 'Ejemplos, nota a nota',
+        manual: { seccion: OCTAVAS, parrafos: '1-10 a 1-12' },
+        Contenido: mdx('03-signos-de-octava/ejemplos-nota-a-nota'),
+        Ejercicios: mdx('03-signos-de-octava/ejemplos-nota-a-nota-ejercicios'),
+      },
+      {
+        slug: '8va-y-loco',
+        titulo: 'Pasajes con 8va y loco',
+        manual: { seccion: OCTAVAS, parrafos: '1-13' },
+        Contenido: mdx('03-signos-de-octava/8va-y-loco'),
+      },
+      {
+        slug: 'las-claves',
+        titulo: 'Las claves',
+        manual: { seccion: CLAVES, parrafos: '2-1, 2-3 y 2-4', tabla: 'Tabla 2' },
+        Contenido: mdx('03-signos-de-octava/las-claves'),
+        Ejercicios: mdx('03-signos-de-octava/las-claves-ejercicios'),
       },
     ],
   },

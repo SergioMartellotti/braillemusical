@@ -1,0 +1,111 @@
+Ahora aplicamos las reglas en melodías completas, de la más sencilla a la más larga. Después de cada una hay un análisis que explica qué notas llevan signo de octava y por qué.
+
+## Cómo empiezan los ejemplos
+
+Cada ejemplo empieza con la **indicación de compás**. Se escribe el signo de número, el número de arriba en su posición normal y el número de abajo en la parte baja de la celda siguiente.
+
+<div className="ejemplo">
+  <h3>Compás de 2/4</h3>
+  <p><Signos puntos="3456 12 256" rotulos /></p>
+</div>
+
+<div className="ejemplo">
+  <h3>Compás de 4/4</h3>
+  <p><Signos puntos="3456 145 256" rotulos /></p>
+</div>
+
+Después se deja una **celda vacía** y empieza la música. La primera nota lleva signo de octava.
+
+<div className="ejemplo">
+  <h3>Un compás completo de 2/4, con do y mi negras de la cuarta octava</h3>
+  <p><Signos puntos="3456 12 256 _ 5 1456 1246" rotulos /></p>
+</div>
+
+Entre un compás y el siguiente va otra celda vacía, como vimos en el subtema [2.5. Compases y barra final](/notas-valores-y-silencios/compases-y-barra-final). Las indicaciones de compás las vemos en detalle más adelante.
+
+En las descripciones de los pentagramas, la octava se nombra en el lugar de su signo: justo antes de la nota.
+
+## Solo intervalos de segunda y tercera
+
+<Partitura imagen="clase-03-ejemplo-04" titulo="Ejemplo en 4/4 con segundas y terceras" braille="3456 145 256 _ 1236 5 1456 1246 1256 _ 2456 1456 2456 1256 _ 1246 1456 136 126 13">
+  <p>Compás de 4/4, espacio, silencio de negra, cuarta octava, do negra, mi negra, sol negra, espacio, si negra, do negra, si negra, sol negra, espacio, mi negra, do negra, silencio de blanca, barra final.</p>
+</Partitura>
+
+Nota a nota:
+
+1. Do: es la primera nota. Lleva signo. Va antes de la nota, no antes del silencio.
+2. Mi, sol y si: terceras. No llevan.
+3. Do: segunda. No lleva, aunque empieza la quinta octava.
+4. Si: segunda. No lleva, aunque vuelve a la cuarta octava.
+5. Sol, mi y do: terceras. No llevan.
+
+En toda la melodía hay un solo signo de octava. La barra de compás no cambia nada: la primera nota de un compás se compara con la última del anterior.
+
+## Intervalos de cuarta que cambian de octava
+
+En los ejemplos que siguen, el análisis está plegado. Conviene intentarlo antes de abrirlo.
+
+<Partitura imagen="clase-03-ejemplo-03" titulo="Ejemplo en 2/4 con dos cuartas" braille="3456 12 256 _ 5 1456 1246 _ 1256 46 1456 _ 5 1256 1246 _ 1456 1236 126 13">
+  <p>Compás de 2/4, espacio, cuarta octava, do negra, mi negra, espacio, sol negra, quinta octava, do negra, espacio, cuarta octava, sol negra, mi negra, espacio, do negra, silencio de negra, barra final.</p>
+</Partitura>
+
+<details className="desplegable">
+  <summary>Ver el análisis del ejemplo en 2/4</summary>
+
+1. Do: es la primera nota. Lleva signo.
+2. Mi y sol: terceras. No llevan.
+3. Do: cuarta hacia arriba, y pasa a la quinta octava. Lleva signo.
+4. Sol: cuarta hacia abajo, y vuelve a la cuarta octava. Lleva signo.
+5. Mi y do: terceras. No llevan.
+
+</details>
+
+## Una escala y un salto de octava
+
+<Partitura imagen="clase-03-ejemplo-02" titulo="Ejemplo en 4/4 con una escala" braille="3456 145 256 _ 5 1456 15 124 1245 125 24 245 _ 1345 5 1345 126 13">
+  <p>Compás de 4/4, espacio, cuarta octava, do negra, re corchea, mi corchea, fa corchea, sol corchea, la corchea, si corchea, espacio, do blanca, cuarta octava, do blanca, barra final.</p>
+</Partitura>
+
+<details className="desplegable">
+  <summary>Ver el análisis del ejemplo con una escala</summary>
+
+1. Do negra: es la primera nota. Lleva signo.
+2. Re, mi, fa, sol, la y si: segundas. No llevan.
+3. Do blanca: segunda. No lleva, aunque empieza la quinta octava.
+4. El último do: baja una octava entera, que es más que una sexta. Lleva signo.
+
+</details>
+
+## Una melodía con todas las reglas
+
+Este es el ejemplo con el que el manual muestra las tres reglas.
+
+<Partitura imagen="manual-1-11" titulo="Ejemplo 1-11 del manual" braille="3456 145 256 _ 46 1234 156 1456 _ 246 46 135 1456 _ 2456 46 1234 156 _ 1345 12456 1246 _ 156 1235 12456 _ 1246 1456 46 246 46 1456 _ 245 145 15 124 1245 125 24 245 _ 1345 136 126 13">
+  <p>Compás de 4/4, espacio, quinta octava, mi blanca, re negra, do negra, espacio, la negra, quinta octava, re blanca, do negra, espacio, si negra, quinta octava, mi blanca, re negra, espacio, do blanca, fa negra, mi negra, espacio, re negra, sol blanca, fa negra, espacio, mi negra, do negra, quinta octava, la negra, quinta octava, do negra, espacio, si corchea, do corchea, re corchea, mi corchea, fa corchea, sol corchea, la corchea, si corchea, espacio, do blanca, silencio de blanca, barra final.</p>
+</Partitura>
+
+<details className="desplegable">
+  <summary>Ver el análisis del ejemplo 1-11, compás por compás</summary>
+
+1. Mi es la primera nota: lleva signo. Re y do son segundas: no llevan.
+2. La: tercera, no lleva, aunque baja a la cuarta octava. Re: cuarta, y vuelve a la quinta octava: lleva signo. Do: segunda, no lleva.
+3. Si: segunda, no lleva, aunque baja a la cuarta octava. Mi: cuarta, y vuelve a la quinta: lleva signo. Re: segunda, no lleva.
+4. Do: segunda, no lleva. Fa: cuarta dentro de la misma octava, no lleva. Mi: segunda, no lleva.
+5. Re: segunda, no lleva. Sol: cuarta dentro de la misma octava, no lleva. Fa: segunda, no lleva.
+6. Mi: segunda, no lleva. Do: tercera, no lleva. La: sexta, lleva signo. Do: sexta hacia abajo, lleva signo.
+7. Si: segunda, no lleva, aunque baja a la cuarta octava. Las otras corcheas suben por segundas: no llevan.
+8. Do: segunda, no lleva, aunque empieza la sexta octava.
+
+</details>
+
+## Ejercicio
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille el compás completo: la indicación de compás, la celda vacía y la música, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Compás de 2/4: re y la negras de la cuarta octava', respuesta: '3456 12 256 _ 5 156 246', porque: 'De re a la hay una quinta dentro de la misma octava: solo lleva signo la primera nota.' },
+    { etiqueta: 'Compás de 2/4: silencio de negra y si negra de la cuarta octava', respuesta: '3456 12 256 _ 1236 5 2456', porque: 'El signo de octava va justo antes de la nota, no antes del silencio.' },
+    { etiqueta: 'Compás de 4/4: la blanca de la cuarta octava y re blanca de la quinta', respuesta: '3456 145 256 _ 5 234 46 135', porque: 'La es la primera nota: lleva signo. De la a re hay una cuarta y cambia la octava: el re también lleva.' },
+  ]}
+/>

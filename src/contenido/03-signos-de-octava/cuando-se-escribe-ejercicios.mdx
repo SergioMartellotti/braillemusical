@@ -1,0 +1,66 @@
+En todos los ejercicios, la primera nota lleva signo de octava. Para las demás hay que mirar el intervalo con la nota anterior. En "Ver respuesta" se explica cada caso.
+
+## Intervalos de segunda y tercera
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las dos notas, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Fa y sol negras de la cuarta octava', respuesta: '5 12456 1256', porque: 'De fa a sol hay una segunda: el sol no lleva signo.' },
+    { etiqueta: 'La y fa negras de la quinta octava', respuesta: '46 246 12456', porque: 'De la a fa hay una tercera: el fa no lleva signo.' },
+    { etiqueta: 'Do negra de la quinta octava y si negra de la cuarta', respuesta: '46 1456 2456', porque: 'De do a si hay una segunda: el si no lleva signo, aunque cambia la octava.' },
+    { etiqueta: 'Si corchea de la tercera octava y re corchea de la cuarta', respuesta: '456 245 15', porque: 'De si a re hay una tercera: el re no lleva signo, aunque cambia la octava.' },
+  ]}
+/>
+
+## Intervalos de cuarta y quinta
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las dos notas, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Do y fa negras de la quinta octava', respuesta: '46 1456 12456', porque: 'De do a fa hay una cuarta y la octava es la misma: el fa no lleva signo.' },
+    { etiqueta: 'Si y mi negras de la tercera octava', respuesta: '456 2456 1246', porque: 'De si a mi hay una quinta y la octava es la misma: el mi no lleva signo.' },
+    { etiqueta: 'Sol negra de la tercera octava y re negra de la cuarta', respuesta: '456 1256 5 156', porque: 'De sol a re hay una quinta y cambia la octava: el re lleva signo.' },
+    { etiqueta: 'Do negra de la quinta octava y sol negra de la cuarta', respuesta: '46 1456 5 1256', porque: 'De do a sol, hacia abajo, hay una cuarta y cambia la octava: el sol lleva signo.' },
+  ]}
+/>
+
+## Intervalos de sexta o más
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las dos notas, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Mi negra de la cuarta octava y do negra de la quinta', respuesta: '5 1246 46 1456', porque: 'De mi a do hay una sexta: el do lleva signo.' },
+    { etiqueta: 'Do y si blancas de la cuarta octava', respuesta: '5 1345 5 2345', porque: 'De do a si hay una séptima: el si lleva signo, aunque la octava sea la misma.' },
+    { etiqueta: 'Sol negra de la quinta octava y sol negra de la cuarta', respuesta: '46 1256 5 1256', porque: 'De un sol al otro hay una octava entera: el segundo lleva signo.' },
+  ]}
+/>
+
+## Tres notas seguidas
+
+Ahora se mezclan las reglas. Cada nota se compara con la que tiene justo antes.
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las tres notas, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Re, fa y la negras de la cuarta octava', respuesta: '5 156 12456 246', porque: 'Son dos terceras: solo lleva signo la primera nota.' },
+    { etiqueta: 'Sol y si negras de la cuarta octava, y re negra de la quinta', respuesta: '5 1256 2456 156', porque: 'Son dos terceras: solo lleva signo la primera nota, aunque el re cambia de octava.' },
+    { etiqueta: 'Fa negra de la cuarta octava, y do y mi negras de la quinta', respuesta: '5 12456 46 1456 1246', porque: 'De fa a do hay una quinta y cambia la octava: lleva signo. De do a mi hay una tercera: no lleva.' },
+    { etiqueta: 'Do, la y fa negras de la cuarta octava', respuesta: '5 1456 5 246 12456', porque: 'De do a la hay una sexta: lleva signo. De la a fa hay una tercera: no lleva.' },
+  ]}
+/>
+
+## Cuatro notas seguidas
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las cuatro notas, con los signos de octava que correspondan."
+  preguntas={[
+    { etiqueta: 'Do, sol, mi y la negras de la cuarta octava', respuesta: '5 1456 1256 1246 246', porque: 'Una quinta, una tercera y una cuarta, siempre dentro de la misma octava: solo lleva signo la primera nota.' },
+    { etiqueta: 'Mi y sol corcheas de la cuarta octava, y do y mi corcheas de la quinta', respuesta: '5 124 125 46 145 124', porque: 'De sol a do hay una cuarta y cambia la octava: el do lleva signo. Lo demás son terceras.' },
+    { etiqueta: 'Sol corchea de la quinta octava, sol y si corcheas de la cuarta, y re corchea de la quinta', respuesta: '46 125 5 125 245 15', porque: 'De un sol al otro hay una octava entera: el segundo lleva signo. Lo demás son terceras: no llevan, aunque el re cambia de octava.' },
+  ]}
+/>

@@ -3,9 +3,10 @@ import { H2 } from './encabezados'
 import { Enlace } from './Enlace'
 import { Signo, Signos } from './Signos'
 import { Celda } from './Celda'
-import { Nota } from './Nota'
+import { Importante, Nota } from './Nota'
 import { Pendiente } from './Pendiente'
 import { Partitura } from './Partitura'
+import { Pentagrama } from './Pentagrama'
 import { Ejercicio } from './Ejercicio'
 import { Tabla } from './Tabla'
 import { Correo } from './Correo'
@@ -18,8 +19,10 @@ export const componentesMdx: MDXComponents = {
   Signos,
   Celda,
   Nota,
+  Importante,
   Pendiente,
   Partitura,
+  Pentagrama,
   Ejercicio,
   Tabla,
   Correo,

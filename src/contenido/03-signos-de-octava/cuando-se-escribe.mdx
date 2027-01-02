@@ -1,0 +1,113 @@
+El signo de octava no va en todas las notas. Se escribe cuando hace falta; en las demás, la octava se deduce de la nota anterior.
+
+## La primera nota: siempre lleva signo
+
+La primera nota de una pieza, o de un párrafo de la partitura braille, siempre lleva signo de octava.
+
+Para cada una de las notas que siguen se mira el **intervalo**: la distancia que hay desde la nota anterior, hacia arriba o hacia abajo. Se cuenta incluyendo las dos notas. Por ejemplo, de do a mi hay una tercera (do, re, mi).
+
+## Intervalo de segunda o tercera: no lleva
+
+Si el intervalo es de segunda o de tercera, la nota no lleva signo de octava, **aunque cambie la octava**. Si se repite la misma nota, en la misma octava, tampoco.
+
+<div className="ejemplo">
+  <h3>Do y mi negras de la cuarta octava</h3>
+  <Pentagrama imagen="intervalo-do-mi" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="5 1456 1246" rotulos /></p>
+  <p>De do a mi hay una tercera: el mi no lleva signo.</p>
+</div>
+
+<div className="ejemplo">
+  <h3>Si negra de la cuarta octava y do negra de la quinta</h3>
+  <Pentagrama imagen="intervalo-si-do" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="5 2456 1456" rotulos /></p>
+  <p>De si a do hay una segunda: el do no lleva signo, aunque cambió la octava.</p>
+</div>
+
+## Intervalo de cuarta o quinta: lleva si cambia la octava
+
+Si el intervalo es de cuarta o de quinta, la nota lleva signo **solo cuando está en otra octava** que la nota anterior.
+
+<div className="ejemplo">
+  <h3>Do y sol negras de la cuarta octava</h3>
+  <Pentagrama imagen="intervalo-do-sol" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="5 1456 1256" rotulos /></p>
+  <p>De do a sol hay una quinta, dentro de la misma octava: el sol no lleva signo.</p>
+</div>
+
+<div className="ejemplo">
+  <h3>Sol negra de la cuarta octava y do negra de la quinta</h3>
+  <Pentagrama imagen="intervalo-sol-do" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="5 1256 46 1456" rotulos /></p>
+  <p>De sol a do hay una cuarta y cambió la octava: el do lleva el signo de la quinta.</p>
+</div>
+
+## Intervalo de sexta o más: siempre lleva
+
+Si el intervalo es de sexta o más grande, la nota lleva signo de octava, **aunque la octava sea la misma**.
+
+<div className="ejemplo">
+  <h3>Do y la negras de la cuarta octava</h3>
+  <Pentagrama imagen="intervalo-do-la" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="5 1456 5 246" rotulos /></p>
+  <p>De do a la hay una sexta: el la lleva signo, aunque la octava es la misma.</p>
+</div>
+
+<div className="ejemplo">
+  <h3>Mi negra de la quinta octava y mi negra de la cuarta</h3>
+  <Pentagrama imagen="intervalo-mi-mi" alt="Pentagrama con las dos notas." chico />
+  <p><Signos puntos="46 1246 5 1246" rotulos /></p>
+  <p>De un mi al otro hay una octava entera: el segundo mi lleva signo.</p>
+</div>
+
+## Resumen de las reglas
+
+<Tabla>
+<table>
+  <caption>Cuándo lleva signo de octava una nota</caption>
+  <thead>
+    <tr><th scope="col">Intervalo con la nota anterior</th><th scope="col">Signo de octava</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Ninguno: es la primera nota</th><td>Siempre lleva</td></tr>
+    <tr><th scope="row">La misma nota, o intervalo de segunda o tercera</th><td>No lleva</td></tr>
+    <tr><th scope="row">Intervalo de cuarta o quinta</th><td>Lleva si cambia la octava</td></tr>
+    <tr><th scope="row">Intervalo de sexta o más</th><td>Siempre lleva</td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+## Al leer: una nota sin signo
+
+Al leer se hace el camino inverso. Si una nota no tiene signo de octava, se deduce cuál es a partir de la anterior:
+
+- si hay una nota con ese nombre a una segunda o a una tercera, hacia arriba o hacia abajo, es esa, aunque cambie la octava;
+- si no la hay, es la que está en la misma octava que la anterior.
+
+En los dos ejemplos que siguen, la primera nota es el do de la cuarta octava y la segunda no tiene signo.
+
+<div className="ejemplo">
+  <h3>Un do y después un si sin signo</h3>
+  <Pentagrama imagen="intervalo-do-si" alt="Pentagrama que muestra do negra de la cuarta octava y si negra de la tercera." chico />
+  <p><Signos puntos="5 1456 2456" rotulos /></p>
+  <p>Justo debajo del do hay un si, a una segunda. Es ese: el si de la tercera octava.</p>
+</div>
+
+<div className="ejemplo">
+  <h3>Un do y después un sol sin signo</h3>
+  <Pentagrama imagen="intervalo-do-sol" alt="Pentagrama que muestra do y sol negras de la cuarta octava." chico />
+  <p><Signos puntos="5 1456 1256" rotulos /></p>
+  <p>Ningún sol está a una segunda o a una tercera del do. Entonces es el sol de la misma octava, la cuarta.</p>
+</div>
+
+## Ejercicio
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille las dos notas, con los signos de octava que correspondan. La primera siempre lleva."
+  preguntas={[
+    { etiqueta: 'Mi y sol negras de la cuarta octava', respuesta: '5 1246 1256', porque: 'De mi a sol hay una tercera: el sol no lleva signo.' },
+    { etiqueta: 'Fa negra de la cuarta octava y do negra de la quinta', respuesta: '5 12456 46 1456', porque: 'De fa a do hay una quinta y cambia la octava: el do lleva signo.' },
+    { etiqueta: 'Re y si negras de la cuarta octava', respuesta: '5 156 5 2456', porque: 'De re a si hay una sexta: el si lleva signo, aunque la octava sea la misma.' },
+  ]}
+/>

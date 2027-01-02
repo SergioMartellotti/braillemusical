@@ -8,21 +8,22 @@
 
 - **Explicaciones de musicografía braille desde el principio**, con referencias al *Nuevo Manual Internacional de Musicografía Braille*. No hace falta saber braille; sí, las bases de la teoría musical.
 - **Ejercicios que se corrigen solos**, pregunta por pregunta. Se responde con los números de los puntos o, en la computadora, con un teclado tipo Perkins.
-- **Pentagramas descritos en palabras**, con su transcripción en braille.
+- **Pentagramas descritos en palabras**, con su transcripción en braille. Para quienes ven la pantalla, cada signo está señalado con un rótulo de color.
 - **Accesibilidad como prioridad:** está pensado para usarse con lector de pantalla, solo con teclado y desde el celular. La meta es cumplir las pautas WCAG 2.2, nivel AA.
 - Modo claro y oscuro, y una tipografía pensada para baja visión (Atkinson Hyperlegible Next).
 
 ## Estado
 
-Publicado y funcionando, con dos temas:
+Publicado y funcionando, con tres temas:
 
 1. **Fundamentos del braille:** qué es, las series, formación de palabras, mayúsculas y números, y un signo con varios significados.
 2. **Notas, valores y silencios:** notas y figuras, silencios, compases, puntillo y signos de valor.
+3. **Signos de octava:** las siete octavas, cuándo se escribe cada signo, ejemplos analizados nota a nota, pasajes con 8va y las claves.
 
 El sitio sigue creciendo. Falta:
 
 - completar tres ejemplos del subtema 2.7;
-- sumar más temas: octavas y claves, compás y armaduras, ligaduras, articulaciones, matices y otros;
+- sumar más temas: compás y armaduras, ligaduras, articulaciones, matices y otros;
 - hacer más pruebas con lectores de pantalla y con personas ciegas.
 
 ## Cómo trabajar en el proyecto
@@ -73,12 +74,14 @@ Está hecho con React, Vite, TypeScript y MDX.
 
 - `<Signo puntos="145" />`: un signo braille dentro del texto. Se ve el signo; el lector de pantalla dice "puntos 1 4 5".
 - `<Signos puntos="1456 156 _ 126 13" />`: varios signos seguidos. `_` es una celda vacía.
-- Agregar `mostrarPuntos` muestra los números de puntos debajo de cada signo.
+- Agregar `mostrarPuntos` muestra los números de puntos debajo de cada signo. En música, `rotulos` señala además qué es cada uno: la clave, el signo de octava, la nota.
 - `<Celda puntos="145" numerar />`: celda ampliada con las seis posiciones.
 - `<Partitura imagen="manual-1-4" titulo="Ejemplo 1-4 del manual" braille="1345 _ 126 2">…</Partitura>`: un pentagrama con su descripción en palabras y su transcripción en braille.
-- `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }]} />`: un ejercicio que se corrige solo.
+- `<Pentagrama imagen="intervalo-do-mi" alt="Pentagrama que muestra do y mi negras de la cuarta octava." chico />`: una imagen sola, con su descripción.
+- `<Ejercicio consigna="…" preguntas={[{ etiqueta: 'Do en corchea', respuesta: '145' }]} />`: un ejercicio que se corrige solo. Las preguntas se numeran solas. En la respuesta, `_` es una celda vacía: se contesta con un 0 o, en el teclado tipo Perkins, con la barra espaciadora.
 - `<Tabla>…</Tabla>`: envuelve cada tabla, para que se pueda desplazar en pantallas chicas.
 - `<Nota>…</Nota>`: recuadro de aclaración.
+- `<Importante>…</Importante>`: recuadro para una regla que no hay que pasar por alto.
 - `<Pendiente>…</Pendiente>`: marca un ejemplo o descripción que falta. Buscar `<Pendiente` para ver la lista.
 
 ## Nombres en el sitio y en el código

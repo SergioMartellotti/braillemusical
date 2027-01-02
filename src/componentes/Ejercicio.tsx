@@ -1,18 +1,22 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from 'react'
-import { describirSigno, ordenarPuntos } from './braille'
+import { CELDA_VACIA, describirSigno, ordenarPuntos } from './braille'
 import { DibujoSigno, Signos } from './Signos'
 
 export interface PreguntaEjercicio {
-  /** Lo que hay que escribir, tal como se lee: "Do negra con puntillo". */
+  /** Lo que hay que escribir, tal como se lee: "Do negra con puntillo". Sin número: se agrega solo. */
   etiqueta: string
-  /** Los signos de la respuesta correcta, separados por espacios: "145" o "1456 3". */
+  /** Los signos de la respuesta correcta, separados por espacios: "145" o "1456 3". "_" = celda vacía. */
   respuesta: string
+  /** El motivo (opcional): la regla que explica la respuesta. Se muestra debajo de ella, en "Ver respuesta". */
+  porque?: string
 }
 
 interface EjercicioProps {
   /** La consigna, visible arriba del ejercicio. */
   consigna: string
   preguntas: PreguntaEjercicio[]
+  /** En "Ver respuesta", señala qué es cada signo (solo para música: ver rotulos.ts). */
+  rotulos?: boolean
 }
 
 type Modo = 'numeros' | 'perkins'
@@ -28,9 +32,15 @@ const MODOS: { valor: Modo; nombre: string }[] = [
 ]
 
 /** Explicación corta de cómo responder. Se lee antes de las preguntas, así que tiene que ser breve. */
-function ayuda(modo: Modo, variosSignos: boolean): string {
+function ayuda(modo: Modo, variosSignos: boolean, conVacia: boolean): string {
   if (modo === 'perkins')
-    return 'Mantener presionadas a la vez las teclas de los puntos y soltarlas: F es el punto 1, D el 2, S el 3, J el 4, K el 5 y L el 6. Retroceso borra el último signo.'
+    return (
+      'Mantener presionadas a la vez las teclas de los puntos y soltarlas: F es el punto 1, D el 2, S el 3, J el 4, K el 5 y L el 6. ' +
+      (conVacia ? 'La barra espaciadora deja una celda vacía. ' : '') +
+      'Retroceso borra el último signo.'
+    )
+  if (conVacia)
+    return 'Escribir los números de los puntos y separar los signos con un espacio, un punto o una coma. La celda vacía se escribe con un 0. Por ejemplo: 12 0 45.'
   if (variosSignos)
     return 'Escribir los números de los puntos y separar los signos con un espacio, un punto o una coma. Por ejemplo: 12 45.'
   return 'Escribir los números de los puntos. Por ejemplo: 135.'
@@ -93,29 +103,58 @@ function guardarAvance(clave: string, avance: Avance) {
 }
 
 /**
- * Separa una respuesta en signos: "1456 3" -> ["1456", "3"]; "541" -> ["145"].
+ * Separa una respuesta en signos: "1456 3" -> ["1456", "3"]; "541" -> ["145"]; "256 0 5" -> ["256", "_", "5"].
  * Los signos se separan con espacios, y también con punto, coma, guion o barra: el teclado
  * numérico del celular no tiene barra espaciadora, pero sí punto o coma.
+ * Por lo mismo, la celda vacía se escribe con un 0: ningún punto.
  * Devuelve null si algún signo tiene algo que no sea un punto del 1 al 6.
  */
 function parsear(texto: string): string[] | null {
   const signos = texto.split(/[\s.,/-]+/).filter(Boolean)
-  if (signos.some((s) => !/^[1-6]+$/.test(s))) return null
-  return signos.map((s) => ordenarPuntos(s).join(''))
+  if (signos.some((s) => !/^([1-6]+|0|_)$/.test(s))) return null
+  return signos.map((s) => (s === '0' || s === CELDA_VACIA ? CELDA_VACIA : ordenarPuntos(s).join('')))
 }
 
+/** Lo contrario de parsear: los signos, como se ven en el campo. */
+const aTexto = (signos: string[]) => signos.map((s) => (s === CELDA_VACIA ? '0' : s)).join(' ')
+
+/** "3", "1 y 3", "1, 2 y 4". */
+const enumerar = (n: number[]) => (n.length > 1 ? `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}` : String(n[0]))
+
+const iguales = (a: string[], b: string[]) => a.length === b.length && a.every((s, k) => s === b[k])
+const esSigno = (s: string) => s !== CELDA_VACIA
+
 /** Compara la respuesta con la correcta y arma el texto que se muestra y se lee. */
-function evaluar(texto: string, correcta: string): Estado {
-  const r = parsear(texto)
+function evaluar(texto: string, correcta: string, modo: Modo): Estado {
+  const escrita = parsear(texto)
   const c = parsear(correcta) ?? []
-  if (r === null) return { tipo: 'invalido', texto: 'Usar solo números del 1 al 6, y un espacio o un punto entre signos.' }
+  const conVacia = c.includes(CELDA_VACIA)
+  if (escrita === null)
+    return {
+      tipo: 'invalido',
+      texto: `Usar solo números del 1 al 6${conVacia ? ' (o un 0 para la celda vacía)' : ''}, y un espacio o un punto entre signos.`,
+    }
+  // Las celdas vacías del principio y del final no cambian nada: en el papel tampoco se notan.
+  const inicio = Math.max(0, escrita.findIndex(esSigno))
+  let fin = escrita.length
+  while (fin > 0 && !esSigno(escrita[fin - 1])) fin--
+  const r = escrita.slice(inicio, fin)
   if (r.length === 0) return { tipo: 'vacio', texto: 'Sin responder.' }
-  if (r.length === c.length && r.every((s, k) => s === c[k])) return { tipo: 'correcto', texto: 'Correcto.' }
+  if (iguales(r, c)) return { tipo: 'correcto', texto: 'Correcto.' }
   if (c.length === 1) return { tipo: 'incorrecto', texto: 'Incorrecto.' }
+  // Los signos están todos bien y solo falla la celda vacía: es fácil de olvidar, así que se dice cómo se escribe.
+  const signosR = r.filter(esSigno)
+  const signosC = c.filter(esSigno)
+  if (iguales(signosR, signosC)) {
+    const diferencia = r.length - c.length
+    if (diferencia < 0)
+      return { tipo: 'incorrecto', texto: `Falta una celda vacía: se ${modo === 'perkins' ? 'deja con la barra espaciadora' : 'escribe con un 0'}.` }
+    return { tipo: 'incorrecto', texto: diferencia > 0 ? 'Sobra una celda vacía.' : 'Revisar dónde va la celda vacía.' }
+  }
   if (r.length < c.length) return { tipo: 'incorrecto', texto: 'Faltan signos.' }
   if (r.length > c.length) return { tipo: 'incorrecto', texto: 'Sobran signos.' }
   const k = r.findIndex((s, j) => s !== c[j])
-  return { tipo: 'incorrecto', texto: `Revisar el signo ${k + 1}.` }
+  return { tipo: 'incorrecto', texto: `Revisar el signo ${inicio + k + 1}.` }
 }
 
 /**
@@ -124,12 +163,14 @@ function evaluar(texto: string, correcta: string): Estado {
  *   Perkins; la elección se recuerda y vale para todos los ejercicios.
  * - Cada pregunta se resuelve por separado: su botón "Comprobar" (o Intro en el campo) la corrige,
  *   y "Ver respuesta" (un <details> nativo) muestra la solución de esa pregunta sola.
+ * - Las preguntas van numeradas. Los botones y los avisos las nombran por su número (en los botones,
+ *   solo para el lector): repetir cada vez la consigna entera obligaba a escuchar lo mismo cuatro veces.
  * - Al final, "Comprobar todas" da un resumen y "Borrar respuestas" deja todo en blanco.
  * - Los resultados se anuncian en una única región aria-live y, además, quedan escritos junto a
  *   cada pregunta y asociados a su campo (aria-describedby).
  * - Lo hecho se conserva al cambiar de página, hasta cerrar la pestaña o borrar las respuestas.
  */
-export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
+export function Ejercicio({ consigna, preguntas, rotulos = false }: EjercicioProps) {
   const id = useId()
   const modo = useSyncExternalStore(suscribirModo, () => modoActual)
   // La clave incluye las preguntas: si el ejercicio cambia, no se mezclan respuestas viejas.
@@ -175,6 +216,12 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     return a
   }
 
+  /** Agrega signos al final de una respuesta y los anuncia (teclado tipo Perkins). */
+  function agregar(i: number, ...nuevos: string[]) {
+    cambiar(i, aTexto([...(parsear(respuestas[i]) ?? []), ...nuevos]))
+    anunciar(nuevos.map(describirSigno).join(', ') + '.')
+  }
+
   function teclaAbajo(i: number, e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') {
       e.preventDefault()
@@ -191,11 +238,23 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
       a.puntos.add(punto)
       return
     }
+    if (e.key === ' ') {
+      // Como en la máquina Perkins: la barra espaciadora deja una celda vacía. Si todavía no se
+      // soltaron las teclas del signo anterior, primero se escribe ese signo.
+      e.preventDefault()
+      if (e.repeat) return
+      const a = acorde(i)
+      const pendiente = a.puntos.size > 0 ? [ordenarPuntos([...a.puntos].join('')).join('')] : []
+      a.pulsadas.clear()
+      a.puntos.clear()
+      agregar(i, ...pendiente, CELDA_VACIA)
+      return
+    }
     if (e.key === 'Backspace' || e.key === 'Delete') {
       e.preventDefault()
       const signos = parsear(respuestas[i]) ?? []
       const borrado = signos.pop()
-      cambiar(i, signos.join(' '))
+      cambiar(i, aTexto(signos))
       anunciar(borrado ? `Borrado: ${describirSigno(borrado)}.` : 'No hay signos para borrar.')
       return
     }
@@ -211,28 +270,26 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
     if (a.pulsadas.size === 0 && a.puntos.size > 0) {
       const signo = ordenarPuntos([...a.puntos].join('')).join('')
       a.puntos.clear()
-      const signos = [...(parsear(respuestas[i]) ?? []), signo]
-      cambiar(i, signos.join(' '))
-      anunciar(describirSigno(signo) + '.')
+      agregar(i, signo)
     }
   }
 
   function comprobarUna(i: number) {
-    const estado = evaluar(respuestas[i], preguntas[i].respuesta)
+    const estado = evaluar(respuestas[i], preguntas[i].respuesta, modo)
     setEstados((e) => e.map((v, j) => (j === i ? estado : v)))
     setResumen('')
-    anunciar(`${preguntas[i].etiqueta}: ${estado.texto}`)
+    anunciar(`Pregunta ${i + 1}: ${estado.texto}`)
   }
 
   function comprobarTodas() {
-    const nuevos = preguntas.map((p, i) => evaluar(respuestas[i], p.respuesta))
+    const nuevos = preguntas.map((p, i) => evaluar(respuestas[i], p.respuesta, modo))
     setEstados(nuevos)
     const bien = nuevos.filter((e) => e.tipo === 'correcto').length
-    const revisar = preguntas.filter((_, i) => nuevos[i].tipo !== 'correcto').map((p) => p.etiqueta)
+    const revisar = nuevos.flatMap((e, i) => (e.tipo === 'correcto' ? [] : [i + 1]))
     const texto =
       bien === preguntas.length
         ? `${bien} de ${preguntas.length} correctas. ¡Todas bien!`
-        : `${bien} de ${preguntas.length} correctas. Para revisar: ${revisar.join('; ')}.`
+        : `${bien} de ${preguntas.length} correctas. Para revisar: ${revisar.length > 1 ? 'preguntas' : 'pregunta'} ${enumerar(revisar)}.`
     setResumen(texto)
     anunciar(texto)
   }
@@ -249,20 +306,22 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
   // Ancho del campo: suficiente para la respuesta más larga del ejercicio.
   const largoMaximo = Math.max(...preguntas.map((p) => p.respuesta.length))
   const anchoCampo = `max(5.5rem, calc(${largoMaximo + 2}ch + 1.6rem))`
-  // Ancho de las etiquetas: el de la más larga, para que todos los campos queden alineados.
-  const largoEtiqueta = Math.max(...preguntas.map((p) => p.etiqueta.length))
+  // Ancho de las etiquetas: el de la más larga (con su número), para que todos los campos queden alineados.
+  const largoEtiqueta = Math.max(...preguntas.map((p) => p.etiqueta.length)) + 3
   const anchoEtiqueta = `min(100%, max(8rem, ${Math.ceil(largoEtiqueta * 0.9)}ch))`
   // Lugar para el dibujo: tantas celdas como la respuesta más larga, así todo queda alineado.
   const maxSignos = Math.max(...preguntas.map((p) => (parsear(p.respuesta) ?? []).length))
   const anchoDibujo = `${maxSignos * 1.6 + (maxSignos - 1) * 0.3}rem`
   // Con respuestas largas (compases), la etiqueta va arriba y el campo debajo.
   const apilado = maxSignos > 3
+  const claseLista = ['ejercicio__preguntas', apilado && 'ejercicio__preguntas--apiladas', largoMaximo > 22 && 'ejercicio__preguntas--largas'].filter(Boolean).join(' ')
+  const conVacia = preguntas.some((p) => p.respuesta.includes(CELDA_VACIA))
 
   return (
     <div className="ejercicio">
       <p className="ejercicio__consigna">{consigna}</p>
 
-      <p id={`${id}-ayuda`} className="ejercicio__ayuda">{ayuda(modo, maxSignos > 1)}</p>
+      <p id={`${id}-ayuda`} className="ejercicio__ayuda">{ayuda(modo, maxSignos > 1, conVacia)}</p>
 
       {/* Plegado: la mayoría responde con números y no necesita recorrer estas opciones. */}
       <details className="desplegable">
@@ -278,7 +337,7 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
         </fieldset>
       </details>
 
-      <ol className={apilado ? 'ejercicio__preguntas ejercicio__preguntas--apiladas' : 'ejercicio__preguntas'}>
+      <ol className={claseLista}>
         {preguntas.map((p, i) => {
           const valor = respuestas[i]
           const estado = estados[i]
@@ -292,7 +351,8 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
             <li key={i} className={`ejercicio__pregunta${claseEstado ? ` ejercicio__pregunta--${claseEstado}` : ''}`}>
               <div className="ejercicio__fila">
                 <label htmlFor={idCampo} className="ejercicio__etiqueta" style={apilado ? undefined : { flexBasis: anchoEtiqueta }}>
-                  {p.etiqueta}
+                  {/* Un solo texto: partido en dos, el iPhone se detendría también en el número. */}
+                  {`${i + 1}. ${p.etiqueta}`}
                 </label>
                 <input
                   id={idCampo}
@@ -321,7 +381,7 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
                   {signos.length > 0 ? signos.map((s, k) => <DibujoSigno key={k} puntos={s} />) : <DibujoSigno puntos="_" />}
                 </span>
                 <button type="button" className="boton boton--chico" onClick={() => comprobarUna(i)}>
-                  Comprobar<span className="sr-only"> {p.etiqueta}</span>
+                  Comprobar<span className="sr-only">{` ${i + 1}`}</span>
                 </button>
                 {estado && (
                   <span id={idEstado} className={`ejercicio__estado ejercicio__estado--${claseEstado}`}>
@@ -336,11 +396,12 @@ export function Ejercicio({ consigna, preguntas }: EjercicioProps) {
               </div>
               <details key={ronda} className="desplegable">
                 <summary>
-                  Ver respuesta<span className="sr-only"> de {p.etiqueta}</span>
+                  Ver respuesta<span className="sr-only">{` ${i + 1}`}</span>
                 </summary>
                 <p className="ejercicio__solucion">
-                  <span className="ejercicio__solucion-rotulo">Respuesta:</span> <Signos puntos={p.respuesta} mostrarPuntos />
+                  <span className="ejercicio__solucion-rotulo">Respuesta:</span> <Signos puntos={p.respuesta} mostrarPuntos rotulos={rotulos} />
                 </p>
+                {p.porque && <p className="ejercicio__porque">{p.porque}</p>}
               </details>
             </li>
           )

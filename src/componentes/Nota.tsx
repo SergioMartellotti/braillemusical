@@ -9,3 +9,13 @@ export function Nota({ children, titulo = 'Nota' }: { children: ReactNode; titul
     </div>
   )
 }
+
+/** Recuadro para una regla que no hay que pasar por alto. Empieza con la palabra "¡Importante!". */
+export function Importante({ children }: { children: ReactNode }) {
+  return (
+    <div className="nota nota--importante">
+      <p className="nota__titulo"><strong>¡Importante!</strong></p>
+      {children}
+    </div>
+  )
+}

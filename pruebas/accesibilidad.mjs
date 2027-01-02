@@ -22,6 +22,15 @@ const rutas = [
   '/notas-valores-y-silencios/puntillo',
   '/notas-valores-y-silencios/puntillo/ejercicios',
   '/notas-valores-y-silencios/signos-de-valor',
+  '/signos-de-octava/las-octavas',
+  '/signos-de-octava/las-octavas/ejercicios',
+  '/signos-de-octava/cuando-se-escribe',
+  '/signos-de-octava/cuando-se-escribe/ejercicios',
+  '/signos-de-octava/ejemplos-nota-a-nota',
+  '/signos-de-octava/ejemplos-nota-a-nota/ejercicios',
+  '/signos-de-octava/8va-y-loco',
+  '/signos-de-octava/las-claves',
+  '/signos-de-octava/las-claves/ejercicios',
   '/privacidad',
   INEXISTENTE,
 ]
@@ -81,6 +90,26 @@ await Promise.all(configuraciones.map(async ({ esquema: modo, ancho }) => {
       errores++
       console.log(`[${esquema}] ${ruta}: imagen rota ${src}`)
     }
+    // El lector no tiene que escuchar lo mismo varias veces: cada transcripción en braille es un solo
+    // texto (si no, el iPhone se detiene en cada signo), la imagen de un ejemplo no repite su título y los
+    // botones de un ejercicio dicen el número de la pregunta, no la consigna entera.
+    const repetido = await pagina.evaluate(() => [
+      ...[...document.querySelectorAll('.signos')]
+        .filter((s) => s.querySelectorAll('.sr-only').length !== 1)
+        .map((s) => `transcripción partida en varios textos: ${s.textContent.slice(0, 60)}`),
+      ...[...document.querySelectorAll('.ejemplo')]
+        .map((e) => [e.querySelector('h3')?.textContent ?? '', [...e.querySelectorAll('img')].map((i) => i.alt)])
+        .filter(([titulo, alts]) => titulo && alts.some((alt) => alt.toLowerCase().includes(titulo.toLowerCase())))
+        .map(([titulo]) => `la imagen repite el título "${titulo}"`),
+      ...[...document.querySelectorAll('.ejercicio__pregunta')]
+        .map((p) => [p.querySelector('label').textContent.replace(/^\d+\. /, ''), [...p.querySelectorAll('button, summary')].map((b) => b.textContent)])
+        .filter(([consigna, botones]) => botones.some((b) => b.includes(consigna)))
+        .map(([consigna]) => `los botones repiten la consigna "${consigna}"`),
+    ])
+    for (const texto of repetido) {
+      errores++
+      console.log(`[${esquema}] ${ruta}: ${texto}`)
+    }
     // La página entera no debe desplazarse hacia el costado (WCAG 1.4.10, reflow).
     const anchoPagina = await pagina.evaluate(() => document.documentElement.scrollWidth)
     if (anchoPagina > ancho) {
@@ -137,17 +166,19 @@ for (const v of rTema.violations) {
   console.log(`[oscuro elegido con el botón] ${v.id} - ${v.help} (${v.nodes.length})`)
 }
 // Ejercicios: cada pregunta se corrige sola (Intro en el campo) y tiene su propio "Ver respuesta".
+// Van numeradas, y los avisos y los botones las nombran por su número.
 const e = await (await navegador.newContext()).newPage()
 await e.goto(BASE + '/notas-valores-y-silencios/corcheas-negras-blancas-redondas')
 const campo = e.getByRole('textbox', { name: 'Fa blanca' })
+const numero = parseInt(await e.locator('label', { hasText: 'Fa blanca' }).textContent())
 await campo.fill('1245')
 await campo.press('Enter')
 const anuncioEj = (await e.locator('.ejercicio [role="status"]').textContent())?.trim()
 const descripcionEj = await campo.evaluate((c) => (c.getAttribute('aria-describedby') ?? '').split(' ').map((i) => document.getElementById(i)?.textContent).join(' | '))
-await e.getByText('Ver respuesta de Fa blanca').click()
+await e.getByText(`Ver respuesta ${numero}`).click()
 const respuestaVisible = await e.locator('details[open] .ejercicio__solucion .sr-only').first().textContent()
 console.log('Ejercicio:', anuncioEj, '| descripción del campo:', descripcionEj, '| respuesta:', respuestaVisible)
-if (anuncioEj !== 'Fa blanca: Incorrecto.' || !descripcionEj.includes('Incorrecto.') || respuestaVisible !== 'puntos 1 2 3 4 5') {
+if (anuncioEj !== `Pregunta ${numero}: Incorrecto.` || !descripcionEj.includes('Incorrecto.') || respuestaVisible !== 'puntos 1 2 3 4 5') {
   errores++
   console.log('Los ejercicios no responden como se espera')
 }

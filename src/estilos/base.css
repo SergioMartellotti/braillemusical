@@ -28,6 +28,11 @@
   --bien-fondo: #e8f4eb;
   --mal: #a4251c;
   --mal-fondo: #fbeceb;
+  /* Rótulos de las transcripciones. El verde y el azul son los mismos de las láminas (laminas.py). */
+  --rotulo-octava: #00694f;
+  --rotulo-clave: #b3261e;
+  --rotulo-compas: #1c4f8c;
+  --rotulo-puntillo: #7a3e9d;
   --sombra: 0 1px 2px rgb(40 35 20 / 0.06), 0 2px 8px rgb(40 35 20 / 0.05);
 
   /* Atkinson Hyperlegible: la diseñó el Braille Institute para personas con baja visión.
@@ -67,6 +72,10 @@
     --bien-fondo: #15291c;
     --mal: #ffb4a9;
     --mal-fondo: #3a1c19;
+    --rotulo-octava: #7fdcb8;
+    --rotulo-clave: #ffb4a9;
+    --rotulo-compas: #9cc2ff;
+    --rotulo-puntillo: #dcb3f5;
     --sombra: none;
   }
 }
@@ -90,6 +99,10 @@
   --bien-fondo: #15291c;
   --mal: #ffb4a9;
   --mal-fondo: #3a1c19;
+  --rotulo-octava: #7fdcb8;
+  --rotulo-clave: #ffb4a9;
+  --rotulo-compas: #9cc2ff;
+  --rotulo-puntillo: #dcb3f5;
   --sombra: none;
 }
 :root[data-tema="claro"] { color-scheme: light; }
@@ -285,6 +298,7 @@ p, li { text-wrap: pretty; }
   background: var(--acento-fondo);
 }
 .ref-manual p { margin: 0; }
+.ref-manual__parrafos { white-space: nowrap; }
 
 .nota {
   margin: 1.5rem 0; padding: 0.85rem 1.1rem;
@@ -293,6 +307,9 @@ p, li { text-wrap: pretty; }
 }
 .nota > :last-child { margin-bottom: 0; }
 .nota__titulo { margin: 0 0 0.25rem; }
+/* "¡Importante!": una regla que no hay que pasar por alto. Se distingue por el texto y por la barra más gruesa. */
+.nota--importante { border-left-width: 8px; border-left-color: var(--pendiente-borde); background: var(--pendiente-fondo); }
+.nota--importante .nota__titulo { font-size: 1.15rem; }
 
 .pendiente {
   margin: 1.5rem 0; padding: 0.75rem 1rem;
@@ -347,6 +364,34 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 /* Signos de 4 puntos o más: números un poco más chicos, para que no sean más anchos que la celda. */
 .signo__numeros--largo { font-size: 0.72rem; letter-spacing: -0.02em; }
 
+/* Transcripción señalada: debajo de los números, un corchete y qué es cada signo, como en las clases.
+   El color solo acompaña: lo que dice qué es cada cosa es el rótulo. */
+.signos--rotulados { row-gap: 0.8rem; }
+.signos__bloque, .grupo__signos { display: inline-flex; }
+.grupo { display: inline-flex; flex-direction: column; }
+.grupo__rotulo {
+  display: flex; flex-direction: column; align-items: center;
+  /* No ensancha su grupo: las celdas tienen que quedar pegadas, como en el papel. */
+  width: 0; min-width: 100%;
+  padding-top: 0.55rem;
+  font-size: 0.72rem; line-height: 1.2; white-space: nowrap; color: var(--texto-suave);
+}
+.grupo:is(.grupo--compas, .grupo--clave, .grupo--octava, .grupo--separador, .grupo--puntillo, .grupo--barra) > .grupo__rotulo {
+  padding-top: 0; font-weight: 650;
+}
+.grupo:is(.grupo--compas, .grupo--clave, .grupo--octava, .grupo--separador, .grupo--puntillo, .grupo--barra) > .grupo__rotulo::before {
+  content: ''; align-self: stretch; height: 0.38rem; margin: 0 0.16rem 0.17rem;
+  border: 2px solid; border-top: 0;
+}
+.grupo--compas > .grupo__rotulo { color: var(--rotulo-compas); }
+.grupo--clave > .grupo__rotulo { color: var(--rotulo-clave); }
+.grupo--octava > .grupo__rotulo { color: var(--rotulo-octava); }
+.grupo--puntillo > .grupo__rotulo { color: var(--rotulo-puntillo); }
+.grupo--separador > .grupo__rotulo { color: var(--texto); }
+/* "Silencio" ocupa todo el ancho de su celda: sin este aire, se toca con el rótulo de al lado. */
+.grupo--separador { margin-right: 0.22rem; }
+.grupo--silencio + .grupo--puntillo { margin-left: 0.22rem; }
+
 /* Alto contraste de Windows: los colores los decide el sistema. */
 @media (forced-colors: active) {
   .signo__punto, .signo__punto--sin-relieve { fill: CanvasText; }
@@ -369,10 +414,13 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 
 /* ---- Partitura: pentagrama + descripción + braille ---- */
 /* Las imágenes tienen fondo blanco: en modo oscuro se ven sobre una tarjeta blanca. */
-.partitura__imagen, .figura img {
+.pentagrama, .figura img {
   display: block; max-width: 100%; height: auto; margin: 0.75rem 0;
   background: #fff; padding: 0.5rem; border: 1px solid var(--borde-suave); border-radius: var(--radio-chico);
 }
+.pentagrama--chico { max-width: min(100%, 20rem); }
+/* En una tabla (las claves), la imagen va sin recuadro ni márgenes: ya la enmarca la celda. */
+td .pentagrama { width: 4.5rem; margin: 0; padding: 0.15rem; border: 0; }
 .partitura__descripcion > :first-child { margin-top: 0; }
 .partitura__braille { margin-bottom: 0; }
 .figura { margin: 1.5rem 0; }
@@ -407,7 +455,12 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 .ejercicio__pregunta--bien { border-left-color: var(--bien); background: var(--bien-fondo); }
 .ejercicio__pregunta--mal { border-left-color: var(--mal); background: var(--mal-fondo); }
 .ejercicio__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
-.ejercicio__etiqueta { flex: 0 0 auto; min-width: 8rem; max-width: 100%; font-weight: 650; }
+/* El número queda solo a la izquierda aunque la consigna ocupe varios renglones: así se encuentra rápido
+   la pregunta que nombra el resumen. 1.2em es lo que mide "1. " con cifras de igual ancho. */
+.ejercicio__etiqueta {
+  flex: 0 0 auto; min-width: 8rem; max-width: 100%; font-weight: 650;
+  font-variant-numeric: tabular-nums; padding-left: 1.2em; text-indent: -1.2em;
+}
 .ejercicio__preguntas--apiladas .ejercicio__etiqueta { flex-basis: 100%; }
 .ejercicio__campo {
   font: inherit; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
@@ -445,6 +498,7 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
 .desplegable summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .ejercicio__solucion { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.5rem; margin: 0.2rem 0 0.4rem; }
 .ejercicio__solucion-rotulo { font-weight: 650; padding-top: 0.6rem; }
+.ejercicio__porque { margin: 0 0 0.6rem; }
 
 .ejercicio__acciones { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
 /* Celular: menos márgenes, para que campo, dibujo y botón entren en un renglón. */
@@ -455,6 +509,8 @@ td .signos--con-puntos, th .signos--con-puntos { flex-wrap: nowrap; }
   .ejercicio__etiqueta { flex-basis: 100% !important; }
   /* El campo se achica o se estira para compartir el renglón con el dibujo y el botón. */
   .ejercicio__preguntas:not(.ejercicio__preguntas--apiladas) .ejercicio__campo { flex: 1 1 4.5rem; min-width: 4.5rem; max-width: 9rem; }
+  /* Un compás completo: letra apenas más chica, para verlo entero. No menos de 16 px: el iPhone acercaría la pantalla al tocar el campo. */
+  .ejercicio__preguntas--largas .ejercicio__campo { font-size: 0.9rem; letter-spacing: 0; padding-inline: 0.5rem; }
 }
 .ejercicio__resultado { font-weight: 650; margin: 0.75rem 0 0; }
 

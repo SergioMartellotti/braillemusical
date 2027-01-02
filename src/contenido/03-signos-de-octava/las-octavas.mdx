@@ -1,0 +1,89 @@
+Hasta ahora escribimos el nombre y la duración de las notas, pero no su altura: un do se escribía igual, fuera grave o agudo. La altura se indica con los **signos de octava**.
+
+## Por qué hacen falta
+
+El pentagrama muestra dos cosas al mismo tiempo. En vertical, la altura de las notas; en horizontal, su duración y el orden en el que suenan. De un solo vistazo se ve si una melodía sube, baja o salta.
+
+En braille no hay nada equivalente al pentagrama. Las celdas van una detrás de la otra, en una sola dirección, y la partitura se conoce de a poco, signo por signo. Por eso la altura también se escribe con un signo.
+
+## Las siete octavas
+
+Las octavas están numeradas de la primera (la más grave) a la séptima (la más aguda), y corresponden a las siete octavas del piano.
+
+Cada octava tiene siete notas: empieza en un **do** y termina en el **si** que está más arriba. La **cuarta octava** es la que empieza en el **do central** del piano.
+
+<Nota>
+  <p>En algunos países, el do central se llama "do 3". En musicografía braille, el do central siempre es de la cuarta octava.</p>
+</Nota>
+
+## Dónde termina una octava y empieza la otra
+
+Cada vez que llegamos a un do, empieza una octava nueva. Veamos qué pasa si subimos nota por nota desde el do central:
+
+1. Do, re, mi, fa, sol, la y si. Estas siete notas son de la **cuarta octava**.
+2. Después de ese si viene otro do. Ahí empieza la **quinta octava**, que también sigue hasta su si.
+3. Después viene otro do, y empieza la **sexta octava**.
+
+Al bajar pasa lo mismo, en sentido contrario. La nota que está justo debajo del do central es un si, y ese si ya es de la **tercera octava**.
+
+<Pentagrama imagen="octava-cuarta" alt="Pentagrama con nueve notas seguidas: el si de la tercera octava, las siete notas de la cuarta octava, de do a si, y el do de la quinta octava." />
+
+El paso del si al do es el que más confunde. Son dos notas vecinas: en el piano, una tecla está al lado de la otra. Sin embargo, son de **octavas distintas**, porque el si es la última nota de una octava y el do es la primera de la siguiente.
+
+También ocurre lo contrario: dos notas pueden estar lejos una de la otra y ser de la **misma octava**. Es el caso del do central y el si de la cuarta octava, que son la primera y la última nota de esa octava.
+
+Para saber en qué octava está una nota, entonces, no importa si está cerca o lejos de otra. Lo que hay que buscar es el do en el que empieza su octava: desde la nota, se baja hasta llegar a un do. Por ejemplo, si desde un la bajamos (sol, fa, mi, re, do) y llegamos al do central, ese la es de la cuarta octava.
+
+## El signo de cada octava
+
+<Tabla>
+<table>
+  <caption>Los siete signos de octava</caption>
+  <thead>
+    <tr><th scope="col">Octava</th><th scope="col">Signo</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Primera</th><td><Signo puntos="4" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Segunda</th><td><Signo puntos="45" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Tercera</th><td><Signo puntos="456" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Cuarta</th><td><Signo puntos="5" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Quinta</th><td><Signo puntos="46" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Sexta</th><td><Signo puntos="56" mostrarPuntos /></td></tr>
+    <tr><th scope="row">Séptima</th><td><Signo puntos="6" mostrarPuntos /></td></tr>
+  </tbody>
+</table>
+</Tabla>
+
+Los siete usan solo los puntos de la columna derecha de la celda: 4, 5 y 6.
+
+## Dónde se escribe
+
+El signo de octava va **inmediatamente antes** de la nota.
+
+<Importante>
+  <p>Entre el signo de octava y la nota no puede ir ningún otro signo.</p>
+</Importante>
+
+En este ejemplo del manual hay un do negra en cada octava, de la primera a la séptima:
+
+<Partitura imagen="manual-1-9" titulo="Ejemplo 1-9 del manual: un do en cada octava" braille="4 1456 45 1456 456 1456 5 1456 46 1456 56 1456 6 1456">
+  <p>Primera octava, do negra, segunda octava, do negra, tercera octava, do negra, cuarta octava, do negra, quinta octava, do negra, sexta octava, do negra, séptima octava, do negra.</p>
+  <p>En el pentagrama, los cuatro primeros están en clave de fa y los demás, en clave de sol. El do central aparece en las dos claves porque es la misma nota.</p>
+  <p>Los signos en braille de la imagen están separados solo para que queden debajo de cada nota. En la escritura van seguidos, sin celdas vacías.</p>
+</Partitura>
+
+## Un signo que ya apareció
+
+El signo de la quinta octava es el mismo que el de mayúscula: <Signo puntos="46" mostrarPuntos />. En un texto indica una letra mayúscula (ver el subtema [1.4. Mayúsculas y números](/fundamentos-del-braille/mayusculas-y-numeros)); en la música, la quinta octava. Es otro caso de [un signo con varios significados](/fundamentos-del-braille/un-signo-varios-significados).
+
+## Ejercicio
+
+<Ejercicio
+  rotulos
+  consigna="Escribir en braille cada nota con su signo de octava."
+  preguntas={[
+    { etiqueta: 'Re negra de la cuarta octava', respuesta: '5 156' },
+    { etiqueta: 'Sol blanca de la segunda octava', respuesta: '45 1235' },
+    { etiqueta: 'Mi corchea de la sexta octava', respuesta: '56 124' },
+  ]}
+/>
