@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 import { Indice } from './Indice'
 import { BotonTema } from './BotonTema'
+import { Pie } from './Pie'
 
 /** Estructura común de todas las páginas: salto al contenido, encabezado, índice, contenido y pie. */
 export function Disposicion() {
@@ -41,11 +42,7 @@ export function Disposicion() {
           <Outlet />
         </main>
       </div>
-      <footer className="pie">
-        <p>
-          BrailleMusical
-        </p>
-      </footer>
+      <Pie />
     </>
   )
 }

@@ -16,6 +16,8 @@ Un manual impreso, sobrio y legible: fondo papel, tarjetas blancas, un solo colo
 - **Subtema:** referencia al manual, "En esta página", la explicación y un ejercicio corto (hasta 3 preguntas).
 - **Más ejercicios** (2.2 y 2.6): el resto de las preguntas, en bloques cortos. Tiene poco texto arriba, para llegar rápido a la primera pregunta en el celular.
 - **Página no encontrada:** qué pasó y un botón al inicio; después, una tarjeta con el 404 en braille (3456 145 245 145), que en música es do, si, do en corcheas; y las tarjetas de los temas.
+- **Pie:** tres enlaces (contacto, colaborar y política de privacidad) y el año. En compu, en un renglón; en el celular, uno debajo del otro, con 44 px de alto para tocarlos. La idea simple sale del pie de ellibrodepython.com. No lleva los temas ni títulos, para no alargar el recorrido con lector.
+- **Política de privacidad:** texto corto, con lo principal (sin cookies ni publicidad) en la primera frase.
 
 ## Paleta y tipografía
 

@@ -22,6 +22,7 @@ const rutas = [
   '/notas-valores-y-silencios/puntillo',
   '/notas-valores-y-silencios/puntillo/ejercicios',
   '/notas-valores-y-silencios/signos-de-valor',
+  '/privacidad',
   INEXISTENTE,
 ]
 

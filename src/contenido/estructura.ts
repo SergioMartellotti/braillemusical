@@ -151,15 +151,20 @@ export const temasEnOrden: TemaUbicado[] = capitulos.flatMap((capitulo) =>
   })),
 )
 
-/**
- * Dirección y título de cada página, menos el inicio. Al compilar se genera un archivo por cada una
- * (ver paginas-publicadas.ts). El título tiene que ser el mismo que la página le pasa a usePagina.
- */
-export const paginas: { ruta: string; titulo: string }[] = temasEnOrden.flatMap(({ tema, numero, ruta }) => {
+const paginasDeTemas = temasEnOrden.flatMap(({ tema, numero, ruta }) => {
   const titulo = `${numero}. ${tema.titulo}`
   const subtema = { ruta, titulo }
   return tema.Ejercicios ? [subtema, { ruta: `${ruta}/ejercicios`, titulo: `Más ejercicios: ${titulo}` }] : [subtema]
 })
+
+/**
+ * Dirección y título de cada página, menos el inicio. Al compilar se genera un archivo por cada una
+ * (ver paginas-publicadas.ts). El título tiene que ser el mismo que la página le pasa a usePagina.
+ */
+export const paginas: { ruta: string; titulo: string }[] = [
+  ...paginasDeTemas,
+  { ruta: '/privacidad', titulo: 'Política de privacidad' },
+]
 
 /** Posición de un subtema en temasEnOrden, según los nombres de la dirección. Si no existe, -1. */
 export function indiceDeTema(slugCapitulo?: string, slugTema?: string): number {

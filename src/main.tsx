@@ -7,6 +7,7 @@ import { Disposicion } from './componentes/Disposicion'
 import { Inicio } from './paginas/Inicio'
 import { PaginaTema } from './paginas/PaginaTema'
 import { PaginaEjercicios } from './paginas/PaginaEjercicios'
+import { Privacidad } from './paginas/Privacidad'
 import { NoEncontrada } from './paginas/NoEncontrada'
 import '@fontsource-variable/atkinson-hyperlegible-next'
 import './estilos/base.css'
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Disposicion />}>
             <Route index element={<Inicio />} />
+            <Route path="privacidad" element={<Privacidad />} />
             <Route path=":capitulo/:tema" element={<PaginaTema />} />
             <Route path=":capitulo/:tema/ejercicios" element={<PaginaEjercicios />} />
             <Route path="*" element={<NoEncontrada />} />

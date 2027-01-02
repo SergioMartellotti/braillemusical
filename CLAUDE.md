@@ -88,6 +88,8 @@ Por ahora solo hay inicio y dos temas. El resto se agrega más adelante, siguien
 
 - **Inicio:** primero la finalidad del sitio (divulgar y explicar cómo se escribe música en braille, y facilitar el aprendizaje a quien le interese; la referencia al manual no va en ese mensaje, sino en "Cómo está organizado"), un aviso de que el sitio está en construcción (sacarlo cuando estén todos los temas), después los temas y "Cómo usar este sitio" (navegación con lector, cómo se leen los signos, referencias al manual).
 - **Página no encontrada (error 404):** cómo seguir, el 404 escrito en braille (que además es do, si, do en corcheas) y los temas.
+- **Pie** (`Pie.tsx`): contacto, "Escribir para colaborar" y política de privacidad. Corto y sin los temas, porque con lector se recorre en cada página. El correo `contacto@braillemusical.com.ar` está en un solo lugar (`Correo.tsx`); en el MDX se usa `<Correo />`.
+- **Política de privacidad** (`/privacidad`, texto en `00-inicio/privacidad.mdx`): tiene que ser siempre cierta. Si el sitio suma un formulario, un video, estadísticas u otro servicio externo, actualizar el texto y su fecha.
 - **1. Fundamentos del braille:**
   - 1.1 ¿Qué es el braille?
   - 1.2 Las series del braille

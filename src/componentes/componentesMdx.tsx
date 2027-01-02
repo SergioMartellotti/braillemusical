@@ -8,6 +8,7 @@ import { Pendiente } from './Pendiente'
 import { Partitura } from './Partitura'
 import { Ejercicio } from './Ejercicio'
 import { Tabla } from './Tabla'
+import { Correo } from './Correo'
 
 /** Componentes disponibles en cualquier archivo .mdx sin necesidad de importarlos. */
 export const componentesMdx: MDXComponents = {
@@ -21,4 +22,5 @@ export const componentesMdx: MDXComponents = {
   Partitura,
   Ejercicio,
   Tabla,
+  Correo,
 }

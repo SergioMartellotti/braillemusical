@@ -210,6 +210,7 @@ h1:focus:not(:focus-visible), h2:focus:not(:focus-visible), main:focus:not(:focu
   .indice:not(.indice--abierto) { display: none; }
   .contenido { padding: 1.5rem 1.25rem 2.5rem; border-left: 0; }
   .pie { padding-inline: 1.25rem !important; }
+  .pie__enlaces { flex-direction: column; }
   .cabecera { padding: 0.6rem 1rem; gap: 0.5rem; }
 }
 /* Celular: marca un poco más chica, para que la marca y los dos botones entren en un renglón. */
@@ -526,7 +527,11 @@ kbd {
 
 /* ---- Pie ---- */
 .pie { padding: 1.5rem max(1.5rem, calc((100% - var(--ancho-sitio)) / 2 + 1rem)); border-top: 1px solid var(--borde-suave); background: var(--superficie); color: var(--texto-suave); font-size: 0.9rem; }
+.pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; }
 .pie p { margin: 0; }
+.pie__enlaces { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+.pie a { display: inline-flex; align-items: center; min-height: var(--toque); overflow-wrap: anywhere; }
+.pie a[aria-current] { color: inherit; font-weight: 700; text-decoration: none; }
 
 @media print {
   .saltar, .cabecera__acciones, .indice, .anterior-siguiente, .en-esta-pagina, .ejercicio__acciones, .mas-ejercicios { display: none !important; }
